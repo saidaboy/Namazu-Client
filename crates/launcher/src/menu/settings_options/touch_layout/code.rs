@@ -35,7 +35,7 @@ pub const MAX_TOUCH_CODE_BYTES: usize = MAX_SYMBOLS + 2 * SEPARATORS;
 pub enum TouchCodeError {
     #[error("Check the layout code and try again.")]
     Invalid,
-    #[error("This code needs a different version of Cinnabar.")]
+    #[error("This code needs a different version of Namazu Client.")]
     Version,
 }
 

@@ -238,6 +238,8 @@ pub fn update_look(
         facts.as_ref().is_some_and(|facts| facts.spyglass_scoping),
         damping,
     );
+    // A magnified view turns as far across the screen as an unmagnified one.
+    let degrees = degrees / facts.as_ref().map_or(1.0, |facts| facts.magnification());
     let turn = Vec2::new(degrees.x.to_radians(), degrees.y.to_radians());
     // Front-camera polar inversion and reversed forward cancel in actor space;
     // LocalViewPose retains actor yaw.

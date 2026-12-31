@@ -50,8 +50,8 @@ pub use attack::{
 };
 pub use banner::{item_banner_patterns, item_banner_type};
 pub use components::{FoodProperties, ItemComponents, ItemUseCooldown};
-use contents::item_contents;
-pub use contents::{ContainedItem, ContainedItems};
+pub use contents::{ContainedItem, ContainedItems, MAX_STORED_ITEMS, StoredItem};
+use contents::{item_contents, stored_items};
 pub use digger::{DiggerBlock, DiggerSpeed, DiggerStates, ItemDigger};
 pub use display::{
     ItemBook, ItemDisplay, ItemLore, MAX_BOOK_PAGES, item_book, item_bundle_id, item_display,

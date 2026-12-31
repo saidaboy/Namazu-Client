@@ -320,7 +320,7 @@ pub(crate) fn drive_chat_keyboard_input(
     }) || frame.left(Scene::Chat)
         || presentation
             .as_ref()
-            .is_some_and(|view| view.mod_ui().mod_panel_open())
+            .is_some_and(|view| view.mod_ui().personal_modal_open())
     {
         if frame.left(Scene::Chat) {
             keys.reset_all();

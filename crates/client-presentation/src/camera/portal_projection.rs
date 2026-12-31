@@ -250,6 +250,7 @@ pub fn update_camera_fov(
 ) {
     let base = settings.horizontal_fov_degrees();
     let rig_delta = settings.rig().map_or(0.0, |rig| rig.fov_delta_degrees);
+    let zoom = inputs.magnification();
     let world_fov = |modifier: f32| {
         let modifier = if server.gameplay_fov_enabled() {
             modifier
@@ -257,7 +258,7 @@ pub fn update_camera_fov(
             1.0
         };
         let gameplay_fov =
-            (base * modifier).clamp(MIN_GAMEPLAY_FOV_DEGREES, MAX_GAMEPLAY_FOV_DEGREES);
+            (base * modifier).clamp(MIN_GAMEPLAY_FOV_DEGREES / zoom, MAX_GAMEPLAY_FOV_DEGREES);
         let mut player_fov = gameplay_fov + rig_delta;
         if server.player_effects_enabled() && inputs.death_ticks.is_some() {
             player_fov = inputs
@@ -269,8 +270,9 @@ pub fn update_camera_fov(
         )
     };
     let delta = time.delta_secs();
-    let fov = world_fov(fov_state.advance(inputs.target_modifier(), delta));
-    let unhidden = world_fov(fov_state.advance_unhidden(inputs.unhidden_target_modifier(), delta));
+    let fov = world_fov(fov_state.advance(inputs.target_modifier() / zoom, delta));
+    let unhidden =
+        world_fov(fov_state.advance_unhidden(inputs.unhidden_target_modifier() / zoom, delta));
     fov_state.publish(fov, unhidden);
     let aspect_ratio = window_aspect(&window);
     for mut projection in &mut cameras {
@@ -486,6 +488,28 @@ mod tests {
             app.world().get::<Projection>(camera).unwrap(),
             Projection::Custom(_)
         ));
+    }
+
+    #[test]
+    fn every_zoom_factor_narrows_the_world_fov_by_itself() {
+        let degrees = |zoom: f32| {
+            let (mut app, camera) = fov_app(
+                80.0,
+                CameraFovInputs {
+                    zoom,
+                    ..Default::default()
+                },
+            );
+            app.update();
+            world_fov(&app, camera).to_degrees()
+        };
+        // The fixture's movement widens the configured angle, zoomed or not.
+        let plain = degrees(1.0);
+        assert!(plain >= 80.0);
+        for zoom in [1.5, 4.0, 20.0] {
+            let zoomed = degrees(zoom);
+            assert!((zoomed - plain / zoom).abs() < 0.01, "{zoom}: {zoomed}");
+        }
     }
 
     #[test]

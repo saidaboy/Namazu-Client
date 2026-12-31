@@ -115,8 +115,8 @@ impl UiPresentationRuntime {
             .value(SettingId::HideHud)
             != 0
             || self.hud.hud_frame.death_screen
-            || self.screens.mod_ui.mod_panel_open()
-                && (crosshair || !self.screens.mod_ui.mod_panel_shows_gameplay_hud())
+            || self.screens.mod_ui.personal_modal_open()
+                && (crosshair || self.screens.mod_ui.personal_modal_hides_hud())
         {
             self.hud.hud_elements.hide_all();
             return Ok(true);

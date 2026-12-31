@@ -173,7 +173,7 @@ fn presentation_holds_input(world: &World) -> bool {
         .get_resource::<client_state::ConsentInput>()
         .is_some_and(|consent| consent.0)
         || presentation(world).is_some_and(|view| {
-            view.mod_ui().mod_panel_open() || view.mod_ui().experience_modal_open()
+            view.mod_ui().personal_modal_open() || view.mod_ui().experience_modal_open()
         })
 }
 

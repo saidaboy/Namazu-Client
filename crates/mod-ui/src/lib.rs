@@ -39,6 +39,8 @@ pub struct ModUi {
     /// Which actors the selected panel's projections may follow.
     panel_actor_authority: ActorAuthority,
     mod_panel: Option<mod_panel::ModPanel>,
+    /// A client-owned screen holds input the way an open personal panel does.
+    native_modal: bool,
     local_player_identity: local_player_identity::LocalPlayerIdentity,
     prepared_panel_ui: std::collections::BTreeMap<PanelUiOwner, mod_panel::prepared::PreparedOwner>,
     experience: Option<experience::ExperienceChrome>,

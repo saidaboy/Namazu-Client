@@ -46,12 +46,12 @@
   },
   "windows_install": {
     "parent": "Programs",
-    "folder": "Cinnabar",
-    "user_key": "Software\\Cinnabar\\User",
+    "folder": "Namazu Client",
+    "user_key": "Software\\NamazuClient\\User",
     "user_folder_value": "folder",
-    "upgrade_code": "E383614E-D129-4E8E-A558-A5EEFC30643E",
-    "bundle_upgrade_code": "42848957-C057-4B56-9906-5D652E55C06D",
-    "machine_upgrade_code": "2A430447-F280-4F32-AFE9-F8A652811A04",
-    "machine_bundle_upgrade_code": "3D75803D-B970-4281-A17B-7BCC8CF39F7C"
+    "upgrade_code": "775913D8-D2AF-468B-8411-576040E3D64F",
+    "bundle_upgrade_code": "DBEDF6F8-9D15-48E2-82B4-388962BCB1B6",
+    "machine_upgrade_code": "AFE237FB-315E-4349-B91E-170A62907420",
+    "machine_bundle_upgrade_code": "5FC8B37A-C915-4B0F-8E63-C03FE14174CF"
   }
 }

@@ -189,7 +189,8 @@ pub(crate) fn emulate_ui_pointer(
         .zip(player)
         .is_some_and(|(ui, player)| takes_touch_pointer(&ui, &player, menu.as_deref()))
         || presentation.is_some_and(|presentation| {
-            presentation.mod_ui().mod_panel_open() || presentation.mod_ui().experience_modal_shown()
+            presentation.mod_ui().personal_modal_open()
+                || presentation.mod_ui().experience_modal_shown()
         });
     for input in touch_input.read() {
         // Every finger landing on the screen belongs to it, including secondary fingers.

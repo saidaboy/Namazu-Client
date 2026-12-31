@@ -10,6 +10,7 @@ use item_icons::{ItemIconFrames, ItemResolver};
 mod capture_reuse;
 mod container;
 pub(super) mod inventory_cache;
+pub mod namazu;
 mod observations;
 mod player_items;
 mod recipes;
@@ -130,6 +131,14 @@ pub fn capture_hud_frame(
         },
         &icon_frames,
     );
+    let namazu = namazu::capture(
+        player_runtime,
+        &ItemResolver {
+            runtime,
+            presentation,
+            authority: world,
+        },
+    );
     let mount_jump = mount.and_then(|unique| {
         world
             .filter(|world| world.mount_has_jump(unique))
@@ -186,6 +195,7 @@ pub fn capture_hud_frame(
     changed |= store(&mut frame.selected_item_name, equipment.selected_item_name);
     changed |= store(&mut frame.holding_filled_map, equipment.holding_filled_map);
     changed |= store(&mut frame.mount_jump, mount_jump);
+    changed |= store(&mut frame.namazu, namazu);
     changed |= store(&mut frame.attack_indicator_charge, Some(1.0));
     changed |= inventory_icons_changed
         && (runtime.inventory_open()

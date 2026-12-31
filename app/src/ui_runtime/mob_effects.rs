@@ -79,7 +79,8 @@ pub(crate) fn drive_mob_effect_screen_input(mut input: MobEffectInput) {
             .runtime
             .screen_open_besides(&input.player, Some(Scene::MobEffects))
         || input.presentation.as_deref().is_some_and(|presentation| {
-            presentation.mod_ui().mod_panel_open() || presentation.mod_ui().experience_modal_open()
+            presentation.mod_ui().personal_modal_open()
+                || presentation.mod_ui().experience_modal_open()
         })
         || actor_unavailable;
     let keyboard: Vec<_> = input.keyboard.read().cloned().collect();

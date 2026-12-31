@@ -289,6 +289,7 @@ pub fn run(args: args::ClientArgs) -> Result<()> {
     let replay_directory = layout.user_data_root.join(crate::replay::DIRECTORY);
     let global_pack_root = layout.global_resource_packs_dir();
     let minecraft_import_config_root = layout.user_config_root.clone();
+    let namazu_config_root = layout.user_config_root.clone();
     pack_runtime::compile_cache::set_compile_cache_dir(layout.compiled_pack_cache_dir());
     let far_terrain_dir = layout.far_terrain_cache_dir();
     // Reclaim leftovers of crashed earlier sessions before this process
@@ -576,6 +577,9 @@ pub fn run(args: args::ClientArgs) -> Result<()> {
     app.add_systems(Update, crate::window_icon::apply);
     app.add_systems(Update, logging::apply_verbose_setting_changes);
     app.add_plugins(crate::hud_tools::HudToolsPlugin { screenshots_dir });
+    app.add_plugins(crate::namazu::NamazuPlugin {
+        config_root: namazu_config_root,
+    });
     // Account feeds also serve Profile in direct-address and external-socket runs.
     app.init_resource::<client_shell::menu::LauncherCoreSlot>();
     app.add_plugins(render::PresentModePolicyPlugin::new(present_mode_policy));

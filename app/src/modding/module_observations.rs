@@ -136,7 +136,7 @@ fn read_ping(
 }
 
 #[derive(Default)]
-struct PingPoll {
+pub(crate) struct PingPoll {
     worker: Option<PingWorker>,
     next_poll: Option<Instant>,
     session: u64,
@@ -146,7 +146,7 @@ struct PingPoll {
 
 impl PingPoll {
     /// Accepts only the current session's result and keeps at most one read outstanding.
-    fn sample(
+    pub(crate) fn sample(
         &mut self,
         session: u64,
         runtime_id: u64,

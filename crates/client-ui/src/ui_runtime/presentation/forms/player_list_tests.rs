@@ -183,6 +183,8 @@ fn touch_roster_heading_stays_below_utility_buttons_on_first_paint() {
         let safe = ui::SafeArea::new(12., 8., 14., 6.).unwrap();
         presentation.set_safe_area(safe);
         presentation.enable_touch_controls(true);
+        // Only the roster's own text is measured.
+        presentation.hide_namazu_readouts();
         let mut runtime = UiRuntime::new(1);
         runtime.session.player_roster.set_entries(names(8));
         runtime

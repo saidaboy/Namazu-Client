@@ -91,7 +91,7 @@ WiX Burn wizard embedding the same MSI; CI checks its embedded MSI hash against 
 verified package. Both install per user under `%LOCALAPPDATA%\Programs` (`windows_install` in
 `release-assets.json`), so installing and updating never need administrator approval. Setup, the
 installed executable, uninstall entry, Start menu and desktop shortcuts use the original
-`packaging/icons/cinnabar.svg` logo. No Mojang artwork is embedded.
+`packaging/icons/namazu.svg` logo. No Mojang artwork is embedded.
 
 The update manifest lists the per-user MSI under the `update_platforms` key (`windows-user-x86_64`).
 Clients installed before per-user packages read `windows-x86_64`, which keeps serving

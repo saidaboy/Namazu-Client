@@ -129,6 +129,7 @@ impl UiPresentationRuntime {
                 player_preview_icon: None,
             },
             gui_models: Default::default(),
+            namazu: Default::default(),
             hands: HandIcons {
                 left_hand_icon: None,
                 right_hand_icon: None,

@@ -87,9 +87,12 @@ fn a_refreshed_directory_keeps_the_pick_and_joins_the_ping_list() {
     );
 }
 
-/// A menu whose directory lists one server as a partner and as popular.
+/// A menu whose directory lists one server as a partner and as popular, with play counting
+/// switched on, since this client leaves it off by default.
 fn listed_menu() -> MenuRuntime {
     let mut menu = MenuRuntime::new(true, 2, "Player".into());
+    Arc::make_mut(&mut menu.preferences.settings_options)
+        .set(SettingId::CountServerPlay.index(), 1);
     menu.catalog.feeds.directory = Arc::new(directory());
     menu
 }

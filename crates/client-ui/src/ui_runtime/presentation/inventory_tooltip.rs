@@ -213,12 +213,26 @@ pub(super) fn bundle_lines(
 }
 
 /// The tooltip for one stack. A server-stated name wins over the item's own.
+#[cfg(test)]
 pub(super) fn tooltip_lines(
     runtime: &UiRuntime,
     ledger: &PlayerInventoryLedger,
     stack: &NetworkItemStack,
     identifier: Option<&str>,
     stated_name: Option<&str>,
+) -> Vec<TooltipLine> {
+    tooltip_lines_with(runtime, ledger, stack, identifier, stated_name, true)
+}
+
+/// The tooltip for one stack; `contents` adds vanilla's short list of a shulker box's items,
+/// which the full preview replaces.
+pub(super) fn tooltip_lines_with(
+    runtime: &UiRuntime,
+    ledger: &PlayerInventoryLedger,
+    stack: &NetworkItemStack,
+    identifier: Option<&str>,
+    stated_name: Option<&str>,
+    contents: bool,
 ) -> Vec<TooltipLine> {
     let facts = runtime.stack_facts(stack);
     let display = &facts.display;
@@ -257,7 +271,9 @@ pub(super) fn tooltip_lines(
         }
         lines.extend(equipment::lines(runtime, ledger, identifier, stack));
         lines.extend(fireworks::lines(runtime, identifier, &stack.extra_data));
-        lines.extend(contents::lines(runtime, ledger, identifier, &facts));
+        if contents {
+            lines.extend(contents::lines(runtime, ledger, identifier, &facts));
+        }
     }
     push_shown(
         &mut lines,

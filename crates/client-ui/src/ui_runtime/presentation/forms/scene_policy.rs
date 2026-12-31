@@ -95,7 +95,7 @@ impl UiPresentationRuntime {
         runtime: &UiRuntime,
         menu: &dyn MenuScene,
     ) -> bool {
-        self.screens.mod_ui.mod_panel_open()
+        self.screens.mod_ui.personal_modal_open()
             || self.base_absorbs_gameplay_input(player_runtime, runtime, menu)
     }
 

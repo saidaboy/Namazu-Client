@@ -6,8 +6,9 @@ use std::{
 };
 
 use super::{
-    ContainedItems, ItemDisplay, item_charged_projectile, item_contents, item_custom_color,
-    item_display, item_extra_damage, item_extra_unbreakable, item_has_enchantment_list,
+    ContainedItems, ItemDisplay, StoredItem, item_charged_projectile, item_contents,
+    item_custom_color, item_display, item_extra_damage, item_extra_unbreakable,
+    item_has_enchantment_list, stored_items,
 };
 
 const MAX_FACT_ENTRIES: usize = 1_024;
@@ -23,6 +24,7 @@ pub struct ItemStackFacts {
     charged_projectile: OnceLock<Option<Arc<str>>>,
     pub custom_color: Option<u32>,
     contents: OnceLock<ContainedItems>,
+    stored: OnceLock<Vec<StoredItem>>,
     // Retaining the source prevents its address being reused while it is cached.
     source: Arc<[u8]>,
 }
@@ -36,6 +38,11 @@ impl ItemStackFacts {
     /// The items a container item stores, decoded on the first request and then kept.
     pub fn contents(&self) -> &ContainedItems {
         self.contents.get_or_init(|| item_contents(&self.source))
+    }
+
+    /// Every stack a container item stores with its slot, decoded on the first request.
+    pub fn stored_items(&self) -> &[StoredItem] {
+        self.stored.get_or_init(|| stored_items(&self.source))
     }
 
     /// Decodes the optional projectile once, leaving ordinary stack consumers on the cheap path.
@@ -94,6 +101,7 @@ impl ItemStackFactsCache {
             charged_projectile: OnceLock::new(),
             custom_color: item_custom_color(source),
             contents: OnceLock::new(),
+            stored: OnceLock::new(),
             source: Arc::clone(source),
         });
         facts.prepare_projectile(source, crossbow);

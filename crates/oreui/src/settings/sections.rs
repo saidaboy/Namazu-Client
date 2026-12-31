@@ -41,7 +41,7 @@ pub(super) fn draw(
         SettingSection::Chat => chat(content),
         SettingSection::Discord => discord(content),
         SettingSection::Privacy => {
-            content.heading("Privacy", "Choose what Cinnabar shares about you.")?;
+            content.heading("Privacy", "Choose what Namazu Client shares about you.")?;
             options(content, SettingPanel::Privacy)
         }
         SettingSection::Server => content.heading(

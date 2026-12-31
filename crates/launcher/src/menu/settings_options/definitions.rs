@@ -567,11 +567,11 @@ settings! {
         [(SettingPanel::Controller, 3)], [], None, None;
     SwapGamepadXyButtons => "swap_gamepad_xy_buttons", toggle("options.swapGamepadXY", false),
         [(SettingPanel::Controller, 4)], [], None, None;
-    CinnabarVisible => "cinnabar_visible", toggle("Show me as a Cinnabar player", true),
+    CinnabarVisible => "cinnabar_visible", toggle("Show me as a Cinnabar player", crate::UPSTREAM_SERVICES),
         [(SettingPanel::GeneralNetwork, 0), (SettingPanel::Privacy, 0)], [], None, None;
-    CountServerPlay => "count_server_play", toggle("Count my play on listed servers", true),
+    CountServerPlay => "count_server_play", toggle("Count my play on listed servers", crate::UPSTREAM_SERVICES),
         [(SettingPanel::Privacy, 1)], [], None, None;
-    CinnabarBadges => "show_cinnabar_badges", toggle("Show Cinnabar badges", true),
+    CinnabarBadges => "show_cinnabar_badges", toggle("Show Cinnabar badges", crate::UPSTREAM_SERVICES),
         [(SettingPanel::GeneralNetwork, 1)], [], None, None;
     AutoUpdateEnabled => "auto_update_enabled", toggle("Check for updates automatically", super::super::updates::Preferences::DEFAULT.checks),
         [(SettingPanel::Updates, 1)], [], None, None;
@@ -621,7 +621,7 @@ settings! {
         [(SettingPanel::Appearance, 4)], [SettingsGroup::Video], None, Some("options.f5SelfVisuals.name");
     ShowOtherPlayerCosmetics => "show_other_player_cosmetics", toggle("options.showOtherPlayerCosmetics", ui::DEFAULT_SHOW_OTHER_PLAYER_COSMETICS),
         [(SettingPanel::Appearance, 5)], [SettingsGroup::Video], None, None;
-    DiscordPresence => "discord_presence", toggle("Discord Rich Presence", true),
+    DiscordPresence => "discord_presence", toggle("Discord Rich Presence", crate::UPSTREAM_SERVICES),
         [(SettingPanel::Discord, 0)], [SettingsGroup::Discord], None, Some("discord.settings.enabled");
     DiscordServerDetails => "discord_server_details", toggle("discord.settings.serverDetails", true),
         [(SettingPanel::DiscordDetails, 0)], [SettingsGroup::Discord], None, None;

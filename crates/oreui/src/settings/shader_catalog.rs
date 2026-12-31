@@ -65,13 +65,13 @@ fn detail(content: &mut Content<'_, '_>, category: Category, id: PackId) -> Resu
     content.heading(pack.name, &format!("By {}. {}", pack.creator, pack.summary))?;
     let device = match view.shader_catalog.device {
         Device::Unknown => "GPU requirements could not be checked.",
-        Device::Blocked => "This GPU can’t run shader packs in Cinnabar.",
+        Device::Blocked => "This GPU can’t run shader packs in Namazu Client.",
         Device::MeetsMinimum => "This GPU meets the shader renderer’s minimum requirement.",
     };
     content.label_text("Device compatibility", device)?;
     resources::caption(
         content,
-        "This pack’s compatibility and frame rate are unverified in Cinnabar.",
+        "This pack’s compatibility and frame rate are unverified in Namazu Client.",
     )?;
     let creator = (
         "Creator download",

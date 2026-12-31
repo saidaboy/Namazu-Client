@@ -5,9 +5,6 @@ name: Dev build
 # never holds it back, and it never touches a release or an update channel. Each build is named by
 # its commit and the 20 newest stay, so a tool can pin one.
 on:
-  schedule:
-    # GitHub can start a schedule hours late; this leaves time to finish before 06:00 UTC.
-    - cron: "17 21 * * *"
   workflow_dispatch:
 
 concurrency:

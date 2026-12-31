@@ -4,7 +4,7 @@
 #[macro_export]
 macro_rules! product_name {
     () => {
-        "Cinnabar"
+        "Namazu Client"
     };
 }
 
@@ -29,7 +29,12 @@ pub const DISCORD_INVITE_URL: &str = "https://discord.gg/MeEz7BEHcM";
 pub const PRODUCT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The `User-Agent` for every HTTP client this product runs, so services can attribute traffic to a release.
-pub const PRODUCT_USER_AGENT: &str = concat!(product_name!(), "/", env!("CARGO_PKG_VERSION"));
+/// An agent token holds no spaces, unlike the product name.
+pub const PRODUCT_USER_AGENT: &str = concat!("NamazuClient/", env!("CARGO_PKG_VERSION"));
+
+/// Whether this build signs players in to the upstream Cinnabar project's own services, which
+/// identify players to each other. This fork has no part in them, so it never connects.
+pub const UPSTREAM_SERVICES: bool = false;
 
 /// Whether touch is this platform's primary input: Android and iOS show the on-screen gameplay
 /// controls and start menus in touch mode. A hardware keyboard, mouse or controller still works.
@@ -83,7 +88,11 @@ mod embedding_tests {
     fn user_agent_names_the_product_and_release() {
         assert_eq!(
             super::PRODUCT_USER_AGENT,
-            format!("{}/{}", super::PRODUCT_NAME, super::PRODUCT_VERSION)
+            format!(
+                "{}/{}",
+                super::PRODUCT_NAME.replace(' ', ""),
+                super::PRODUCT_VERSION
+            )
         );
     }
 }

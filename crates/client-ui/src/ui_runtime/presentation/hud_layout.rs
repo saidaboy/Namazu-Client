@@ -55,6 +55,8 @@ pub struct HudFrame {
     pub cursor_icon: Option<IconRef>,
     /// Remaining durability of the presented cursor stack, including server corrections.
     pub cursor_durability: Option<f32>,
+    /// What the Namazu HUD elements draw.
+    pub namazu: super::publish::namazu::NamazuCapture,
     pub armor_icons: [Option<IconRef>; 4],
     pub armor_durability: [Option<f32>; 4],
     pub offhand_icon: Option<IconRef>,

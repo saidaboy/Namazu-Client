@@ -126,7 +126,7 @@ impl UiPresentationRuntime {
             // replacements. Personal modal surfaces own input outside the scene stack.
             let crosshair_visible = stack.receives_input(Scene::Gameplay)
                 && !self.touch_hides_crosshair()
-                && !self.screens.mod_ui.mod_panel_open()
+                && !self.screens.mod_ui.personal_modal_open()
                 && !self.screens.mod_ui.experience_modal_open();
             if host.over_world {
                 self.append_item_activation(
@@ -224,6 +224,7 @@ impl UiPresentationRuntime {
                                 metrics,
                                 content,
                             );
+                            self.append_namazu_hud(nodes, next, metrics, content);
                             self.append_player_list(
                                 player_runtime,
                                 runtime,
@@ -264,6 +265,7 @@ impl UiPresentationRuntime {
                             content,
                             container_start,
                         );
+                        self.append_namazu_preview(runtime, nodes, next, metrics, content);
                     }
                     Scene::Chat => {
                         self.append_chat_screen(
@@ -419,6 +421,7 @@ impl UiPresentationRuntime {
                 metrics,
                 content,
             );
+            self.append_namazu_screen(&mut nodes, &mut next_id, metrics, content);
             // Personal panels can admit host portraits while painting this frame.
             self.sync_server_ui_pages();
             let mut debug_eligibility =

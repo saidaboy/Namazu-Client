@@ -749,6 +749,16 @@ fn mod_nametag_rules_select_tags_by_actor_and_hud_state() {
         "a shown local player draws its own tag"
     );
     publish_with(&mut world, false, with_rules(Vec::new()));
+    assert_eq!(
+        tags(&mut world),
+        (true, true),
+        "the Namazu setting draws the own tag without a rule"
+    );
+    let mut presentation = world.resource_mut::<UiPresentationResource>();
+    let mut config = *presentation.namazu().config();
+    config.own_nametag = false;
+    presentation.namazu_mut().load(config);
+    publish_with(&mut world, false, with_rules(Vec::new()));
     assert_eq!(tags(&mut world), (false, true), "native has no own tag");
     let mut hide_remote = shown_players();
     hide_remote

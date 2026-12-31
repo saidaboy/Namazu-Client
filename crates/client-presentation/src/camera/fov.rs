@@ -38,6 +38,8 @@ pub struct CameraFovInputs {
     pub fov_effects_scale: f32,
     /// Signed actor death counter and the current actor tick fraction, absent while alive.
     pub death_ticks: Option<f32>,
+    /// The Namazu zoom's magnification; 1 while it is off.
+    pub zoom: f32,
 }
 
 impl Default for CameraFovInputs {
@@ -52,6 +54,7 @@ impl Default for CameraFovInputs {
             spyglass_scoping: false,
             fov_effects_scale: 1.0,
             death_ticks: None,
+            zoom: 1.0,
         }
     }
 }
@@ -89,6 +92,16 @@ impl CameraFovInputs {
         } else {
             current_fov
                 / (1.0 + 2.0 * (1.0 - PLAYER_DEATH_FOV_TICKS / (ticks + PLAYER_DEATH_FOV_TICKS)))
+        }
+    }
+
+    /// The player's own magnification, never below 1.
+    #[must_use]
+    pub fn magnification(&self) -> f32 {
+        if self.zoom.is_finite() {
+            self.zoom.max(1.0)
+        } else {
+            1.0
         }
     }
 
@@ -351,6 +364,17 @@ mod tests {
         }
         assert!((one.modifier() - 0.55).abs() < 1e-5);
         assert!((one.modifier() - many.modifier()).abs() < 1e-5);
+    }
+
+    #[test]
+    fn magnification_never_widens_the_view() {
+        for (zoom, expected) in [(4.0, 4.0), (0.2, 1.0), (f32::NAN, 1.0)] {
+            let inputs = CameraFovInputs {
+                zoom,
+                ..Default::default()
+            };
+            assert_eq!(inputs.magnification(), expected);
+        }
     }
 
     #[test]

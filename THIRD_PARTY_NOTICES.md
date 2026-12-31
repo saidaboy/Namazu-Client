@@ -104,9 +104,10 @@ values. The archive and its original notices remain local inputs.
 
 ## Window and installer icon
 
-- Files: `packaging/icons/cinnabar.svg`, `assets/branding/icon.png`
-- Provenance: original Cinnabar artwork; not Mojang content. The PNG is rasterized
-  from the SVG with `magick -background none packaging/icons/cinnabar.svg -resize 256x256 assets/branding/icon.png`.
+- Files: `packaging/icons/namazu.png`, `packaging/icons/namazu.svg`, `assets/branding/icon.png`,
+  `assets/branding/title.png`
+- Provenance: original artwork supplied for Namazu Client; not Mojang content. The SVG wraps the
+  1024 pixel PNG, and the other files are scaled from the same drawing.
 
 ## BedSim
 

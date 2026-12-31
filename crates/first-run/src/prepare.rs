@@ -34,7 +34,7 @@ fn compiler<'a>(
     let kit = layout.prep_kit();
     if !kit.is_dir() {
         bail!(
-            "installer preparation kit is missing at {}; reinstall Cinnabar",
+            "installer preparation kit is missing at {}; reinstall Namazu Client",
             kit.display()
         );
     }

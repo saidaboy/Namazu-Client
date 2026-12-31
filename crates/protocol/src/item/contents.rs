@@ -12,6 +12,7 @@ pub(super) const LISTED_CONTAINED_ITEMS: usize = 5;
 
 const TAG_BYTE: u8 = 1;
 const TAG_SHORT: u8 = 2;
+const TAG_INT: u8 = 3;
 const TAG_STRING: u8 = 8;
 const TAG_LIST: u8 = 9;
 const TAG_COMPOUND: u8 = 10;
@@ -38,6 +39,73 @@ pub struct ContainedItems {
     pub listed: Vec<Option<ContainedItem>>,
     /// Entries after the listed ones, whatever they hold.
     pub unlisted: usize,
+}
+
+/// Slots a stored list may address; larger lists are cut off, never grown into.
+pub const MAX_STORED_ITEMS: usize = 54;
+
+/// One stored stack with its slot and the facts a full contents view draws.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StoredItem {
+    /// The cell in the container, or the entry's own index when it states none.
+    pub slot: u8,
+    pub item: ContainedItem,
+    /// Whether its own user data lists enchantments.
+    pub enchanted: bool,
+    /// Durability damage in its own user data.
+    pub damage: u32,
+}
+
+/// Reads every stored stack with its slot; an absent or malformed list reads as empty.
+#[must_use]
+pub(super) fn stored_items(extra_data: &[u8]) -> Vec<StoredItem> {
+    read_stored(extra_data).unwrap_or_default()
+}
+
+/// Walks the whole list, as [`read_contents`] does, keeping entries that name an item.
+fn read_stored(extra_data: &[u8]) -> Option<Vec<StoredItem>> {
+    let mut cursor = decode_extra_nbt(extra_data)?;
+    let mut list = root_tag(&mut cursor, TAG_LIST, b"Items")?;
+    let element = read_u8(&mut list)?;
+    let count = usize::try_from(read_i32_le(&mut list)?).ok()?;
+    let mut stored = Vec::new();
+    for index in 0..count {
+        let entry = list;
+        skip_le_payload(&mut list, element, 2)?;
+        if element != TAG_COMPOUND || index >= MAX_STORED_ITEMS {
+            continue;
+        }
+        let Some(item) = read_item(entry) else {
+            continue;
+        };
+        let slot = compound_field(&mut { entry }, TAG_BYTE, b"Slot")
+            .and_then(|mut value| read_u8(&mut value))
+            .unwrap_or(index as u8);
+        if usize::from(slot) >= MAX_STORED_ITEMS {
+            continue;
+        }
+        let tag = |kind, name: &[u8]| {
+            let mut tag = compound_field(&mut { entry }, TAG_COMPOUND, b"tag")?;
+            compound_field(&mut tag, kind, name)
+        };
+        let enchanted = tag(TAG_LIST, b"ench")
+            .and_then(|mut ench| {
+                read_u8(&mut ench)?;
+                read_i32_le(&mut ench)
+            })
+            .is_some_and(|enchantments| enchantments > 0);
+        let damage = tag(TAG_INT, b"Damage")
+            .and_then(|mut value| read_i32_le(&mut value))
+            .and_then(|damage| u32::try_from(damage).ok())
+            .unwrap_or(0);
+        stored.push(StoredItem {
+            slot,
+            item,
+            enchanted,
+            damage,
+        });
+    }
+    Some(stored)
 }
 
 /// Reads a container item's `Items` list; an absent or malformed list reads as empty.

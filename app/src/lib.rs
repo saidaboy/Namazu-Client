@@ -33,6 +33,8 @@ mod melee;
 #[cfg(not(target_arch = "wasm32"))]
 mod modding;
 pub mod movement;
+#[cfg(not(target_arch = "wasm32"))]
+mod namazu;
 mod ordered_interactions;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod startup_feedback;

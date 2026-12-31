@@ -63,6 +63,7 @@ pub(crate) fn flush_inventory_network(
 /// without crossing a replaced session.
 pub(crate) fn flush_chat_network(
     #[cfg(not(target_arch = "wasm32"))] mut mods: Option<ResMut<crate::modding::ModRuntime>>,
+    #[cfg(not(target_arch = "wasm32"))] mut namazu: Option<ResMut<crate::namazu::NamazuCommands>>,
     player_runtime: bevy::prelude::Res<client_state::PlayerRuntime>,
     mut runtime: ResMut<UiRuntimeResource>,
     network: Res<NetworkHandle<PackApplication>>,
@@ -81,13 +82,25 @@ pub(crate) fn flush_chat_network(
     // Without an unsent request neither the handlers nor the flush change anything.
     #[cfg(not(target_arch = "wasm32"))]
     if runtime.pending_chat_sends().len() > runtime.in_flight_chat_sends() {
+        let mut own_command = false;
         runtime.decide_chat_sends(|request| {
+            if namazu
+                .as_deref_mut()
+                .is_some_and(|namazu| namazu.take_line(&request.message))
+            {
+                own_command = true;
+                return false;
+            }
             mods.as_deref_mut()
                 .and_then(crate::modding::ModRuntime::chat_send_handlers)
                 .is_none_or(|hosts| {
                     hosts.handle_chat_send(&request.message, request.player_authored)
                 })
         });
+        if own_command && runtime.chat_focused() {
+            // A phone's chat stays open after a line; the requested screen needs it closed.
+            runtime.dismiss_chat();
+        }
     }
     let unsent = runtime.pending_chat_sends().len() > runtime.in_flight_chat_sends();
     let chat: &mut client_ui::ui_runtime::UiRuntime = if unsent {

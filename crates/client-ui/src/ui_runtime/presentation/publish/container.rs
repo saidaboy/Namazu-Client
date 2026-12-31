@@ -103,12 +103,13 @@ fn capture_tooltip(
             return;
         }
         let identifier = items.identifier(&stack);
-        window_text.tooltip = presentation::inventory_tooltip::tooltip_lines(
+        window_text.tooltip = presentation::inventory_tooltip::tooltip_lines_with(
             runtime,
             runtime.inventory_ledger(player_runtime),
             &stack,
             identifier.as_deref(),
             name.as_deref(),
+            !presentation.namazu().config().shulker_preview,
         );
         if let Some(identifier) = identifier.as_deref() {
             window_text.tooltip.extend(

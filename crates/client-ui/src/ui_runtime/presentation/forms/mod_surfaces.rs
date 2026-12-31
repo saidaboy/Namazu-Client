@@ -115,7 +115,7 @@ impl UiPresentationRuntime {
                 .options()
                 .value(SettingId::HideHud)
                 == 0
-            && (!mod_ui.mod_panel_open() || mod_ui.mod_panel_shows_gameplay_hud())
+            && !mod_ui.personal_modal_hides_hud()
     }
 
     /// Draws the extension label through JSON-UI only while the gameplay HUD owns focus.

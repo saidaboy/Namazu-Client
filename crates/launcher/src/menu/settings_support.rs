@@ -41,7 +41,7 @@ impl SupportLink {
 
 /// Attribution shown for the font bundled with the client.
 pub fn font_licenses() -> String {
-    "Cinnangles Sans\n\nBundled with Cinnabar.".to_owned()
+    "Cinnangles Sans\n\nBundled with Namazu Client.".to_owned()
 }
 
 /// Transient account form. Do not include the one-time code in debug output.

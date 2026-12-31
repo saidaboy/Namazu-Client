@@ -124,6 +124,10 @@ path = "assets/panorama/"
 ownership_record = "THIRD_PARTY_NOTICES.md"
 
 [[owned_artifacts]]
+path = "packaging/icons/namazu.png"
+ownership_record = "THIRD_PARTY_NOTICES.md"
+
+[[owned_artifacts]]
 path = "assets/branding/"
 ownership_record = "THIRD_PARTY_NOTICES.md"
 

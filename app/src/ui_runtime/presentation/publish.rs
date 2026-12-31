@@ -320,10 +320,8 @@ pub(crate) fn prepare_ui_runtime(
     let settings = Arc::clone(&settings_snapshot.0);
     let hide_hud = settings.value(SettingId::HideHud) != 0;
     let death_screen = menu_visible && menu_scene == Some(launcher::menu::MenuScreen::Death);
-    let gameplay_hud_enabled = !hide_hud
-        && !death_screen
-        && (!presentation.mod_ui().mod_panel_open()
-            || presentation.mod_ui().mod_panel_shows_gameplay_hud());
+    let gameplay_hud_enabled =
+        !hide_hud && !death_screen && !presentation.mod_ui().personal_modal_hides_hud();
     let show_custom_item_models = settings.value(SettingId::ShowCustomItemModels) != 0;
     client_shell::ui_resources::update(&mut presentation, |presentation| {
         presentation.set_preview_equipment_assets(
@@ -687,6 +685,7 @@ pub(crate) fn prepare_ui_runtime(
     });
     let show_self_tag = (own_visibility == Some(NametagVisibility::Shown)
         || annotated_self
+        || presentation.namazu().config().own_nametag
         || settings.value(SettingId::F5SelfVisuals) != 0)
         && !first_person;
     // Name tags draw outside the UI frame, so their bounds and anchors change no frame input.

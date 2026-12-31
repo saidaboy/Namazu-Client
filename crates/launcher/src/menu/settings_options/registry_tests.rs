@@ -42,11 +42,15 @@ fn third_person_self_visuals_default_off() {
     assert!(settings.f5_self_visuals());
 }
 
-/// Badge display defaults on and remains independent of advertising this client's presence.
+/// Badge display needs Cinnabar's services, so it defaults with them, and it remains independent
+/// of advertising this client's presence.
 #[test]
-fn cinnabar_badge_display_is_independent_and_defaults_on() {
+fn cinnabar_badge_display_is_independent_and_defaults_with_the_upstream_services() {
     let mut settings = SettingsOptions::default();
-    assert_eq!(settings.value(SettingId::CinnabarBadges), 1);
+    for id in [SettingId::CinnabarBadges, SettingId::CinnabarVisible] {
+        assert_eq!(settings.value(id), i32::from(crate::UPSTREAM_SERVICES));
+    }
+    settings.set(SettingId::CinnabarBadges.index(), 1);
     settings.set(SettingId::CinnabarVisible.index(), 0);
     assert_eq!(settings.value(SettingId::CinnabarBadges), 1);
     settings.set(SettingId::CinnabarBadges.index(), 0);
@@ -744,12 +748,17 @@ fn plain_inventory_defaults_off_persists_and_resets_with_the_accessibility_group
     assert_eq!(settings.value(id), 0);
 }
 
-/// Play on listed servers counts by default, and neither a shared file nor a backup undoes an opt-out.
+/// Play counting defaults with Cinnabar's services, and neither a shared file nor a backup undoes
+/// an opt-out.
 #[test]
 fn an_import_never_turns_play_counting_back_on() {
     let index = SettingId::CountServerPlay.index();
-    let defaults = SettingsOptions::default();
-    assert_eq!(defaults.value(SettingId::CountServerPlay), 1);
+    let mut defaults = SettingsOptions::default();
+    assert_eq!(
+        defaults.value(SettingId::CountServerPlay),
+        i32::from(crate::UPSTREAM_SERVICES)
+    );
+    defaults.set(index, 1);
     let mut opted_out = defaults.clone();
     opted_out.set(index, 0);
     let restarted = SettingsOptions::decode(&serde_json::to_vec(&opted_out).unwrap()).unwrap();

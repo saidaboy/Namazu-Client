@@ -44,7 +44,7 @@ sdk_path="$(xcrun --sdk iphoneos --show-sdk-path)"
 out="$repo_root/target/ios"
 stage="$out/stage"
 app="$stage/Payload/$executable.app"
-ipa="$out/$product-$version-unsigned.ipa"
+ipa="$out/${product// /-}-$version-unsigned.ipa"
 rm -rf "$stage" "$ipa"
 mkdir -p "$app"
 

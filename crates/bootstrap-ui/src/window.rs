@@ -6,7 +6,7 @@ use winit::{
     window::{Icon, Window, WindowAttributes},
 };
 
-// Rasterized from packaging/icons/cinnabar.svg; shared with the Windows installer artwork.
+// Rasterized from packaging/icons/namazu.png; shared with the Windows installer artwork.
 use launcher::branding::ICON as ICON_BYTES;
 
 /// The environment variable an embedding sets to rename the game and bootstrap windows.

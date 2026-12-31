@@ -1,6 +1,6 @@
 {
-  "bundle_id": "app.cinnabar.client",
-  "executable": "Cinnabar",
+  "bundle_id": "app.namazu.client",
+  "executable": "Namazu",
   "resource_dir": "local",
   "required_carriers": [
     "item-facts-v2259.bin",

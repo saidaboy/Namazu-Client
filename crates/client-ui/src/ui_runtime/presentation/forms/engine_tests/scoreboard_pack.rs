@@ -249,6 +249,8 @@ fn indexed_scoreboard_pack_survives_apply_switch_remove_at_two_gui_scales() {
         let mut runtime = session(&mut player);
         let mut presentation = presentation();
         presentation.set_gui_scale_preference(Some(scale));
+        // The checked pack regions lie under the default place of these readouts.
+        presentation.hide_namazu_readouts();
         for (stage, color) in [None, Some(GREEN), Some(BLUE), None, Some(GREEN)]
             .into_iter()
             .enumerate()

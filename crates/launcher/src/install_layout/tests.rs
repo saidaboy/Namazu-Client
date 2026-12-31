@@ -299,16 +299,16 @@ fn resolves_windows_app_layout_and_user_roots() {
     );
     assert_eq!(
         layout.auth_cache(),
-        PathBuf::from("C:/Users/dev/AppData/Local/Cinnabar/auth/microsoft-token.json")
+        PathBuf::from("C:/Users/dev/AppData/Local/Namazu Client/auth/microsoft-token.json")
     );
     // Downloaded art stays where earlier cores cached it, so upgrades keep their cache.
     assert_eq!(
         layout.launcher_artwork_dir(),
-        PathBuf::from("C:/Users/dev/AppData/Local/Cinnabar/auth/catalog-cache/artwork")
+        PathBuf::from("C:/Users/dev/AppData/Local/Namazu Client/auth/catalog-cache/artwork")
     );
     assert_eq!(
         layout.resource_pack_cache_dir(),
-        PathBuf::from("C:/Users/dev/AppData/Local/Cinnabar/resource-packs/v1/objects")
+        PathBuf::from("C:/Users/dev/AppData/Local/Namazu Client/resource-packs/v1/objects")
     );
 }
 
@@ -357,7 +357,9 @@ fn resolves_macos_app_bundle() {
     );
     assert_eq!(
         layout.resource_pack_cache_dir(),
-        PathBuf::from("/Users/dev/Library/Application Support/Cinnabar/resource-packs/v1/objects")
+        PathBuf::from(
+            "/Users/dev/Library/Application Support/Namazu Client/resource-packs/v1/objects"
+        )
     );
 }
 

@@ -42,9 +42,9 @@ use {
 
 const CONSENT_ENV: &str = "CINNABAR_ACCEPT_MOJANG_EULA";
 #[cfg(not(target_os = "android"))]
-const CONSENT_BODY: &str = "Cinnabar is for people who own Minecraft. Setup downloads the official sample resource pack and the Java Edition client from Mojang. It keeps only the Java font files. Local worlds may download the dedicated server separately. Cinnabar never redistributes these downloads.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.";
+const CONSENT_BODY: &str = "Namazu Client is for people who own Minecraft. Setup downloads the official sample resource pack and the Java Edition client from Mojang. It keeps only the Java font files. Local worlds may download the dedicated server separately. Namazu Client never redistributes these downloads.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.";
 #[cfg(target_os = "android")]
-const CONSENT_BODY: &str = "Cinnabar is for people who own Minecraft. Setup downloads the official sample resource pack, Java Edition client and dedicated server from Mojang. It keeps only the font files from the Java client. Cinnabar prepares these resources on this device and never redistributes them. Local worlds may need preparation again after an app update.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.";
+const CONSENT_BODY: &str = "Namazu Client is for people who own Minecraft. Setup downloads the official sample resource pack, Java Edition client and dedicated server from Mojang. It keeps only the font files from the Java client. Namazu Client prepares these resources on this device and never redistributes them. Local worlds may need preparation again after an app update.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.";
 const EULA_URL: &str = "https://www.minecraft.net/eula";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -271,14 +271,14 @@ fn ensure_with(
     prompter.info(
         &title,
         if is_update {
-            "Updating game assets for this version of Cinnabar. This takes a few minutes."
+            "Updating game assets for this version of Namazu Client. This takes a few minutes."
         } else {
             "Preparing game assets. This happens once and takes a few minutes."
         },
     );
     match prepare(layout, &AtomicBool::new(false), &mut report) {
         Ok(()) => {
-            prompter.info(&title, "Setup finished. Starting Cinnabar.");
+            prompter.info(&title, "Setup finished. Starting Namazu Client.");
             Ok(Outcome::Prepared)
         }
         Err(error) => {

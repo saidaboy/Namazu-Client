@@ -1,22 +1,6 @@
 name: JSON-UI editor site
 
 on:
-  push:
-    branches:
-      - dev
-      - main
-    # Broad on purpose: building takes no longer than working out whether the site changed.
-    paths:
-      - crates/**
-      - tools/jsonui-editor/**
-      - tools/figma-plugin/**
-      - assets/**
-      - THIRD_PARTY_NOTICES.md
-      - Cargo.toml
-      - Cargo.lock
-      - rust-toolchain.toml
-      - Makefile
-      - .github/workflows/jsonui-editor-pages.yml
   workflow_dispatch:
 
 permissions:

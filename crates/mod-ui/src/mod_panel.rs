@@ -298,6 +298,21 @@ impl ModUi {
         self.mod_panel.as_ref().is_some_and(|panel| panel.open)
     }
 
+    /// Lets a client-owned screen hold input the way an open personal panel does.
+    pub fn set_native_modal(&mut self, open: bool) {
+        self.native_modal = open;
+    }
+
+    /// Whether a personal panel or a client-owned screen owns input over the game.
+    pub fn personal_modal_open(&self) -> bool {
+        self.native_modal || self.mod_panel_open()
+    }
+
+    /// Whether the open personal panel hides the gameplay HUD; client-owned screens keep it.
+    pub fn personal_modal_hides_hud(&self) -> bool {
+        self.mod_panel_open() && !self.mod_panel_shows_gameplay_hud()
+    }
+
     /// The open panel's owner and where it was last laid out over the HUD root, for
     /// `panel.read-layout`; none while no panel is open.
     pub fn mod_panel_layout(&self) -> Option<(PanelUiOwner, ui::mod_hud::PanelLayout)> {

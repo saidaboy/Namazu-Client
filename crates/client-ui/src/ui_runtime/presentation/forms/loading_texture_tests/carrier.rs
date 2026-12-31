@@ -223,14 +223,17 @@ fn dimension_frame_draws_brand_and_backdrop_without_source_files() {
     let width = title.max().x() - title.min().x();
     let height = title.max().y() - title.min().y();
     let logo = pixels.get_pixel(
-        (title.min().x() + width * 0.05) as u32,
-        (title.min().y() + height * 0.4) as u32,
+        (title.min().x() + width * 0.5) as u32,
+        (title.min().y() + height * 0.1) as u32,
     );
+    let original = image::load_from_memory(launcher::branding::TITLE)
+        .unwrap()
+        .into_rgba8();
+    let artwork = original.get_pixel(original.width() / 2, original.height() / 10);
     assert!(
-        logo[0] > 100 && logo[0] > logo[1] && logo[0] > logo[2],
-        "{logo:?}"
+        (0..3).all(|channel| logo[channel].abs_diff(artwork[channel]) <= 4),
+        "{logo:?} is not the artwork's {artwork:?}"
     );
-    let original = image::load_from_memory(launcher::branding::TITLE).unwrap();
     let aspect = original.width() as f32 / original.height() as f32;
     assert!((width / height - aspect).abs() < 0.02);
     assert!(

@@ -51,10 +51,10 @@ if (-not (Test-Path $font)) { throw "missing $font" }
 Copy-Item $font (Join-Path $resources "fonts")
 
 $icon = Join-Path $outPath "cinnabar.ico"
-magick -background none -density 384 (Join-Path $PSScriptRoot "../icons/cinnabar.svg") -define icon:auto-resize=256,128,64,48,32,16 $icon
+magick (Join-Path $PSScriptRoot "../icons/namazu.png") -define icon:auto-resize=256,128,64,48,32,16 $icon
 if ($LASTEXITCODE -ne 0) { throw "icon rendering failed" }
 $logo = Join-Path $outPath "cinnabar.png"
-magick -background none (Join-Path $PSScriptRoot "../icons/cinnabar.svg") -resize 64x64 $logo
+magick (Join-Path $PSScriptRoot "../icons/namazu.png") -resize 64x64 $logo
 if ($LASTEXITCODE -ne 0) { throw "logo rendering failed" }
 & (Join-Path $PSScriptRoot "set-executable-icon.ps1") -Executable (Join-Path $payload "cinnabar.exe") -Icon $icon
 
@@ -69,8 +69,8 @@ $perUser = $sourceAssets.PSObject.Properties.Name -contains "update_platforms" -
     $sourceAssets.update_platforms.PSObject.Properties.Name -contains "windows"
 $scope = if ($perUser) { "perUser" } else { "perMachine" }
 $bundleCode = if ($perUser) { $install.bundle_upgrade_code } else { $install.machine_bundle_upgrade_code }
-$msi = Join-Path $outPath "Cinnabar-$version-x64.msi"
-$machineMsi = Join-Path $outPath "Cinnabar-$version-x64-machine.msi"
+$msi = Join-Path $outPath "Namazu-Client-$version-x64.msi"
+$machineMsi = Join-Path $outPath "Namazu-Client-$version-x64-machine.msi"
 foreach ($package in @(@{ Scope = $scope; Out = $msi }, @{ Scope = "perMachine"; Out = $machineMsi })) {
     wix build -arch x64 -d Version=$version -d Payload=$payload -d Icon=$icon -d "Scope=$($package.Scope)" `
         -d "InstallParent=$($install.parent)" -d "InstallFolder=$($install.folder)" `
@@ -80,7 +80,7 @@ foreach ($package in @(@{ Scope = $scope; Out = $msi }, @{ Scope = "perMachine";
     if ($LASTEXITCODE -ne 0) { throw "wix build failed for $($package.Scope)" }
     & (Join-Path $PSScriptRoot "sign.ps1") -Path $package.Out
 }
-$setup = Join-Path $outPath "Cinnabar-$version-x64-setup.exe"
+$setup = Join-Path $outPath "Namazu-Client-$version-x64-setup.exe"
 wix build -arch x64 -ext WixToolset.BootstrapperApplications.wixext -d Version=$version -d Msi=$msi -d Icon=$icon -d Logo=$logo -d "BundleUpgradeCode=$bundleCode" -o $setup (Join-Path $PSScriptRoot "setup.wxs")
 if ($LASTEXITCODE -ne 0) { throw "setup bundle build failed" }
 & (Join-Path $PSScriptRoot "execution-level.ps1") -Executable $setup

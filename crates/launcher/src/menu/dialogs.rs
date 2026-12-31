@@ -136,9 +136,9 @@ pub fn dialog(view: &MenuView, dialog: MenuDialog, translate: Translate<'_>) -> 
             "Remove ownership account?".into(),
             // Only builds with an account source show this, so the platform's store is the one to name.
             match crate::ownership::LOCAL_STORE {
-                Some(crate::ownership::Store::Microsoft) => "Cinnabar uses this Microsoft account only to confirm that you own Minecraft. Without it, Cinnabar needs Minecraft installed from the Microsoft Store or the Xbox app, or a new sign-in, the next time it starts.",
-                Some(crate::ownership::Store::Android) => "Cinnabar uses this Microsoft account only to confirm that you own Minecraft. Without it, Cinnabar needs Minecraft installed from Google Play, or a new sign-in, the next time it starts.",
-                None => "Cinnabar uses this Microsoft account only to confirm that you own Minecraft. Without it, Cinnabar asks you to sign in again the next time it starts.",
+                Some(crate::ownership::Store::Microsoft) => "Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client needs Minecraft installed from the Microsoft Store or the Xbox app, or a new sign-in, the next time it starts.",
+                Some(crate::ownership::Store::Android) => "Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client needs Minecraft installed from Google Play, or a new sign-in, the next time it starts.",
+                None => "Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client asks you to sign in again the next time it starts.",
             }
             .into(),
             "Remove".into(),

@@ -39,6 +39,7 @@ pub mod menu_artwork;
 pub mod menu_branding;
 pub mod menu_scroll;
 mod mod_panel_font;
+pub mod namazu;
 mod runtime_assets;
 
 pub mod nametag_atlas;
@@ -162,6 +163,8 @@ pub struct UiPresentationRuntime {
     nametags: NametagPresentation,
     preview: PlayerPreviewState,
     gui_models: gui_models::GuiModels,
+    /// The Namazu HUD, its settings and its screens.
+    namazu: namazu::NamazuState,
     hands: HandIcons,
     menu: MenuPresentation,
     time: SceneTime,

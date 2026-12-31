@@ -4,8 +4,6 @@ name: Performance budget ratchet
 # from the counts ci.yml's newest full run on main uploaded. It never raises a budget. GitHub does
 # not start CI for a pull request opened with the workflow token; close and reopen it to run CI.
 on:
-  schedule:
-    - cron: "23 8 * * 1"
   workflow_dispatch:
 
 concurrency:

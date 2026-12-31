@@ -138,3 +138,67 @@ fn absent_empty_and_malformed_lists_hold_nothing() {
         );
     }
 }
+
+/// Adds a slot, and optionally a tag with damage and an enchantment, to a stored stack.
+fn slotted(name: &str, count: u8, slot: u8, damage: Option<i32>) -> Vec<u8> {
+    let mut out = item(name, count, 0);
+    out.pop();
+    named(&mut out, TAG_BYTE, "Slot");
+    out.push(slot);
+    if let Some(damage) = damage {
+        named(&mut out, TAG_COMPOUND, "tag");
+        named(&mut out, TAG_INT, "Damage");
+        out.extend(damage.to_le_bytes());
+        named(&mut out, TAG_LIST, "ench");
+        out.push(TAG_COMPOUND);
+        out.extend(1i32.to_le_bytes());
+        out.extend([0, 0]);
+    }
+    out.push(0);
+    out
+}
+
+#[test]
+fn a_full_shulker_keeps_every_stack_in_its_own_slot() {
+    let entries: Vec<_> = (0..27)
+        .map(|slot| slotted("minecraft:dirt", slot + 1, 26 - slot, None))
+        .collect();
+    let stored = stored_items(&items(&entries));
+    assert_eq!(stored.len(), 27);
+    for (index, stack) in stored.iter().enumerate() {
+        assert_eq!(usize::from(stack.slot), 26 - index);
+        assert_eq!(usize::from(stack.item.count), index + 1);
+        assert!(!stack.enchanted);
+        assert_eq!(stack.damage, 0);
+    }
+}
+
+#[test]
+fn a_stored_tool_keeps_its_damage_and_glint() {
+    let stored = stored_items(&items(&[
+        slotted("minecraft:diamond_sword", 1, 4, Some(100)),
+        item("minecraft:stone", 3, 0),
+        item("", 1, 0),
+        slotted("minecraft:dirt", 1, 200, None),
+    ]));
+    assert_eq!(stored.len(), 2);
+    assert_eq!((stored[0].slot, stored[0].damage), (4, 100));
+    assert!(stored[0].enchanted);
+    // An entry without a slot takes its place in the list.
+    assert_eq!((stored[1].slot, stored[1].item.count), (1, 3));
+}
+
+#[test]
+fn malformed_stored_lists_hold_nothing() {
+    let one = slotted("minecraft:dirt", 1, 0, None);
+    let mut truncated = items(&[one.clone(), one]);
+    truncated.truncate(truncated.len() - 4);
+    for extra in [
+        Vec::new(),
+        vec![1, 2, 3],
+        truncated,
+        list(TAG_BYTE, 6, &[7; 6]),
+    ] {
+        assert!(stored_items(&extra).is_empty(), "{extra:?}");
+    }
+}

@@ -252,9 +252,9 @@ impl MenuRuntime {
         );
         self.catalog.feeds.account_error = match removed {
             Ok(()) => None,
-            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-                Some("Cinnabar is checking ownership with this account. Try again shortly.".into())
-            }
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => Some(
+                "Namazu Client is checking ownership with this account. Try again shortly.".into(),
+            ),
             Err(error) => {
                 bevy::log::warn!(kind = ?error.kind(), "ownership account not removed");
                 Some("Could not remove the ownership account.".into())
