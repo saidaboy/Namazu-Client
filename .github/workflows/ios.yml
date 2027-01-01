@@ -20,8 +20,8 @@ permissions:
 jobs:
   ipa:
     name: Build arm64 IPA
-    runs-on: macos-26
-    timeout-minutes: 120
+    runs-on: macos-26-intel
+    timeout-minutes: 240
     env:
       # Parallel codegen without LTO keeps this build affordable.
       CINNABAR_IOS_PROFILE: play
@@ -61,8 +61,6 @@ jobs:
           restore-keys: |
             ios-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', 'core/go.sum') }}-
             ios-${{ runner.os }}-
-      - name: Install the icon renderer
-        run: brew install librsvg
       - name: Build the IPA
         run: bash packaging/ios/build-ipa.sh
       - name: Save the fork build cache

@@ -9,6 +9,8 @@ for size in "$@"; do
         rsvg-convert -w "$size" -h "$size" "$here/namazu.svg" -o "$out/icon-$size.png"
     elif command -v magick >/dev/null 2>&1; then
         magick "$here/namazu.png" -resize "${size}x${size}" "$out/icon-$size.png"
+    elif command -v sips >/dev/null 2>&1; then
+        sips -z "$size" "$size" "$here/namazu.png" --out "$out/icon-$size.png" >/dev/null
     else
         echo 'install librsvg (rsvg-convert) or ImageMagick to render icons' >&2; exit 1
     fi
