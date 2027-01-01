@@ -1,8 +1,8 @@
 name: Android
 
 # Builds the experimental arm64 APK for Android packaging/release workflow changes and on
-# demand, so the Android target keeps compiling. The APK is signed with a throwaway key per run;
-# installing a later build means uninstalling first.
+# demand, so the Android target keeps compiling. That APK is signed with a throwaway key per run. Runs by
+# hand also sign one with the release key, so later builds can update it.
 on:
   pull_request:
     paths:
@@ -86,5 +86,58 @@ jobs:
         with:
           name: cinnabar-android-arm64
           path: target/android/*-arm64-v8a.apk
+          if-no-files-found: error
+          retention-days: 14
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-android-arm64
+          path: target/android/aligned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  # A separate runner, so nothing the build ran shares a machine with the release keystore.
+  sign:
+    name: Sign the release APK
+    needs: apk
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: unsigned-android-arm64
+          path: ${{ runner.temp }}/unsigned
+      - name: Install the pinned Android build tools
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("packaging/android/runtime.json"))["build_tools"])')"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;$version" >/dev/null
+          echo "APKSIGNER=$ANDROID_HOME/build-tools/$version/apksigner" >> "$GITHUB_ENV"
+      - name: Sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CINNABAR_ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.CINNABAR_ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.CINNABAR_ANDROID_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.CINNABAR_ANDROID_KEY_PASSWORD }}
+        run: |
+          : "${KEYSTORE_BASE64:?Configure the Android release keystore secret}"
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/android-release.XXXXXX.keystore")"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)"$/\1/p' Cargo.toml)"
+          mkdir -p "$RUNNER_TEMP/signed"
+          apk="$RUNNER_TEMP/signed/Namazu-Client-${version:?}-arm64-v8a.apk"
+          "$APKSIGNER" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$apk" "$RUNNER_TEMP/unsigned/aligned.apk"
+          "$APKSIGNER" verify --print-certs "$apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: namazu-android-arm64-signed
+          path: ${{ runner.temp }}/signed/*.apk
           if-no-files-found: error
           retention-days: 14
