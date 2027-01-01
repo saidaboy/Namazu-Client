@@ -1,7 +1,8 @@
 name: Namazu Windows
 
 # Builds the unsigned Windows installer for `windows/*` branches and on demand. The installer carries
-# no game assets: the first launch prepares them on the PC.
+# no game assets: the first launch prepares them on the PC. Windows may warn about an unknown
+# publisher because nothing signs it.
 on:
   push:
     branches:
