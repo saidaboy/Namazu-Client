@@ -1,6 +1,6 @@
 //! Small painting helpers in GUI pixels, on the physical pixel grid.
 
-use super::super::{HudTexturePages, rect};
+use super::super::{HudTexturePages, publish::namazu::PreviewStack, rect};
 use assets::{HudTextureRole, RuntimeFontCatalog};
 use ui::{IconRef, TextLayoutCache, TextShadow, UiNode, UiNodeId, UiVisual};
 use ui_engine::text_metrics::TextMetrics;
@@ -274,6 +274,21 @@ impl Painter<'_> {
             [x + 2.0, y + 13.0, (13.0 * fraction).round().max(1.0), 1.0],
             durability_color(fraction),
         );
+    }
+
+    /// A stack's icon, durability and count in a 16-pixel cell at `[x, y]`.
+    pub fn stack(&mut self, at: [f32; 2], stack: &PreviewStack) {
+        let cell = [at[0], at[1], 16.0, 16.0];
+        match stack.icon {
+            Some(icon) => self.icon(cell, icon),
+            None => self.label(cell, 1.0, "?", WHITE, true),
+        }
+        if let Some([left, full]) = stack.durability
+            && left < full
+        {
+            self.durability_bar(at, left as f32 / full as f32);
+        }
+        self.count(at, stack.count);
     }
 
     /// A stack count in vanilla's corner of a 16-pixel icon at `[x, y]`.

@@ -149,7 +149,7 @@ impl UiPresentationRuntime {
                     let saved = view.settings_options.touch_layout();
                     Some(Card {
                         editor_label: button.map_or_else(
-                            || builtin_label(name).into(),
+                            || launcher::words::shown(builtin_label(name)).into(),
                             |button| button.label.clone(),
                         ),
                         position: saved.position(&key),

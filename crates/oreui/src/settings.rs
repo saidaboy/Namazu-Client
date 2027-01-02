@@ -7,7 +7,6 @@ mod gui_scale;
 mod labels;
 mod layout;
 mod localization;
-mod mods;
 mod navigation;
 pub(super) mod picker;
 mod presets;

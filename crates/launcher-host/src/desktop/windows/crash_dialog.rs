@@ -70,7 +70,10 @@ fn task_dialog(title: &str, body: &str) -> Option<CrashChoice> {
     let function = unsafe { GetProcAddress(module, c"TaskDialogIndirect".as_ptr().cast()) }?;
     // SAFETY: TaskDialogIndirect has exactly this signature in Common Controls 6.
     let function: TaskDialogIndirect = unsafe { std::mem::transmute(function) };
-    let labels: Vec<Vec<u16>> = BUTTONS.iter().map(|(_, label, _)| wide(label)).collect();
+    let labels: Vec<Vec<u16>> = BUTTONS
+        .iter()
+        .map(|(_, label, _)| wide(&launcher::words::shown(label)))
+        .collect();
     let buttons: Vec<TASKDIALOG_BUTTON> = BUTTONS
         .iter()
         .zip(&labels)
@@ -109,7 +112,10 @@ fn task_dialog(title: &str, body: &str) -> Option<CrashChoice> {
 /// The same choices without a task dialog: Yes restarts, No opens the folder.
 fn message_box(title: &str, body: &str) -> CrashChoice {
     let body = format!(
-        "{body}\n\nSelect Yes to restart, No to open the report folder or Cancel to close."
+        "{body}\n\n{}",
+        launcher::words::shown(
+            "Select Yes to restart, No to open the report folder or Cancel to close."
+        )
     );
     let (title, body) = (wide(title), wide(&body));
     // SAFETY: Both strings are NUL-terminated and outlive the call; no owner window.

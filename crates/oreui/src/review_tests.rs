@@ -41,20 +41,14 @@ fn friends_view() -> MenuView {
 }
 
 #[test]
-fn touch_hosts_keep_picker_actions_for_resources_mods_skins_and_worlds() {
+fn touch_hosts_keep_picker_actions_for_resources_skins_and_worlds() {
     use launcher::menu::{LocalWorldAction, settings_sections::SettingSection};
     use std::sync::Arc;
 
-    for (section, import) in [
-        (
-            SettingSection::GlobalTexturePack,
-            MenuAction::GlobalResources(launcher::global_resources::Action::Import),
-        ),
-        (
-            SettingSection::Mods,
-            MenuAction::Mods(launcher::mods::Action::Import),
-        ),
-    ] {
+    for (section, import) in [(
+        SettingSection::GlobalTexturePack,
+        MenuAction::GlobalResources(launcher::global_resources::Action::Import),
+    )] {
         let mut view = crate::test_support::settings_view(section.definition().name);
         let storage = Arc::make_mut(&mut view.storage);
         storage.accepts_file_drops = false;

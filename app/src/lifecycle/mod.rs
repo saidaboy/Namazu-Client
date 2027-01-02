@@ -58,6 +58,9 @@ pub fn run_crash_monitor() -> i32 {
         return 2;
     };
     let layout = InstallLayout::discover().ok();
+    if let Some(layout) = &layout {
+        launcher::words::follow_settings(layout);
+    }
     let code = match crash_monitor::run(&args, layout.as_ref()) {
         Ok(_) => 0,
         Err(error) => {
@@ -142,6 +145,7 @@ fn start_session(replay: bool) -> Result<InstallLayout> {
     static SESSION_FILES: Once = Once::new();
     LOGGING.call_once(|| crate::app::logging::install(crate::app::logging::Process::Client));
     let layout = InstallLayout::discover().context("resolve install layout")?;
+    launcher::words::follow_settings(&layout);
     SESSION_FILES.call_once(|| {
         seed_settings(&layout);
         crate::app::logging::apply_saved_verbose_setting(&layout);

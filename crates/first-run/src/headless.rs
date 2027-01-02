@@ -9,7 +9,7 @@ use std::{
 };
 
 use anyhow::Result;
-use launcher::install_layout::InstallLayout;
+use launcher::{install_layout::InstallLayout, words::say};
 use launcher_host::local_worlds::WorldError;
 
 use crate::{
@@ -135,6 +135,8 @@ pub fn prepare_headless(
     consent: impl FnOnce(&str, &str) -> bool,
     mut progress: impl FnMut(&Progress),
 ) -> Result<Outcome> {
+    #[cfg(not(test))]
+    launcher::words::follow_settings(layout);
     let updating = updating(layout);
     let mut meter = Meter::default();
     prepare_with(
@@ -206,7 +208,7 @@ fn prepare_with(
     let needs_consent = !consent_recorded(layout);
     if needs_consent {
         report(Status::awaiting_consent());
-        if !consent(&setup_title(None), CONSENT_BODY) {
+        if !consent(&say(setup_title(None)), &say(CONSENT_BODY)) {
             report(Status::failed("Declined", "setup declined"));
             return Ok(Outcome::Quit);
         }

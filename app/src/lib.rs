@@ -31,6 +31,11 @@ pub mod lifecycle;
 pub mod local_player;
 mod melee;
 #[cfg(not(target_arch = "wasm32"))]
+#[allow(
+    dead_code,
+    unused_imports,
+    reason = "Namazu Client loads no mods, and server experiences still share the drawing and policy code"
+)]
 mod modding;
 pub mod movement;
 #[cfg(not(target_arch = "wasm32"))]

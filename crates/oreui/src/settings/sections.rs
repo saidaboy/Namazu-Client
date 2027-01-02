@@ -87,7 +87,6 @@ pub(super) const fn panel_heading(panel: SettingPanel) -> &'static str {
         | SettingPanel::Replays
         | SettingPanel::GlobalResources
         | SettingPanel::Updates
-        | SettingPanel::ModUpdates
         | SettingPanel::CreatorCoordinates
         | SettingPanel::Chat
         | SettingPanel::Discord

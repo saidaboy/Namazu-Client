@@ -672,7 +672,7 @@ fn layout_catalog(
             0.65,
         ),
     ] {
-        controls.push(serde_json::json!({name: {"type":"label", "text":text,
+        controls.push(serde_json::json!({name: {"type":"label", "text":launcher::words::shown(text),
             "localize":false, "font_scale_factor":scale, "shadow":true, "text_alignment":"center",
             "anchor_from":"top_middle", "anchor_to":"top_middle", "offset":[0,y],
             "size":["100%",14], "color":[1,1,1], "visible":false,

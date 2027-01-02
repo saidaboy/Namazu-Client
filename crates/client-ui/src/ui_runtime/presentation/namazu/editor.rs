@@ -1,4 +1,5 @@
-//! The layout editor `/namazuedit` opens: drag an element to move it, its corner to resize it.
+//! The layout editor `/namazu` opens: drag an element to move it, its corner to resize it. The
+//! button in the middle opens the module list.
 
 use super::{
     Drag, Hit, NamazuState,
@@ -9,6 +10,8 @@ use super::{
 
 /// The toolbar's natural size.
 const TOOLBAR: [f32; 2] = [236.0, 58.0];
+/// The module button's natural size.
+const MODULES: [f32; 2] = [124.0, 28.0];
 /// Half the size of the drawn resize corner, and of the area that grabs it.
 const CORNER: f32 = 3.0;
 const CORNER_REACH: f32 = 9.0;
@@ -34,21 +37,38 @@ fn centred(at: [f32; 2], reach: f32) -> [f32; 4] {
     [at[0] - reach, at[1] - reach, reach * 2.0, reach * 2.0]
 }
 
+/// Shares of the free height a centred box tries, in order.
+const MODULE_PLACES: [f32; 5] = [0.5, 0.42, 0.58, 0.34, 0.66];
+const TOOLBAR_PLACES: [f32; 6] = [0.78, 0.7, 0.22, 0.88, 0.12, 0.64];
+
 impl NamazuState {
-    /// The toolbar's place: the middle of the screen, or the first place clear of every element.
-    fn toolbar_at(&self, size: [f32; 2], viewport: [f32; 2]) -> [f32; 2] {
+    /// The first of `shares` where a centred box of `size` is clear of every element and `taken`.
+    fn clear_place(
+        &self,
+        size: [f32; 2],
+        viewport: [f32; 2],
+        shares: &[f32],
+        taken: Option<[f32; 4]>,
+    ) -> [f32; 2] {
         let free = [viewport[0] - size[0], viewport[1] - size[1]];
-        let places = [0.5, 0.3, 0.7, 0.12, 0.88].map(|share| [free[0] / 2.0, free[1] * share]);
-        places
-            .into_iter()
-            .find(|at| {
-                let area = [at[0], at[1], size[0], size[1]];
-                self.areas
+        let at = |share: f32| [free[0] / 2.0, free[1] * share];
+        let area = |share: f32| [at(share)[0], at(share)[1], size[0], size[1]];
+        let clear_of_taken = |share: f32| taken.is_none_or(|taken| !overlaps(area(share), taken));
+        let clear = |share: &f32| {
+            clear_of_taken(*share)
+                && self
+                    .areas
                     .iter()
                     .flatten()
-                    .all(|element| !overlaps(area, *element))
-            })
-            .unwrap_or(places[0])
+                    .all(|element| !overlaps(area(*share), *element))
+        };
+        let share = shares
+            .iter()
+            .copied()
+            .find(clear)
+            .or_else(|| shares.iter().copied().find(|share| clear_of_taken(*share)))
+            .unwrap_or(shares[0]);
+        at(share)
     }
 
     /// Outlines the elements the HUD just drew and shows the toolbar.
@@ -84,7 +104,26 @@ impl NamazuState {
         let fit = ((viewport[0] - 8.0) / TOOLBAR[0])
             .min((viewport[1] - 8.0) / TOOLBAR[1])
             .clamp(0.25, 1.0);
-        let at = self.toolbar_at(TOOLBAR.map(|extent| extent * fit), viewport);
+        let size = MODULES.map(|extent| extent * fit);
+        let at = self.clear_place(size, viewport, &MODULE_PLACES, None);
+        painter.place(at, fit);
+        let area = [0.0, 0.0, MODULES[0], MODULES[1]];
+        painter.framed(area, 3, 2.0, FILL, BORDER);
+        painter.label(
+            [6.0, 0.0, MODULES[0] - 12.0, MODULES[1]],
+            1.2,
+            labels.modules,
+            TEXT,
+            true,
+        );
+        self.hits.push((painter.placed(area), Hit::OpenModules));
+        let modules = Some([at[0], at[1], size[0], size[1]]);
+        let at = self.clear_place(
+            TOOLBAR.map(|extent| extent * fit),
+            viewport,
+            &TOOLBAR_PLACES,
+            modules,
+        );
         painter.place(at, fit);
         let area = [0.0, 0.0, TOOLBAR[0], TOOLBAR[1]];
         painter.framed(area, 3, 2.0, FILL, BORDER);
@@ -127,9 +166,13 @@ impl NamazuState {
                 .is_some_and(|area| contains(centred(corner(area), CORNER_REACH), point))
         });
         let body_hit = || {
-            Element::ALL.into_iter().rev().find(|element| {
-                self.areas[element.index()].is_some_and(|area| contains(area, point))
-            })
+            // Of overlapping elements the smallest wins, or a large one would hide it for good.
+            Element::ALL
+                .into_iter()
+                .filter_map(|element| Some((element, self.areas[element.index()]?)))
+                .filter(|(_, area)| contains(*area, point))
+                .min_by(|(_, a), (_, b)| (a[2] * a[3]).total_cmp(&(b[2] * b[3])))
+                .map(|(element, _)| element)
         };
         // A small element's corner must not swallow the element itself.
         let resizing = corner_hit.filter(|element| {

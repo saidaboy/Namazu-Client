@@ -1,4 +1,6 @@
 //! Import buttons open the platform file picker on their worker thread.
+#[cfg(any(windows, target_os = "macos"))]
+use launcher::words::say;
 use std::path::{Path, PathBuf};
 mod picked;
 pub use picked::PickedFile;
@@ -64,14 +66,13 @@ fn with_extension(filter: &Filter, path: PathBuf) -> Result<PathBuf, String> {
 fn save_dialog(filter: &Filter, default_name: &str) -> Result<Option<PathBuf>, String> {
     #[cfg(windows)]
     {
-        super::windows::pick_save_file(filter.title, default_name, &windows_filter(filter)).map_err(
-            |code| {
+        super::windows::pick_save_file(&say(filter.title), default_name, &windows_filter(filter))
+            .map_err(|code| {
                 format!(
                     "File picker failed (error {code:#x}). {}",
                     filter.unavailable_hint
                 )
-            },
-        )
+            })
     }
     // The document picker only opens files.
     #[cfg(target_os = "android")]
@@ -81,7 +82,7 @@ fn save_dialog(filter: &Filter, default_name: &str) -> Result<Option<PathBuf>, S
     }
     #[cfg(target_os = "macos")]
     {
-        Ok(super::macos::pick_save(filter.title, default_name))
+        Ok(super::macos::pick_save(&say(filter.title), default_name))
     }
     #[cfg(not(any(windows, target_os = "android", target_os = "macos")))]
     {
@@ -109,9 +110,9 @@ fn choose(
     #[cfg(windows)]
     {
         let result = if multiple {
-            super::windows::pick_files(filter.title, &windows_filter(filter))
+            super::windows::pick_files(&say(filter.title), &windows_filter(filter))
         } else {
-            super::windows::pick_file(filter.title, &windows_filter(filter))
+            super::windows::pick_file(&say(filter.title), &windows_filter(filter))
                 .map(|path| path.into_iter().collect())
         };
         result
@@ -154,7 +155,7 @@ fn choose(
         )
     });
     #[cfg(target_os = "macos")]
-    let paths = super::macos::pick_files(filter.title, multiple);
+    let paths = super::macos::pick_files(&say(filter.title), multiple);
     #[cfg(not(any(windows, target_os = "android", target_os = "macos")))]
     let paths = output_paths(&run_tools(tool_commands(filter, multiple), filter)?);
     #[cfg(not(any(windows, target_os = "android")))]
@@ -212,7 +213,11 @@ fn patterns(filter: &Filter) -> Vec<String> {
 /// The Open dialog's filter: `name\0pattern;pattern\0\0`.
 #[cfg(any(windows, test))]
 fn windows_filter(filter: &Filter) -> String {
-    format!("{}\0{}\0\0", filter.name, patterns(filter).join(";"))
+    format!(
+        "{}\0{}\0\0",
+        launcher::words::shown(filter.name),
+        patterns(filter).join(";")
+    )
 }
 
 /// The output of the first picker tool that launches; a launched tool's failure counts as

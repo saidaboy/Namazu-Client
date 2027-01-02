@@ -70,18 +70,63 @@ impl LoadedLangAssets {
     }
 }
 
-/// The UI language: `requested`, else the environment locale, else `en_US`.
+static HOST_LANGUAGE: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
+/// Names the device's language, such as `ja-JP`, for hosts whose environment does not carry it.
+pub fn set_host_language(tag: &str) {
+    if let Some(code) = language_code(tag) {
+        let _ = HOST_LANGUAGE.set(code);
+    }
+}
+
+/// The UI language: `requested`, else the environment locale, else the device's own language,
+/// else `en_US`.
 #[must_use]
 pub fn active_language(requested: Option<&str>) -> String {
     let from_env = ["LC_ALL", "LC_MESSAGES", "LANG"]
         .iter()
         .filter_map(|name| std::env::var(name).ok())
         .find(|value| !value.is_empty())
-        .and_then(|value| locale_code(&value));
+        .and_then(|value| language_code(&value));
     requested
         .map(str::to_owned)
         .or(from_env)
+        .or_else(|| HOST_LANGUAGE.get().cloned())
+        .or_else(system_language)
         .unwrap_or_else(|| "en_US".to_owned())
+}
+
+/// The language Windows shows its own interface in.
+#[cfg(windows)]
+fn system_language() -> Option<String> {
+    use windows_sys::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName};
+    const MAX_NAME: usize = 85;
+    let mut name = [0_u16; MAX_NAME];
+    // SAFETY: the buffer is writable for the length passed with it.
+    let written = unsafe {
+        LCIDToLocaleName(
+            u32::from(GetUserDefaultUILanguage()),
+            name.as_mut_ptr(),
+            MAX_NAME as i32,
+            0,
+        )
+    };
+    let length = usize::try_from(written).ok()?.checked_sub(1)?;
+    language_code(&String::from_utf16(name.get(..length)?).ok()?)
+}
+
+#[cfg(not(windows))]
+const fn system_language() -> Option<String> {
+    None
+}
+
+/// [`locale_code`], also accepting Japanese named without its country.
+fn language_code(tag: &str) -> Option<String> {
+    let bare = tag.split(['.', '@']).next()?;
+    if bare.eq_ignore_ascii_case("ja") {
+        return Some("ja_JP".to_owned());
+    }
+    locale_code(tag)
 }
 
 /// `de_DE.UTF-8`, `de-de` or `de_DE@euro` as `de_DE`; `None` for `C`/`POSIX`.
@@ -246,5 +291,8 @@ mod tests {
         assert_eq!(locale_code("fr_FR@euro").as_deref(), Some("fr_FR"));
         assert_eq!(locale_code("C"), None);
         assert_eq!(active_language(Some("ja_JP")), "ja_JP");
+        assert_eq!(language_code("ja").as_deref(), Some("ja_JP"));
+        assert_eq!(language_code("ja-JP").as_deref(), Some("ja_JP"));
+        assert_eq!(language_code("de"), None);
     }
 }

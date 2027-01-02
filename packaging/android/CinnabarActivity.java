@@ -21,6 +21,7 @@ import java.util.Set;
 public final class CinnabarActivity extends NativeActivity {
     private volatile int[] safeAreaInsets = new int[4];
     private StartupScreen startup;
+    private TextInputView textInput;
     private volatile boolean startupActive;
     private volatile long startupGeneration;
     private ImmersiveMode immersiveMode;
@@ -35,6 +36,7 @@ public final class CinnabarActivity extends NativeActivity {
     private float frameRateLimit;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
+        Words.announce();
         super.onCreate(savedInstanceState);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams attributes = getWindow().getAttributes();
@@ -46,6 +48,23 @@ public final class CinnabarActivity extends NativeActivity {
         startup = new StartupScreen(this);
         addContentView(startup, new android.view.ViewGroup.LayoutParams(
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        textInput = new TextInputView(this, new TextInputView.Listener() {
+            @Override public void onTextEdit(int backspaces, String inserted, String preedit) {
+                try {
+                    nativeOnTextEdit(backspaces, inserted, preedit);
+                } catch (UnsatisfiedLinkError e) {
+                    // Ignored if called before native binding
+                }
+            }
+            @Override public void onTextEnter() {
+                try {
+                    nativeOnTextEnter();
+                } catch (UnsatisfiedLinkError e) {
+                    // Ignored if called before native binding
+                }
+            }
+        });
+        addContentView(textInput, new android.view.ViewGroup.LayoutParams(1, 1));
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
         immersiveMode = new ImmersiveMode(getWindow());
         final View decor = getWindow().getDecorView();
@@ -186,9 +205,9 @@ public final class CinnabarActivity extends NativeActivity {
             if (isFinishing() || isDestroyed()) return;
             startupActive = false;
             new android.app.AlertDialog.Builder(this)
-                    .setTitle("@PRODUCT_NAME@ failed")
+                    .setTitle(Words.of("@PRODUCT_NAME@ failed", "@PRODUCT_NAME@でエラーが起きました"))
                     .setMessage(message)
-                    .setPositiveButton("Close", (dialog, which) -> finish())
+                    .setPositiveButton(Words.of("Close", "閉じる"), (dialog, which) -> finish())
                     .setOnCancelListener(dialog -> finish())
                     .show();
         });
@@ -211,6 +230,20 @@ public final class CinnabarActivity extends NativeActivity {
             immersiveMode.keyboardVisibilityChanged(bottomObstruction > insets.getStableInsetBottom());
         }
         safeAreaInsets = WindowGeometry.safeAreaInsetsPixels(insets, decor.getWidth(), decor.getHeight(), bottomObstruction);
+    }
+
+    /** Opens the software keyboard for one of the game's text fields. */
+    public void showTextInput() {
+        runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed()) textInput.open();
+        });
+    }
+
+    /** Releases the software keyboard once no text field is focused. */
+    public void hideTextInput() {
+        runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed()) textInput.close();
+        });
     }
 
     /** Returns the copied plain text, or null when there is none or it is longer than a code. */
@@ -464,4 +497,6 @@ public final class CinnabarActivity extends NativeActivity {
     private static native void nativeOnMouseScroll(float vscroll, float hscroll);
     private static native void nativeOnMouseCursor(float x, float y);
     private static native void nativeOnPointerCaptureChange(boolean hasCapture);
+    private static native void nativeOnTextEdit(int backspaces, String inserted, String preedit);
+    private static native void nativeOnTextEnter();
 }

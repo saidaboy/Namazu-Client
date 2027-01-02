@@ -130,6 +130,7 @@ impl UiPresentationRuntime {
             },
             gui_models: Default::default(),
             namazu: Default::default(),
+            composition: Default::default(),
             hands: HandIcons {
                 left_hand_icon: None,
                 right_hand_icon: None,

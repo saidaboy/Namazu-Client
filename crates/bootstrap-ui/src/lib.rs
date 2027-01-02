@@ -44,6 +44,9 @@ const BUILT_IN_FACES: [&[u8]; 6] = [
 
 /// The UI font (Cinnangles Sans) for `layout`, parsed for drawing; errors name the font file.
 pub fn text(layout: &InstallLayout) -> Result<canvas::Text> {
+    // Every bootstrap window loads its font before it says anything.
+    #[cfg(not(test))]
+    launcher::words::follow_settings(layout);
     let (path, bytes) = font(layout)?;
     canvas::Text::from_bytes(&bytes)
         .with_context(|| format!("the UI font {} does not parse", path.display()))

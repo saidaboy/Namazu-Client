@@ -74,18 +74,18 @@ fn death_keeps_the_native_game_menu_action_and_json_quit_popup() {
 }
 
 #[test]
-fn settings_from_pause_keep_mods_and_command_macro_editors() {
+fn settings_from_pause_keep_packs_and_command_macro_editors() {
     let mut presentation = presentation();
     let mut view = MenuView::new(true, "Player".into());
     view.screen = MenuScreen::Settings;
     view.over_world = true;
-    view.settings.section = SettingSection::Mods.definition().index;
+    view.settings.section = SettingSection::GlobalTexturePack.definition().index;
     view.focused_action = Some(MenuAction::SettingsSection(view.settings.section));
     view.navigation_focus_visible = true;
     let (words, actions) = paint(&mut presentation, view.clone());
     assert!(!words.contains("JSON settings fallback"));
     assert!(actions.contains(&MenuAction::SettingsSection(
-        SettingSection::Mods.definition().index
+        SettingSection::GlobalTexturePack.definition().index
     )));
     view.settings.section = SettingSection::KeyboardAndMouse.definition().index;
     view.focused_action = Some(MenuAction::SettingsMacroCommand(0));

@@ -11,7 +11,10 @@ pub(super) fn word(key: &str, language: Option<&str>, translate: Translate<'_>) 
     if let Some(text) = locale_text(key, language) {
         return text.to_owned();
     }
-    translate(key).map_or_else(|| fallback(key).to_owned(), |text| text.to_string())
+    translate(key).map_or_else(
+        || launcher::words::say(fallback(key)),
+        |text| text.to_string(),
+    )
 }
 
 /// Returns built-in text only when the selected locale belongs to its language.
@@ -135,7 +138,6 @@ pub(super) fn french_text(key: &str) -> Option<&'static str> {
         "hbui.Settings.category.general" => "Général",
         "Updates" => "Mises à jour",
         "Shaders" => "Shaders",
-        "Mods" => "Mods",
         "Server" => "Serveur",
         "Discord" | "discord.settings.title" => "Discord",
         "discord.settings.description" => {

@@ -1,7 +1,7 @@
 //! The whole contents of a shulker box, drawn beside its tooltip in the box's colour.
 
 use super::super::publish::namazu::{SHULKER_SLOTS, ShulkerPreview};
-use super::paint::{Painter, WHITE};
+use super::paint::Painter;
 
 const COLUMNS: usize = 9;
 const CELL: f32 = 18.0;
@@ -95,21 +95,9 @@ pub(super) fn draw(painter: &mut Painter<'_>, preview: &ShulkerPreview, at: [f32
         painter.solid([x, y, CELL, CELL], shade(tint, 0.5));
         painter.solid([x, y, CELL - 1.0, CELL - 1.0], shade(tint, -0.6));
         painter.solid([x + 1.0, y + 1.0, 16.0, 16.0], shade(tint, -0.25));
-        let Some(stack) = stack else {
-            continue;
-        };
-        let at = [x + 1.0, y + 1.0];
-        let cell = [at[0], at[1], 16.0, 16.0];
-        match stack.icon {
-            Some(icon) => painter.icon(cell, icon),
-            None => painter.label(cell, 1.0, "?", WHITE, true),
+        if let Some(stack) = stack {
+            painter.stack([x + 1.0, y + 1.0], stack);
         }
-        if let Some([left, full]) = stack.durability
-            && left < full
-        {
-            painter.durability_bar(at, left as f32 / full as f32);
-        }
-        painter.count(at, stack.count);
     }
     painter.place([0.0; 2], 1.0);
 }

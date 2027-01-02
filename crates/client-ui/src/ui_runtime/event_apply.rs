@@ -399,7 +399,7 @@ impl UiRuntime {
             received_millis: now_millis,
             kind: ChatMessageKind::System,
             source: None,
-            message,
+            message: in_language(message),
             parameters: Arc::from([]),
         });
     }
@@ -590,6 +590,7 @@ impl UiRuntime {
     /// Queues a client-raised toast at `now_millis`; it shows for the player's toast
     /// duration in turn with server toasts.
     pub fn push_client_toast(&mut self, title: Arc<str>, message: Arc<str>, now_millis: u64) {
+        let [title, message] = [title, message].map(in_language);
         self.queue_toast(title, message, 0, now_millis);
     }
 
@@ -609,13 +610,23 @@ impl UiRuntime {
     }
 
     /// Stands a client toast that stays while its cause lasts.
-    pub fn stand_toast(&mut self, toast: ui::StandingToast) {
+    pub fn stand_toast(&mut self, mut toast: ui::StandingToast) {
+        toast.title = in_language(toast.title);
+        toast.message = in_language(toast.message);
         self.session.hud.stand_toast(toast);
     }
 
     /// Slides the standing toast out from `now_millis`.
     pub fn retire_standing_toast(&mut self, now_millis: u64) {
         self.session.hud.retire_standing_toast(now_millis);
+    }
+}
+
+/// This client's own `text` in the interface language, keeping it shared when unchanged.
+fn in_language(text: Arc<str>) -> Arc<str> {
+    match launcher::words::shown(&text) {
+        std::borrow::Cow::Borrowed(same) if same == &*text => text,
+        shown => Arc::from(&*shown),
     }
 }
 

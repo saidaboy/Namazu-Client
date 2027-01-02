@@ -721,11 +721,18 @@ fn hand_effects(motion: &crate::camera::FirstPersonHandMotion) -> Mat4 {
         * Mat4::from_rotation_x(motion.fall_pitch_radians)
 }
 
+/// Java lowers a fully unequipped hand by this many view-space blocks.
+const UNEQUIPPED_DROP: f32 = 0.6;
+
 /// Vanilla's hand stack order: the hand effects, then sway about X and Y.
 pub(super) fn hand_motion_matrix(motion: &crate::camera::FirstPersonHandMotion) -> Mat4 {
-    hand_effects(motion)
+    let swayed = hand_effects(motion)
         * Mat4::from_rotation_x(motion.sway_pitch_radians)
-        * Mat4::from_rotation_y(motion.sway_yaw_radians)
+        * Mat4::from_rotation_y(motion.sway_yaw_radians);
+    if motion.attack_dip == 0.0 {
+        return swayed;
+    }
+    swayed * Mat4::from_translation(bevy::math::Vec3::NEG_Y * motion.attack_dip * UNEQUIPPED_DROP)
 }
 
 /// Java sets fixed lights after the camera effects and world look, before the lagging hand sway.

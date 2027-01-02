@@ -11,6 +11,58 @@ static PLATFORM_POINTER_CAPTURED: AtomicBool = AtomicBool::new(false);
 static PLATFORM_POINTER_CAPTURE_REQUESTED: Mutex<Option<bool>> = Mutex::new(None);
 static CAPTURE_DRIVER: Mutex<Option<fn(bool)>> = Mutex::new(None);
 
+/// What the platform's software keyboard did, in order.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PlatformTextEvent {
+    Backspace,
+    Commit(String),
+    Preedit(String),
+    Enter,
+}
+
+static PLATFORM_TEXT_EVENTS: Mutex<Vec<PlatformTextEvent>> = Mutex::new(Vec::new());
+
+/// More deletions than any text field holds characters.
+const MAX_BACKSPACES: u32 = 4_096;
+
+fn push_platform_text(events: impl IntoIterator<Item = PlatformTextEvent>) {
+    PLATFORM_TEXT_EVENTS
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .extend(events);
+}
+
+/// Queues one keyboard edit: deletions before the caret, committed text, then what is still
+/// being composed.
+pub fn push_platform_text_edit(backspaces: u32, inserted: String, preedit: String) {
+    // Deletions act on the field, so the old composition ends before them.
+    push_platform_text([PlatformTextEvent::Preedit(String::new())]);
+    push_platform_text((0..backspaces.min(MAX_BACKSPACES)).map(|_| PlatformTextEvent::Backspace));
+    if !inserted.is_empty() {
+        push_platform_text([PlatformTextEvent::Commit(inserted)]);
+    }
+    if !preedit.is_empty() {
+        push_platform_text([PlatformTextEvent::Preedit(preedit)]);
+    }
+}
+
+/// Queues the keyboard's Return key, which ends any composition.
+pub fn push_platform_text_enter() {
+    push_platform_text([
+        PlatformTextEvent::Preedit(String::new()),
+        PlatformTextEvent::Enter,
+    ]);
+}
+
+/// Takes the keyboard's events in arrival order.
+pub fn take_platform_text_events() -> Vec<PlatformTextEvent> {
+    std::mem::take(
+        &mut *PLATFORM_TEXT_EVENTS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner),
+    )
+}
+
 /// Mouse scroll wheel event from the platform.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PlatformMouseWheelEvent {

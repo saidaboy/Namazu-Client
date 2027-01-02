@@ -26,6 +26,7 @@ use super::{
 };
 
 mod hover;
+pub(crate) mod text;
 
 /// Installs device discovery, event forwarding and pointer locking.
 pub(super) fn configure(app: &mut App) {
@@ -38,9 +39,11 @@ pub(super) fn configure(app: &mut App) {
                 hover::attach,
                 take_window_events,
                 window_events::forward,
+                text::poll,
             )
                 .chain()
                 .before(NativeGamepadInput)
+                .before(crate::platform_text::CompositionRouting)
                 .before(bevy::window::WindowEventSystems),
         )
         .add_systems(Last, sync_pointer_lock);

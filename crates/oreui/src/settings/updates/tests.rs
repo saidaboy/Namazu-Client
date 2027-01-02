@@ -74,14 +74,7 @@ fn check_now_respects_worker_progress_and_the_home_menu_boundary() {
         );
         view.updates.active = false;
         let (actions, text) = render(&view, width);
-        for setting in [SettingId::ModUpdateChecks, SettingId::ModAutoUpdate] {
-            assert!(actions.contains(&MenuAction::SettingsOption(setting.index() as u16, 0)));
-        }
-        assert!(actions.iter().all(|action| matches!(action, MenuAction::SettingsFavorite(SettingId::ModUpdateChecks | SettingId::ModAutoUpdate)) || matches!(action,
-            MenuAction::SettingsOption(index, _)
-                if matches!(launcher::menu::settings_options::SETTINGS_OPTIONS[usize::from(*index)].id,
-                    SettingId::ModUpdateChecks | SettingId::ModAutoUpdate)
-        )));
+        assert!(actions.is_empty());
         assert!(text.contains(&installed_version(&view.updates.running).replace(' ', "")));
     }
 }
@@ -187,7 +180,7 @@ fn download_progress_identifies_the_target_release() {
     }
 }
 
-/// App and mod update controls belong to Updates and are absent from General.
+/// App update controls belong to Updates, are absent from General, and offer nothing for mods.
 #[test]
 fn updates_controls_belong_to_their_own_settings_tab() {
     let mut view = MenuView::new(true, "Player".into());
@@ -195,7 +188,7 @@ fn updates_controls_belong_to_their_own_settings_tab() {
     let (updates, _) = render(&view, 800.0);
     assert!(updates.contains(&MenuAction::Update(Action::CheckNow)));
     for setting in [SettingId::ModUpdateChecks, SettingId::ModAutoUpdate] {
-        assert!(updates.contains(&MenuAction::SettingsOption(setting.index() as u16, 0)));
+        assert!(!updates.contains(&MenuAction::SettingsOption(setting.index() as u16, 0)));
     }
     view.settings.section = SettingSection::General.definition().index;
     let (general, _) = render(&view, 800.0);
@@ -213,28 +206,18 @@ fn updates_controls_belong_to_their_own_settings_tab() {
     }));
 }
 
-/// Flatpak keeps mod preferences available while delegating app updates to its package manager.
+/// Flatpak delegates app updates to its package manager.
 #[test]
-fn flatpak_updates_keep_mod_preferences_without_app_update_actions() {
+fn flatpak_updates_offer_no_app_update_actions() {
     let mut view = MenuView::new(true, "Player".into());
     view.settings.section = SettingSection::Updates.definition().index;
     view.updates.managed = true;
     view.touch_input = true;
-    let expected = [SettingId::ModUpdateChecks, SettingId::ModAutoUpdate]
-        .into_iter()
-        .flat_map(|setting| {
-            [
-                MenuAction::SettingsOption(setting.index() as u16, 0),
-                MenuAction::SettingsFavorite(setting),
-            ]
-        })
-        .collect::<Vec<_>>();
     for active in [false, true] {
         view.updates.active = active;
         for width in [320.0, 800.0] {
             let (actions, text) = render(&view, width);
-            assert_eq!(actions.len(), expected.len());
-            assert!(expected.iter().all(|action| actions.contains(action)));
+            assert!(actions.is_empty());
             assert!(text.contains("UpdatesaremanagedbyFlatpak"));
             assert!(text.contains(&installed_version(&view.updates.running).replace(' ', "")));
         }

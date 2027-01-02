@@ -56,7 +56,7 @@ fn mode_bindings(mode: CartographyMode) -> [(&'static str, bool); 7] {
 fn text(source: &dyn ContainerSource, key: &str, fallback: &str) -> String {
     source
         .translation(key)
-        .map_or_else(|| fallback.to_owned(), |text| text.to_string())
+        .map_or_else(|| launcher::words::say(fallback), |text| text.to_string())
 }
 
 #[cfg(test)]

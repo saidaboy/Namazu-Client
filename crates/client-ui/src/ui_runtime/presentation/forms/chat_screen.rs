@@ -28,6 +28,7 @@ impl UiPresentationRuntime {
         };
         let annotations = self.screens.mod_ui.mod_chat_actions().to_vec();
         let translate = |key: &str| runtime.translation(key);
+        let editor = runtime.chat_editor().composing(self.composition());
         let mut paint_frame = PaintFrame {
             layouts: &mut self.text.layouts,
             font: &self.text.font,
@@ -53,7 +54,7 @@ impl UiPresentationRuntime {
             renderer,
             ChatInput {
                 local_player: &runtime.session.local_player_display_name,
-                editor: runtime.chat_editor(),
+                editor: &editor,
                 messages: runtime.chat().messages(),
                 first_message_id: runtime
                     .chat()
@@ -111,6 +112,11 @@ impl UiPresentationRuntime {
     /// Forget the open chat's scroll and hover once the screen closes.
     pub(in super::super) fn close_chat_screen(&mut self) {
         self.screens.chat.close();
+    }
+
+    /// Where the open chat drew its input box.
+    pub(in super::super) fn chat_input_bounds(&self) -> Option<ui::UiRect> {
+        self.screens.chat.input_bounds()
     }
 
     /// Whether the last frame drew the open chat.

@@ -458,7 +458,8 @@ impl<'a> Canvas<'a> {
         if value.is_empty() {
             return Ok(0.0);
         }
-        let mut request = self.text_request(value, layout_width(width, 1.0), style)?;
+        let value = launcher::words::shown(value);
+        let mut request = self.text_request(&value, layout_width(width, 1.0), style)?;
         request.wrap.align = ui::TextLineAlign::Center;
         let layout = self.layouts.layout(request).map_err(PaintError::Text)?;
         self.place_text(layout, at, width, color, shadow)
@@ -472,7 +473,8 @@ impl<'a> Canvas<'a> {
         height: f32,
         style: Type,
     ) -> Result<Arc<ui::TextLayout>, PaintError> {
-        let mut request = self.text_request(value, layout_width(width, 1.0), style)?;
+        let value = launcher::words::shown(value);
+        let mut request = self.text_request(&value, layout_width(width, 1.0), style)?;
         let pitch = (request.line_height_64 as f32 * request.scale.get()
             + request.wrap.line_padding_65536 as f32 / 1_024.0)
             .max(1.0);
@@ -485,8 +487,18 @@ impl<'a> Canvas<'a> {
         self.layouts.layout(request).map_err(PaintError::Text)
     }
 
-    /// Wraps text to a width measured in 1/64 logical pixels.
+    /// Wraps a label to a width measured in 1/64 logical pixels, in the interface language.
     pub(super) fn layout(
+        &mut self,
+        value: &str,
+        width_64: u32,
+        style: Type,
+    ) -> Result<std::sync::Arc<ui::TextLayout>, PaintError> {
+        self.verbatim_layout(&launcher::words::shown(value), width_64, style)
+    }
+
+    /// Wraps text that is never translated, such as what the player is typing.
+    pub(super) fn verbatim_layout(
         &mut self,
         value: &str,
         width_64: u32,
@@ -584,7 +596,7 @@ impl<'a> Canvas<'a> {
         style: Type,
         color: Rgba,
     ) -> Result<f32, PaintError> {
-        match self.line_layout(value, width, style)? {
+        match self.line_layout(&launcher::words::shown(value), width, style)? {
             Some(layout) => self.place_text(layout, at, width + 1.0, color, false),
             None => Ok(0.0),
         }
@@ -598,7 +610,7 @@ impl<'a> Canvas<'a> {
         style: Type,
         color: Rgba,
     ) -> Result<(), PaintError> {
-        self.text_line_typing(value, bounds, style, color, None)
+        self.text_line_typing(&launcher::words::shown(value), bounds, style, color, None)
     }
 
     fn line_layout(
@@ -641,7 +653,8 @@ impl<'a> Canvas<'a> {
     ) -> Result<f32, PaintError> {
         #[cfg(feature = "tracy")]
         let _text_span = tracing::info_span!("ui.text").entered();
-        let request = self.text_request(value, layout_width(width, 1.0), style)?;
+        let value = launcher::words::shown(value);
+        let request = self.text_request(&value, layout_width(width, 1.0), style)?;
         let layout = self.layouts.layout(request).map_err(PaintError::Text)?;
         Ok(layout.size_64()[1] as f32 / 64.0)
     }

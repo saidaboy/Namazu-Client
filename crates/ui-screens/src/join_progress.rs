@@ -2,9 +2,10 @@
 
 use json_ui::{DataSource, Scalar};
 
+use super::menu_screens::translated;
 use super::menu_screens::{flags, text};
 use launcher::menu::{JoinKind, JoinProgress, join_progress::shown};
-use ui_engine::engine::screen::{Translate, translated};
+use ui_engine::engine::screen::Translate;
 
 /// Vanilla's world join progress screen.
 const WORLD_SCREEN: &str = "progress.world_loading_progress_screen";

@@ -18,7 +18,6 @@ pub(super) enum Surface {
     Screen(MenuScreen),
     Settings(u8),
     ResourcePack(u128, bool),
-    Mod(u64, bool),
     Wardrobe(launcher::dressing_room::DressingRoomSection),
     Play(u8),
     ServerDetails(launcher::menu::server_list::ServerRow),

@@ -26,6 +26,7 @@ fn mod_reservations_remove_ordered_mouse_edges_and_preserve_other_controls() {
         .insert_resource(crate::semantic_controls::ReservedControls {
             keys: vec!["MouseRight".into(), "Mouse8".into(), "KeyW".into()],
             scroll: true,
+            ..Default::default()
         })
         .add_systems(Update, collect_raw_input);
     let window = app

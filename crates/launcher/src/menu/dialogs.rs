@@ -24,7 +24,7 @@ type Translate<'a> = &'a dyn Fn(&str) -> Option<Arc<str>>;
 
 /// Looks up a label and uses its readable fallback when the language lacks it.
 fn translated(translate: Translate<'_>, key: &str, fallback: &str) -> String {
-    translate(key).map_or_else(|| fallback.to_owned(), |text| text.to_string())
+    translate(key).map_or_else(|| crate::words::say(fallback), |text| text.to_string())
 }
 
 /// Builds a launcher's question with its existing answer actions.

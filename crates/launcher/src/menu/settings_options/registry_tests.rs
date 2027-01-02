@@ -284,10 +284,13 @@ fn shaders_tab_is_visible() {
         position(SettingSection::Shaders),
         position(SettingSection::Video) + 1
     );
-    assert_eq!(
-        position(SettingSection::Mods),
-        position(SettingSection::GlobalTexturePack) + 1
-    );
+}
+
+#[test]
+fn no_tab_manages_mods() {
+    let mods = SettingSection::Mods.definition();
+    assert!(mods.tab_title.is_none());
+    assert!(SETTINGS_TABS.iter().all(|(name, _)| *name != mods.name));
 }
 
 #[test]

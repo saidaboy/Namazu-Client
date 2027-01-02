@@ -9,6 +9,7 @@ use std::{
 use launcher::{
     install_layout::InstallLayout,
     ownership::{Check, LocalInstall, LocalProbe, Sources, Store, Verdict},
+    words::say,
 };
 use launcher_host::{
     native_dialog::{Consent, Prompter},
@@ -322,7 +323,7 @@ impl Prompt {
     /// `updating` picks update wording; `store_app` opens "Get Minecraft" first.
     fn new(screen: &Screen, updating: bool, store_app: Option<&str>) -> Self {
         let button = |action: Action| Button {
-            label: screen.button_label(action).to_owned(),
+            label: say(screen.button_label(action)),
             open: match (action, screen) {
                 (Action::GetMinecraft, Screen::Refused { sources, .. }) => {
                     Some(sources.get_minecraft_url().to_owned())
@@ -337,8 +338,8 @@ impl Prompt {
             quit: action == Action::Quit,
         };
         Self {
-            title: screen.title(updating).to_owned(),
-            body: screen.body(),
+            title: say(screen.title(updating)),
+            body: say(screen.body()),
             buttons: screen.actions().iter().copied().map(button).collect(),
         }
     }
@@ -365,6 +366,8 @@ pub fn verify_with_host(
     if !layout.is_installed() {
         return true;
     }
+    #[cfg(not(test))]
+    launcher::words::follow_settings(layout);
     // The launch's one probe decides both the silent pass and the first prompted check.
     let local = sources::probe_local();
     if open_without_asking(layout, local) {

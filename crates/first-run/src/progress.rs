@@ -3,6 +3,7 @@
 
 use std::time::Instant;
 
+use launcher::words::say;
 use serde::Serialize;
 
 use super::{
@@ -39,7 +40,7 @@ impl Progress {
         let cancel = screen
             .actions()
             .contains(&Action::Quit)
-            .then(|| screen.button_label(Action::Quit).to_owned());
+            .then(|| say(screen.button_label(Action::Quit)));
         // Local-world lines carry their own wording and have no step count. Their counts follow
         // the colon and change constantly, so they belong in the detail, not the heading.
         let (title, detail, fraction) = if status.phase == Phase::LocalWorlds {
@@ -56,8 +57,8 @@ impl Progress {
             )
         };
         Some(Self {
-            title,
-            detail,
+            title: say(title),
+            detail: say(detail),
             fraction,
             cancel,
         })

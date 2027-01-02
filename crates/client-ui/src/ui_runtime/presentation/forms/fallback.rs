@@ -3,6 +3,7 @@
 use super::super::{UiPresentationError, UiPresentationRuntime, rect};
 use super::FormProjection;
 use crate::ui_runtime::{LocalFormAction, UiRuntime};
+use launcher::words::say;
 use protocol::{MenuElement, ServerFormModel};
 use std::sync::Arc;
 use ui::{SafeArea, TextLayout, UiNode, UiNodeId, UiRect, UiVisual};
@@ -42,15 +43,21 @@ impl UiPresentationRuntime {
             ServerFormModel::TextMenu(menu) => (
                 resolve(&menu.title),
                 resolve(&menu.content),
-                menu.buttons.iter().map(|text| Arc::from(resolve(text))).collect(),
+                menu.buttons
+                    .iter()
+                    .map(|text| Arc::from(resolve(text)))
+                    .collect(),
             ),
             ServerFormModel::ElementMenu(menu) => (
                 resolve(&menu.title),
                 resolve(&menu.content),
-                menu.elements.iter().filter_map(|element| match element {
-                    MenuElement::Button { text, .. } => Some(Arc::from(resolve(text))),
-                    _ => None,
-                }).collect(),
+                menu.elements
+                    .iter()
+                    .filter_map(|element| match element {
+                        MenuElement::Button { text, .. } => Some(Arc::from(resolve(text))),
+                        _ => None,
+                    })
+                    .collect(),
             ),
             ServerFormModel::NpcDialogue(npc) => (
                 resolve(&npc.npc_name),
@@ -63,13 +70,20 @@ impl UiPresentationRuntime {
             ServerFormModel::Modal(modal) => (
                 resolve(&modal.title),
                 resolve(&modal.content),
-                vec![Arc::from(resolve(&modal.button1)), Arc::from(resolve(&modal.button2))],
+                vec![
+                    Arc::from(resolve(&modal.button1)),
+                    Arc::from(resolve(&modal.button2)),
+                ],
             ),
             ServerFormModel::Custom(_) | ServerFormModel::Unsupported(_) => (
-                "Unsupported server form".into(),
-                "This form uses controls that are not supported yet. You can close it without submitting an answer.".into(), vec![],
+                say("Unsupported server form"),
+                say(
+                    "This form uses controls that are not supported yet. You can close it without submitting an answer.",
+                ),
+                vec![],
             ),
         };
+        let unreadable = say("The server's text could not be displayed. Close this form.");
         let mut body = body_text.as_str();
         let mut buttons = labels.as_slice();
         // Rows grow to the tallest multi-line label; every newline starts a line, blank or not.
@@ -81,10 +95,10 @@ impl UiPresentationRuntime {
             .unwrap_or(1);
         let row_height = (line_height * lines as f32 + 20.0).max(44.0);
         let notice = match &entry.model {
-            ServerFormModel::TextMenu(menu) if menu.omitted_images > 0 => Some(format!(
+            ServerFormModel::TextMenu(menu) if menu.omitted_images > 0 => Some(say(format!(
                 "{} button images omitted. Text-only buttons.",
                 menu.omitted_images
-            )),
+            ))),
             _ => None,
         };
         // Controlled diagnostic text has its own layout budget, never reducing
@@ -110,7 +124,7 @@ impl UiPresentationRuntime {
             Ok(layout) => layout,
             Err(_) => {
                 // Remain nonfatal and offer cancel, not fake controls.
-                body = "The server's text could not be displayed. Close this form.";
+                body = &unreadable;
                 buttons = &[];
                 self.text
                     .layouts
@@ -284,7 +298,7 @@ impl UiPresentationRuntime {
             },
         );
         let cancel_clip = clip(nodes, next, cancel);
-        let cancel_layout = fit_line(self, metrics, "Close", text_width - 24.0)?;
+        let cancel_layout = fit_line(self, metrics, &say("Close"), text_width - 24.0)?;
         text(
             nodes,
             next,

@@ -2,7 +2,10 @@
 //! screenshot: two corner-aligned columns with separate translucent row strips.
 //! This developer feature is independent of the vanilla Bedrock parity gates.
 
-use std::sync::{Arc, OnceLock};
+use std::{
+    borrow::Cow,
+    sync::{Arc, OnceLock},
+};
 
 use assets::RuntimeFontCatalog;
 use json_ui::{
@@ -238,7 +241,9 @@ fn data_source(
             widths[column_index][index] = if line.is_empty() {
                 0.0
             } else {
-                env.text.extent(bounded_visible_text(line))[0] + 2.0 * STRIP_PADDING
+                env.text
+                    .extent(&launcher::words::shown(bounded_visible_text(line)))[0]
+                    + 2.0 * STRIP_PADDING
             };
         }
     }
@@ -272,9 +277,11 @@ fn data_source(
             let text = column
                 .get(index)
                 .filter(|_| index < row_limit)
-                .map_or("", |line| bounded_visible_text(line));
+                .map_or(Cow::Borrowed(""), |line| {
+                    launcher::words::shown(bounded_visible_text(line))
+                });
             if row.values.get("#width") == Some(&Scalar::Num(width))
-                && matches!(row.values.get("#line"), Some(Scalar::Text(old)) if old == text)
+                && matches!(row.values.get("#line"), Some(Scalar::Text(old)) if *old == text)
             {
                 continue;
             }
@@ -283,7 +290,7 @@ fn data_source(
                 CollectionItem::default()
                     .with("#shown", Scalar::Bool(visible))
                     .with("#width", Scalar::Num(width))
-                    .with("#line", Scalar::Text(text.to_owned())),
+                    .with("#line", Scalar::Text(text.into_owned())),
             );
             rebuilt += 1;
         }

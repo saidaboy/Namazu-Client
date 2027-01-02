@@ -56,6 +56,8 @@ pub struct FirstPersonHandMotion {
     pub sway_yaw_radians: f32,
     /// Bedrock's sway state, at rest in Java 1.7 mode or without View Bobbing.
     pub sway_spring: HandSwaySpring,
+    /// How far Java combat lowers the hand while an attack charges, 0..1.
+    pub attack_dip: f32,
 }
 
 impl SessionScoped for FirstPersonHandMotion {
@@ -75,6 +77,7 @@ impl Default for FirstPersonHandMotion {
             sway_pitch_radians: 0.0,
             sway_yaw_radians: 0.0,
             sway_spring: HandSwaySpring::default(),
+            attack_dip: 0.0,
         }
     }
 }

@@ -152,11 +152,11 @@ impl PlayerList {
 
     /// The displayed count includes the existing visible-roster disclosure.
     fn title(&self) -> String {
-        if self.total > MAX_PLAYERS {
+        launcher::words::say(if self.total > MAX_PLAYERS {
             format!("Online players: {} (first {MAX_PLAYERS})", self.total)
         } else {
             format!("Online players: {}", self.total)
-        }
+        })
     }
 
     /// The leading `players` that the list has room to draw.

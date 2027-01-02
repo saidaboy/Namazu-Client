@@ -86,7 +86,7 @@ render "$here/AndroidManifest.xml" "$out/AndroidManifest.xml"
 for source in "$here"/*.java; do
     render "$source" "$out/java/$(basename "$source")"
 done
-javac --release 8 -nowarn -classpath "$android_jar" -d "$out/classes" "$out"/java/*.java
+javac --release 8 -encoding UTF-8 -nowarn -classpath "$android_jar" -d "$out/classes" "$out"/java/*.java
 find "$out/classes" -name '*.class' -print0 |
     xargs -0 "$build_tools/d8" --release --min-api "$min_sdk" --lib "$android_jar" --output "$out/dex"
 cp "$out/dex/classes.dex" "$stage/classes.dex"

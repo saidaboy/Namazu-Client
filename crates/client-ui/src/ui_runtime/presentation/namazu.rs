@@ -6,16 +6,18 @@ use super::{HudTexturePages, UiNode, UiPresentationRuntime, UiRuntime};
 use launcher::menu::settings_options::SettingId;
 use ui_engine::text_metrics::TextMetrics;
 
+pub mod binds;
 pub mod config;
 mod editor;
 mod hud;
 mod labels;
-mod paint;
+pub(super) mod paint;
 mod panel;
 mod preview;
 #[cfg(test)]
 mod tests;
 
+use binds::{BindSlot, KeyBind, PadBind};
 use config::{Element, Feature, Layout, NamazuConfig};
 use hud::HudFacts;
 use labels::Labels;
@@ -30,8 +32,21 @@ const BOB_MILLIS: u64 = 300;
 pub enum NamazuScreen {
     #[default]
     None,
+    /// The module list.
     Settings,
+    /// The movable elements, with the button that opens the module list.
     Editor,
+}
+
+/// The numbers the one-line elements show.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Readouts {
+    pub fps: Option<u32>,
+    pub ping: Option<u32>,
+    /// The server's estimated ticks each second, times ten.
+    pub tps_tenths: Option<u32>,
+    /// Attack and use presses in the last second.
+    pub cps: [u32; 2],
 }
 
 /// What a press on a drawn control does.
@@ -40,7 +55,10 @@ enum Hit {
     Nothing,
     Close,
     OpenEditor,
+    OpenModules,
     ResetAll,
+    Capture(BindSlot),
+    ClearBind(BindSlot),
     Select(Feature),
     Toggle(Feature),
     Step(Choice, i32),
@@ -83,10 +101,13 @@ pub struct NamazuState {
     /// Pressable areas of the last drawn screen, topmost last.
     hits: Vec<([f32; 4], Hit)>,
     /// Where the last frame drew each element.
-    areas: [Option<[f32; 4]>; 5],
+    areas: [Option<[f32; 4]>; Element::COUNT],
     viewport: [f32; 2],
-    fps: Option<u32>,
-    ping: Option<u32>,
+    readouts: Readouts,
+    /// How charged the next attack is, while Java combat is on.
+    attack_charge: Option<f32>,
+    /// The bind that takes the next pressed control.
+    capturing: Option<BindSlot>,
     /// The device is played by touch, so the zoom button shows.
     touch: bool,
     zooming: bool,
@@ -104,10 +125,11 @@ impl Default for NamazuState {
             original: config.layout,
             drag: None,
             hits: Vec::new(),
-            areas: [None; 5],
+            areas: [None; Element::COUNT],
             viewport: [0.0; 2],
-            fps: None,
-            ping: None,
+            readouts: Readouts::default(),
+            attack_charge: None,
+            capturing: None,
             touch: launcher::TOUCH_PRIMARY,
             zooming: false,
         }
@@ -142,9 +164,43 @@ impl NamazuState {
         self.screen
     }
 
-    /// Updates the FPS and ping readouts; whether a drawn one changed.
-    pub fn set_readouts(&mut self, fps: Option<u32>, ping: Option<u32>) -> bool {
-        store(&mut self.fps, fps) & self.config.fps | store(&mut self.ping, ping) & self.config.ping
+    /// Updates the one-line readouts; whether a drawn one changed.
+    pub fn set_readouts(&mut self, next: Readouts) -> bool {
+        let last = std::mem::replace(&mut self.readouts, next);
+        let config = &self.config;
+        config.fps && last.fps != next.fps
+            || config.ping && last.ping != next.ping
+            || config.tps && last.tps_tenths != next.tps_tenths
+            || config.cps && last.cps != next.cps
+    }
+
+    /// Updates the attack gauge; whether it changed.
+    pub fn set_attack_charge(&mut self, charge: Option<f32>) -> bool {
+        store(&mut self.attack_charge, charge)
+    }
+
+    /// The bind waiting for a press.
+    pub const fn capturing(&self) -> Option<BindSlot> {
+        self.capturing
+    }
+
+    /// Stops waiting for a press; whether a bind was waiting.
+    pub fn cancel_capture(&mut self) -> bool {
+        self.capturing.take().is_some()
+    }
+
+    /// Binds zoom to a key or mouse button.
+    pub fn bind_key(&mut self, bind: KeyBind) -> bool {
+        self.capturing = None;
+        self.unsaved |= store(&mut self.config.zoom.key, Some(bind));
+        true
+    }
+
+    /// Binds zoom to a controller button.
+    pub fn bind_pad(&mut self, bind: PadBind) -> bool {
+        self.capturing = None;
+        self.unsaved |= store(&mut self.config.zoom.pad, Some(bind));
+        true
     }
 
     /// Records whether the view is zoomed and whether touch plays the game.
@@ -161,6 +217,7 @@ impl NamazuState {
         self.drag = None;
         self.hits.clear();
         self.selected = None;
+        self.capturing = None;
         self.original = self.config.layout;
         store(&mut self.screen, screen)
     }
@@ -169,7 +226,16 @@ impl NamazuState {
     ///
     /// `point` is in GUI pixels of the HUD root, and absent once the pointer leaves the window.
     fn pointer(&mut self, point: Option<[f32; 2]>, pressed: bool, held: bool) -> bool {
-        let before = (self.config, self.screen, self.feature, self.selected);
+        let seen = |state: &Self| {
+            (
+                state.config,
+                state.screen,
+                state.feature,
+                state.selected,
+                state.capturing,
+            )
+        };
+        let before = seen(self);
         let dragging = self.drag.is_some();
         if pressed && let Some(point) = point {
             self.drag = None;
@@ -192,11 +258,11 @@ impl NamazuState {
             self.drag = None;
         }
         self.unsaved |= before.0 != self.config;
-        before != (self.config, self.screen, self.feature, self.selected)
-            || dragging != self.drag.is_some()
+        before != seen(self) || dragging != self.drag.is_some()
     }
 
     fn press(&mut self, hit: Hit, area: [f32; 4], point: [f32; 2]) {
+        let capturing = self.capturing.take();
         match hit {
             Hit::Nothing => {}
             Hit::Close => {
@@ -205,6 +271,12 @@ impl NamazuState {
             Hit::OpenEditor => {
                 self.show(NamazuScreen::Editor);
             }
+            Hit::OpenModules => {
+                self.show(NamazuScreen::Settings);
+            }
+            Hit::Capture(slot) => self.capturing = (capturing != Some(slot)).then_some(slot),
+            Hit::ClearBind(BindSlot::Key) => self.config.zoom.key = None,
+            Hit::ClearBind(BindSlot::Pad) => self.config.zoom.pad = None,
             Hit::ResetAll => self.config = NamazuConfig::default(),
             Hit::Select(feature) => self.feature = feature,
             Hit::Toggle(feature) => {
@@ -221,6 +293,17 @@ impl NamazuState {
 }
 
 impl UiPresentationRuntime {
+    /// Leaves only what the game itself draws, for tests of exact pixels, text or rebuilds.
+    #[cfg(test)]
+    pub(crate) fn hide_namazu(&mut self) {
+        let config = &mut self.namazu.config;
+        for feature in config::Feature::ALL {
+            if config.enabled(feature) {
+                config.toggle(feature);
+            }
+        }
+    }
+
     pub fn namazu(&self) -> &NamazuState {
         &self.namazu
     }
@@ -229,11 +312,13 @@ impl UiPresentationRuntime {
         &mut self.namazu
     }
 
-    /// Switches the FPS and ping readouts off, for tests of what else a frame draws.
+    /// Switches the readouts a plain frame shows off, for tests of what else a frame draws.
     #[cfg(test)]
     pub(super) fn hide_namazu_readouts(&mut self) {
         self.namazu.config.fps = false;
         self.namazu.config.ping = false;
+        self.namazu.config.tps = false;
+        self.namazu.config.cps = false;
     }
 
     /// Opens or closes a Namazu screen, which owns input like a personal panel while open.
@@ -313,12 +398,15 @@ impl UiPresentationRuntime {
             metrics,
             content,
             |state, facts, painter, viewport| {
-                let mut areas = [None; 5];
+                let mut areas = [None; Element::COUNT];
                 if !hidden || facts.preview {
                     for element in Element::ALL {
                         areas[element.index()] =
                             state.draw_element(element, facts, painter, viewport);
                     }
+                }
+                if !hidden && !facts.preview {
+                    state.draw_attack_gauge(painter, viewport);
                 }
                 state.areas = areas;
             },

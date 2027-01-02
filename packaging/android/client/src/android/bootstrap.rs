@@ -99,6 +99,16 @@ pub unsafe extern "system" fn JNI_OnLoad(vm: *mut jni::sys::JavaVM, _: *mut c_vo
                     sig: "(Z)V".into(),
                     fn_ptr: on_pointer_capture_change as *mut c_void,
                 },
+                NativeMethod {
+                    name: "nativeOnTextEdit".into(),
+                    sig: "(ILjava/lang/String;Ljava/lang/String;)V".into(),
+                    fn_ptr: on_text_edit as *mut c_void,
+                },
+                NativeMethod {
+                    name: "nativeOnTextEnter".into(),
+                    sig: "()V".into(),
+                    fn_ptr: on_text_enter as *mut c_void,
+                },
             ],
         ) {
             eprintln!("Cinnabar could not register physical input natives: {error}");
@@ -166,6 +176,31 @@ extern "system" fn on_mouse_cursor(_: JNIEnv<'_>, _: JObject<'_>, x: jfloat, y: 
 /// Receives the decor view gaining or losing pointer capture.
 extern "system" fn on_pointer_capture_change(_: JNIEnv<'_>, _: JObject<'_>, has_capture: jboolean) {
     cinnabar::platform_devices::ingress::set_platform_pointer_captured(has_capture != 0);
+}
+
+/// Receives one change the software keyboard made: characters removed before the caret, text it
+/// committed, and the text it is still composing.
+extern "system" fn on_text_edit<'local>(
+    mut env: JNIEnv<'local>,
+    _: JObject<'local>,
+    backspaces: jint,
+    inserted: JString<'local>,
+    preedit: JString<'local>,
+) {
+    let mut read = |text: &JString<'local>| -> String {
+        env.get_string(text).map(Into::into).unwrap_or_default()
+    };
+    let (inserted, preedit) = (read(&inserted), read(&preedit));
+    cinnabar::platform_devices::ingress::push_platform_text_edit(
+        backspaces.max(0) as u32,
+        inserted,
+        preedit,
+    );
+}
+
+/// Receives the software keyboard's Return or Send key.
+extern "system" fn on_text_enter(_: JNIEnv<'_>, _: JObject<'_>) {
+    cinnabar::platform_devices::ingress::push_platform_text_enter();
 }
 
 extern "system" fn prepare<'local>(

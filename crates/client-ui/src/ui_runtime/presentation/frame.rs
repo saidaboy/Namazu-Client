@@ -422,6 +422,13 @@ impl UiPresentationRuntime {
                 content,
             );
             self.append_namazu_screen(&mut nodes, &mut next_id, metrics, content);
+            self.append_composition(
+                &mut nodes,
+                &mut next_id,
+                metrics,
+                content,
+                stack.receives_input(Scene::Chat),
+            );
             // Personal panels can admit host portraits while painting this frame.
             self.sync_server_ui_pages();
             let mut debug_eligibility =

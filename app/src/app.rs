@@ -309,7 +309,8 @@ pub fn run(args: args::ClientArgs) -> Result<()> {
     // the upstream client-cache advertisement from the same cache it later
     // hands to the network session.
     let client_blob_cache = ClientBlobCacheOwner::persistent(layout.client_blob_cache_file());
-    let packet_mods = crate::modding::packets::from_environment();
+    // This client loads no mods: nothing selects one, watches for one or registers their systems.
+    let packet_mods = crate::modding::packets::PacketMods::default();
     let startup_cache = packet_mods.startup_cache(&client_blob_cache, &layout.user_config_root);
     // Bound before the core guard is declared so Rust's reverse local-drop
     // order always stops the core before releasing this directory, including
@@ -359,6 +360,7 @@ pub fn run(args: args::ClientArgs) -> Result<()> {
         args.language.as_deref().or(saved_settings.language()),
     );
     pack_runtime::pack_language::set_active_language(&language);
+    launcher::words::set_language(&language);
     let active_lang = assets::carriers::startup::load_optional_language(
         &carriers.path,
         &language,
@@ -773,7 +775,6 @@ pub fn run(args: args::ClientArgs) -> Result<()> {
             Last,
             crate::far_terrain::finish_far_terrain_on_exit.after(arm_shutdown_watchdog),
         );
-    crate::modding::configure_from_environment(&mut app);
     #[cfg(feature = "developer-control")]
     crate::developer_control::configure(&mut app);
     app.add_plugins(client_extensions::ClientExtensionsPlugin);

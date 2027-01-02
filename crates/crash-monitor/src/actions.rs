@@ -32,13 +32,16 @@ pub(crate) fn restart(restart: &Restart) -> std::io::Result<()> {
 /// The crash window's choices in a native dialog, for when no window can open; true when the
 /// player chose Restart.
 pub(crate) fn native_dialog(summary: &CrashSummary) -> bool {
+    use launcher::words::{say, shown};
     let title = summary.title();
     let body = format!(
-        "{}\n\nWhat happened: {}\nWhere: {}\n\nThe report is in {}",
-        summary.body(),
+        "{}\n\n{}: {}\n{}: {}\n\n{}",
+        say(summary.body()),
+        shown("What happened"),
         summary.fault,
-        summary.location,
-        summary.folder.display()
+        shown("Where"),
+        say(&summary.location),
+        say(format!("The report is in {}", summary.folder.display()))
     );
     loop {
         match native_dialog::crash_choice(&title, &body) {

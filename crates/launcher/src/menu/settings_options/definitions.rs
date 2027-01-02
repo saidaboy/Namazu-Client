@@ -580,9 +580,9 @@ settings! {
     UpdateChannel => "update_channel", dropdown("Update channel", UPDATE_CHANNEL_CHOICES, 0),
         [(SettingPanel::Updates, 0)], [], None, None;
     ModUpdateChecks => "mod_update_checks", toggle("Check for mod updates", true),
-        [(SettingPanel::ModUpdates, 0)], [], None, None;
+        [], [], None, None;
     ModAutoUpdate => "mod_auto_update", toggle("Install mod updates automatically", true),
-        [(SettingPanel::ModUpdates, 1)], [], None, None;
+        [], [], None, None;
     FilterProfanity => "filter_profanity", toggle("options.filterProfanity", false),
         [(SettingPanel::General, 0)], [], None, Some("options.filterProfanity.name");
     PauseMenuOnFocusLost => "pause_menu_on_focus_lost", toggle("options.pauseMenuOnFocusLost", false),
