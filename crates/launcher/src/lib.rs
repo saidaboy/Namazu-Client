@@ -64,6 +64,7 @@ pub mod skin_import;
 pub mod startup;
 #[cfg(any(test, feature = "test-support"))]
 pub mod test_support;
+pub mod words;
 
 /// Embedders may supply a title without changing the client's installation identity.
 pub fn window_title(override_title: Option<&str>) -> String {

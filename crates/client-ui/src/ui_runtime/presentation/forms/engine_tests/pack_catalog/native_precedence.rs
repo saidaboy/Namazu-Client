@@ -99,6 +99,7 @@ fn large_local_fallbacks_preserve_carrier_and_icon_pixels_below_server_overrides
         .enable_json_ui(Arc::new(RuntimeUiAssets::decode(&encoded).unwrap()))
         .unwrap();
     presentation.gui_scale_preference = Some(1);
+    presentation.hide_namazu();
     let root = tempfile::tempdir().unwrap();
     for key in [CARRIER, ICON] {
         let path = root.path().join(format!("{key}.png"));

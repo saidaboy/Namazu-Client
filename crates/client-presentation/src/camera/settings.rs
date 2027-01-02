@@ -32,6 +32,9 @@ pub struct CameraSettingsAuthority {
     presented_view: Option<PresentedView>,
     death_rotation: Option<Quat>,
     feel: CameraFeelSettings,
+    /// The player's own settings, which [`Self::set_java_combat`] shadows in `feel`.
+    configured_feel: CameraFeelSettings,
+    java_combat: bool,
     game_sensitivity: super::look::GameSensitivity,
     gamepad_game_sensitivity: super::look::GameSensitivity,
     rig: Option<CameraRig>,
@@ -181,6 +184,8 @@ impl Default for CameraSettingsAuthority {
             presented_view: None,
             death_rotation: None,
             feel: CameraFeelSettings::from_settings(&settings),
+            configured_feel: CameraFeelSettings::from_settings(&settings),
+            java_combat: false,
             game_sensitivity: Default::default(),
             gamepad_game_sensitivity: Default::default(),
             rig: None,
@@ -235,6 +240,25 @@ impl CameraSettingsAuthority {
         self.freelook_denied
     }
 
+    /// Plays Java's swing and hand motion whatever the Animations setting says.
+    pub fn set_java_combat(&mut self, enabled: bool) {
+        self.java_combat = enabled;
+        self.refresh_feel();
+    }
+
+    #[must_use]
+    pub const fn java_combat(&self) -> bool {
+        self.java_combat
+    }
+
+    fn refresh_feel(&mut self) {
+        self.feel = self.configured_feel;
+        if self.java_combat {
+            self.feel.java_animations = true;
+            self.feel.combat_visuals = render_api::CombatVisuals::Legacy112;
+        }
+    }
+
     /// Atomically accepts newer settings after validating their FOV.
     pub fn replace(
         &mut self,
@@ -263,7 +287,8 @@ impl CameraSettingsAuthority {
             self.configured_perspective = settings.gameplay.default_perspective;
             self.perspective = self.configured_perspective;
         }
-        self.feel = CameraFeelSettings::from_settings(settings);
+        self.configured_feel = CameraFeelSettings::from_settings(settings);
+        self.refresh_feel();
         self.game_sensitivity
             .set_sensitivity(settings.controls.mouse_sensitivity);
         self.gamepad_game_sensitivity

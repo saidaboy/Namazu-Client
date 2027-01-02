@@ -47,18 +47,20 @@ final class StartupDiagnostics {
                     + "Exit timestamp: " + exit.getTimestamp() + "\n\n"
                     + logContext(new File(activity.getFilesDir(), "data/logs/client.log"));
             AlertDialog dialog = new AlertDialog.Builder(activity)
-                    .setTitle("@PRODUCT_NAME@ stopped unexpectedly")
-                    .setMessage("Save report puts this log and any Android crash trace in Downloads.\n\n" + details)
-                    .setPositiveButton("Retry", (which, button) -> retry.run())
-                    .setNegativeButton("Save report", null)
-                    .setNeutralButton("Copy details", null)
+                    .setTitle(Words.of("@PRODUCT_NAME@ stopped unexpectedly", "@PRODUCT_NAME@が予期せず終了しました"))
+                    .setMessage(Words.of("Save report puts this log and any Android crash trace in Downloads.",
+                            "「レポートを保存」を押すと、このログとAndroidの記録を「ダウンロード」に保存します。")
+                            + "\n\n" + Words.of("", shownCause(exit.getReason(), exit.getStatus()) + "\n\n") + details)
+                    .setPositiveButton(Words.of("Retry", "再試行"), (which, button) -> retry.run())
+                    .setNegativeButton(Words.of("Save report", "レポートを保存"), null)
+                    .setNeutralButton(Words.of("Copy details", "詳細をコピー"), null)
                     .setOnCancelListener(which -> activity.finish())
                     .create();
             dialog.setOnShowListener(which -> {
                 dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> {
                     activity.getSystemService(ClipboardManager.class)
                             .setPrimaryClip(ClipData.newPlainText("@PRODUCT_NAME@ diagnostics", details));
-                    Toast.makeText(activity, "Diagnostic details copied", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, Words.of("Diagnostic details copied", "詳細をコピーしました"), Toast.LENGTH_SHORT).show();
                 });
                 dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(view ->
                         CrashReport.save(activity, dialog, exit, details));
@@ -74,6 +76,21 @@ final class StartupDiagnostics {
     /** Only exits with an identified unexpected cause need a recovery dialog. */
     static boolean unexpected(int reason, int status) {
         return !GENERIC_EXIT.equals(exitCause(reason, status));
+    }
+
+    /** {@link #exitCause} in Japanese; the report itself keeps its English wording. */
+    private static String shownCause(int reason, int status) {
+        switch (reason) {
+            case ApplicationExitInfo.REASON_CRASH:
+            case ApplicationExitInfo.REASON_CRASH_NATIVE:
+                return "アプリの不具合で終了しました。";
+            case ApplicationExitInfo.REASON_LOW_MEMORY:
+                return "端末のメモリーが足りなくなり、Androidに終了されました。";
+            case ApplicationExitInfo.REASON_ANR:
+                return "応答しなくなったため、Androidに終了されました。";
+            default:
+                return "エラーが起きて終了しました。";
+        }
     }
 
     /** Names every admitted failure; intentional shutdown and unknown reasons use generic text. */

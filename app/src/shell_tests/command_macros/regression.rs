@@ -405,7 +405,7 @@ fn reserved_mouse_buttons_open_no_bound_screen_from_ordered_presses() {
                     .reset(button);
                 app.insert_resource(crate::semantic_controls::ReservedControls {
                     keys: vec![name.into()],
-                    scroll: false,
+                    ..Default::default()
                 });
             }
             app.update();

@@ -209,6 +209,18 @@ final class StartupScreen extends View {
     /** Reads one shared design-space metric. */
     private float metric(String name) { return (float) layout.optDouble(name); }
 
+    /** The startup step in the device's language; the tracked specification words the English. */
+    private String stageLabel() {
+        String english = specification.optString(stage);
+        switch (stage) {
+            case "loading_assets": return Words.of(english, "データを読み込んでいます…");
+            case "preparing_interface": return Words.of(english, "メニューを準備しています…");
+            case "opening_window": return Words.of(english, "起動しています…");
+            case "waiting_for_content": return Words.of(english, "画面を開いています…");
+            default: return english;
+        }
+    }
+
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         float width = getWidth(), height = getHeight();
@@ -226,7 +238,7 @@ final class StartupScreen extends View {
             paint.setColor(color("foreground"));
             paint.setTextSize(metric("label_size") * scale);
             paint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(specification.optString(stage), width/2, height*metric("label_top")-paint.ascent(), paint);
+            canvas.drawText(stageLabel(), width/2, height*metric("label_top")-paint.ascent(), paint);
         } else {
             indicatorTop = drawSetup(canvas, scale, indicatorTop);
         }

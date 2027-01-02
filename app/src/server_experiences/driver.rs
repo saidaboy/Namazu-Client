@@ -279,7 +279,9 @@ fn drive(
                             })
                         {
                             extension.session.disable();
-                            extension.session.notice = Some("Cinnabar: experience helper unavailable; using server fallback. F9: dismiss".into());
+                            extension.session.notice = Some(launcher::words::say(
+                                "Cinnabar: experience helper unavailable; using server fallback. F9: dismiss",
+                            ));
                             network.set_experience_enabled(false);
                         } else {
                             persist_trust(&mut service, &mut extension.session);
@@ -521,7 +523,7 @@ fn drive(
         if let Some(live) = service.live.as_mut()
             && live.reject_modal(error, now_ms)
         {
-            extension.session.notice = Some(live.text());
+            extension.session.notice = Some(launcher::words::say(live.text()));
         } else {
             extension.session.disable();
         }
@@ -614,10 +616,9 @@ fn advance_runtime(
     if !service.attempted && context.is_some() {
         service.attempted = true;
         if std::env::var(server_experience::policy::DEVELOPER_ENV).as_deref() != Ok("1") {
-            extension.session.notice = Some(
-                "Cinnabar: restricted runtime unavailable; using server fallback. F9: dismiss"
-                    .into(),
-            );
+            extension.session.notice = Some(launcher::words::say(
+                "Cinnabar: restricted runtime unavailable; using server fallback. F9: dismiss",
+            ));
             network.set_experience_enabled(false);
             return Ok(());
         }
@@ -626,8 +627,9 @@ fn advance_runtime(
             grant.clone(),
             service.cache_root.clone(),
         )?);
-        extension.session.notice =
-            Some("Cinnabar: downloading approved experience. F9: cancel".into());
+        extension.session.notice = Some(launcher::words::say(
+            "Cinnabar: downloading approved experience. F9: cancel",
+        ));
     }
     if let Some(context) = &context
         && let Some(result) = service
@@ -669,7 +671,7 @@ fn advance_runtime(
                 "extension send unavailable"
             );
         }
-        extension.session.notice = Some(live.text());
+        extension.session.notice = Some(launcher::words::say(live.text()));
     }
     Ok(())
 }

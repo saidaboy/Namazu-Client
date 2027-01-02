@@ -45,6 +45,8 @@ pub(crate) fn pointer_button(button: MouseButton) -> Option<usize> {
 pub(crate) struct ReservedControls {
     pub keys: Vec<String>,
     pub scroll: bool,
+    /// Controller button codes withheld from the game; 15 and 16 are the triggers.
+    pub pads: Vec<u16>,
 }
 
 impl ReservedControls {

@@ -34,10 +34,10 @@ def main():
         (out / child).mkdir(exist_ok=True)
     package = "app.cinnabar.windowtests"
     minimum_api = "30"
-    for name in ("ImmersiveMode.java", "WindowGeometry.java", "FilePicker.java"):
-        source = (here.parent / name).read_text().replace("@APPLICATION_ID@", package)
-        (out / "src" / name).write_text(source)
-    run("javac", "--release", "8", "-Xlint:-options", "-classpath", str(android), "-d", str(out / "classes"),
+    for name in ("ImmersiveMode.java", "WindowGeometry.java", "FilePicker.java", "Words.java"):
+        source = (here.parent / name).read_text(encoding="utf-8").replace("@APPLICATION_ID@", package)
+        (out / "src" / name).write_text(source, encoding="utf-8")
+    run("javac", "--release", "8", "-encoding", "UTF-8", "-Xlint:-options", "-classpath", str(android), "-d", str(out / "classes"),
         *map(str, (out / "src").glob("*.java")), *map(str, here.glob("*.java")))
     run(str(tools / "d8"), "--min-api", minimum_api, "--lib", str(android), "--output", str(out / "dex"),
         *map(str, (out / "classes").rglob("*.class")))

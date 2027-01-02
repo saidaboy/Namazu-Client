@@ -41,6 +41,7 @@ impl MenuRuntime {
             self.preferences.settings_options.language(),
         );
         pack_runtime::pack_language::set_active_language(&language);
+        launcher::words::set_language(&language);
         let catalog = assets::carriers::startup::load_optional_language(
             &self.preferences.language_asset_path,
             &language,

@@ -102,9 +102,19 @@ pub(in super::super) fn capture(
         .facts
         .player_game_mode()
         .is_none_or(|mode| mode.shows_hotbar());
+    // The Namazu effect list shows the same effects with their names and times.
+    let listed = !frame.namazu.effects.is_empty();
     let mut paint = HudPaint {
-        effects: effects(runtime, now_tick),
-        java_effects: java_effects(runtime, now_tick),
+        effects: if listed {
+            MobEffects::default()
+        } else {
+            effects(runtime, now_tick)
+        },
+        java_effects: if listed {
+            Vec::new()
+        } else {
+            java_effects(runtime, now_tick)
+        },
         hotbar_cooldowns: frame.hotbar_cooldowns,
         locator: frame
             .locator_view

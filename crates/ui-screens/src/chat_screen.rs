@@ -3,7 +3,7 @@
 //! lines as the `auto_complete` collection, and the send and back buttons.
 //! Editing, completion and sending stay with the client's runtime.
 
-use launcher::menu::settings_options::SettingId;
+use launcher::{menu::settings_options::SettingId, words::say};
 use std::{
     collections::{BTreeMap, VecDeque},
     sync::Arc,
@@ -395,9 +395,9 @@ impl ChatScreen {
         self.hits.clear();
         self.hover_hits.clear();
         let model = json_ui::FormModel::Modal(json_ui::ModalForm {
-            title: "Open link?".to_owned(),
-            button1: "Open".to_owned(),
-            button2: "Cancel".to_owned(),
+            title: say("Open link?"),
+            button1: say("Open"),
+            button2: say("Cancel"),
             ..Default::default()
         });
         let context = json_ui::form_context(&model, &crate::menu_screens::retail_context());
@@ -468,6 +468,13 @@ impl ChatScreen {
     /// Whether the last frame drew the open chat.
     pub fn drawn(&self) -> bool {
         self.open
+    }
+
+    /// The window-logical text box of the last frame.
+    pub fn input_bounds(&self) -> Option<UiRect> {
+        self.hits
+            .iter()
+            .find_map(|(hit, bounds, _)| (*hit == ChatHit::TextInput).then_some(*bounds))
     }
 
     /// What a press at the window-logical `position` hits on the open chat.
@@ -713,7 +720,7 @@ fn chat_data_with_history(
         Scalar::Num(crate::settings_chat::background_opacity(settings)),
     );
     let text = |key: &str, fallback: &str| {
-        Scalar::Text(translate(key).map_or_else(|| fallback.to_owned(), |text| text.to_string()))
+        Scalar::Text(translate(key).map_or_else(|| say(fallback), |text| text.to_string()))
     };
     let editor = input.editor;
     data.set_global(

@@ -53,12 +53,11 @@ impl Canvas<'_> {
         style: Type,
     ) -> Result<EditableLine, PaintError> {
         let placeholder_shown = value.is_empty();
-        let shown = if placeholder_shown {
-            placeholder
+        let layout = if placeholder_shown {
+            self.layout(placeholder, super::MEASUREMENT_WIDTH_64, style)?
         } else {
-            value
+            self.verbatim_layout(value, super::MEASUREMENT_WIDTH_64, style)?
         };
-        let layout = self.layout(shown, super::MEASUREMENT_WIDTH_64, style)?;
         let y = Self::centered_line_y(&layout, bounds);
         let height = layout.size_64()[1] as f32 / 64.0;
         Ok(EditableLine {

@@ -138,6 +138,7 @@ pub fn capture_hud_frame(
             presentation,
             authority: world,
         },
+        now_millis,
     );
     let mount_jump = mount.and_then(|unique| {
         world

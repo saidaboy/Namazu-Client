@@ -2,6 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::binds::{KeyBind, PadBind};
+
 /// Inclusive zoom multipliers a player may choose, and one button step.
 pub const ZOOM_RANGE: [f32; 2] = [1.5, 20.0];
 pub const ZOOM_STEP: f32 = 0.5;
@@ -18,10 +20,17 @@ pub enum Feature {
     Ping,
     Nametag,
     TotemCounter,
+    Fullbright,
+    Tps,
+    Cps,
+    Inventory,
+    Effects,
+    JavaCombat,
 }
 
 impl Feature {
-    pub const ALL: [Self; 7] = [
+    pub const COUNT: usize = 13;
+    pub const ALL: [Self; Self::COUNT] = [
         Self::ArmorHud,
         Self::ShulkerPreview,
         Self::Zoom,
@@ -29,6 +38,12 @@ impl Feature {
         Self::Ping,
         Self::Nametag,
         Self::TotemCounter,
+        Self::Fullbright,
+        Self::Tps,
+        Self::Cps,
+        Self::Inventory,
+        Self::Effects,
+        Self::JavaCombat,
     ];
 }
 
@@ -40,15 +55,24 @@ pub enum Element {
     Ping,
     Totem,
     ZoomButton,
+    Tps,
+    Cps,
+    Inventory,
+    Effects,
 }
 
 impl Element {
-    pub const ALL: [Self; 5] = [
+    pub const COUNT: usize = 9;
+    pub const ALL: [Self; Self::COUNT] = [
         Self::Armor,
         Self::Fps,
         Self::Ping,
         Self::Totem,
         Self::ZoomButton,
+        Self::Tps,
+        Self::Cps,
+        Self::Inventory,
+        Self::Effects,
     ];
 
     pub const fn index(self) -> usize {
@@ -77,34 +101,6 @@ pub enum ArmorSlots {
     /// All four while any is worn.
     AllWhenWorn,
     Always,
-}
-
-/// The key that zooms on a keyboard.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum ZoomKey {
-    #[default]
-    C,
-    Z,
-    X,
-    V,
-    G,
-    R,
-}
-
-impl ZoomKey {
-    pub const ALL: [Self; 6] = [Self::C, Self::Z, Self::X, Self::V, Self::G, Self::R];
-
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::C => "C",
-            Self::Z => "Z",
-            Self::X => "X",
-            Self::V => "V",
-            Self::G => "G",
-            Self::R => "R",
-        }
-    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -138,7 +134,10 @@ pub struct ZoomConfig {
     pub factor: f32,
     /// A press switches zoom on or off instead of zooming while held.
     pub toggle: bool,
-    pub key: ZoomKey,
+    /// The key or mouse button that zooms.
+    pub key: Option<KeyBind>,
+    /// The controller button that zooms.
+    pub pad: Option<PadBind>,
 }
 
 impl Default for ZoomConfig {
@@ -147,7 +146,8 @@ impl Default for ZoomConfig {
             enabled: true,
             factor: 4.0,
             toggle: false,
-            key: ZoomKey::C,
+            key: Some(KeyBind::C),
+            pad: None,
         }
     }
 }
@@ -232,6 +232,10 @@ pub struct Layout {
     pub ping: Placement,
     pub totem: Placement,
     pub zoom_button: Placement,
+    pub tps: Placement,
+    pub cps: Placement,
+    pub inventory: Placement,
+    pub effects: Placement,
 }
 
 impl Default for Layout {
@@ -259,6 +263,23 @@ impl Layout {
                 Placement::new([0.5, 1.0], [0.0, 1.0], [96.0, -2.0])
             },
             zoom_button: Placement::new([1.0, 0.5], [1.0, 0.5], [-6.0, -30.0]),
+            tps: if touch {
+                Placement::new(top_left, top_left, [86.0, 4.0])
+            } else {
+                Placement::new(top_left, top_left, [4.0, 32.0])
+            },
+            cps: if touch {
+                Placement::new(top_left, top_left, [86.0, 18.0])
+            } else {
+                Placement::new(top_left, top_left, [4.0, 46.0])
+            },
+            inventory: if touch {
+                Placement::new(top_left, top_left, [4.0, 80.0])
+            } else {
+                // Above the totem count and the hunger bar.
+                Placement::new([1.0, 1.0], [1.0, 1.0], [-4.0, -46.0])
+            },
+            effects: Placement::new([1.0, 0.0], [1.0, 0.0], [-3.0, 3.0]),
         }
     }
 
@@ -269,6 +290,10 @@ impl Layout {
             Element::Ping => &self.ping,
             Element::Totem => &self.totem,
             Element::ZoomButton => &self.zoom_button,
+            Element::Tps => &self.tps,
+            Element::Cps => &self.cps,
+            Element::Inventory => &self.inventory,
+            Element::Effects => &self.effects,
         }
     }
 
@@ -279,6 +304,10 @@ impl Layout {
             Element::Ping => &mut self.ping,
             Element::Totem => &mut self.totem,
             Element::ZoomButton => &mut self.zoom_button,
+            Element::Tps => &mut self.tps,
+            Element::Cps => &mut self.cps,
+            Element::Inventory => &mut self.inventory,
+            Element::Effects => &mut self.effects,
         }
     }
 }
@@ -294,6 +323,12 @@ pub struct NamazuConfig {
     pub ping: bool,
     pub own_nametag: bool,
     pub totem_counter: bool,
+    pub fullbright: bool,
+    pub tps: bool,
+    pub cps: bool,
+    pub inventory: bool,
+    pub effects: bool,
+    pub java_combat: bool,
     pub layout: Layout,
 }
 
@@ -307,6 +342,13 @@ impl Default for NamazuConfig {
             ping: true,
             own_nametag: true,
             totem_counter: true,
+            fullbright: false,
+            tps: true,
+            cps: true,
+            // It would cover a phone's movement pad.
+            inventory: !launcher::TOUCH_PRIMARY,
+            effects: true,
+            java_combat: false,
             layout: Layout::default(),
         }
     }
@@ -342,6 +384,12 @@ impl NamazuConfig {
             Feature::Ping => self.ping,
             Feature::Nametag => self.own_nametag,
             Feature::TotemCounter => self.totem_counter,
+            Feature::Fullbright => self.fullbright,
+            Feature::Tps => self.tps,
+            Feature::Cps => self.cps,
+            Feature::Inventory => self.inventory,
+            Feature::Effects => self.effects,
+            Feature::JavaCombat => self.java_combat,
         }
     }
 
@@ -354,6 +402,12 @@ impl NamazuConfig {
             Feature::Ping => &mut self.ping,
             Feature::Nametag => &mut self.own_nametag,
             Feature::TotemCounter => &mut self.totem_counter,
+            Feature::Fullbright => &mut self.fullbright,
+            Feature::Tps => &mut self.tps,
+            Feature::Cps => &mut self.cps,
+            Feature::Inventory => &mut self.inventory,
+            Feature::Effects => &mut self.effects,
+            Feature::JavaCombat => &mut self.java_combat,
         };
         *value = !*value;
     }
@@ -366,6 +420,10 @@ impl NamazuConfig {
             Element::Ping => Feature::Ping,
             Element::Totem => Feature::TotemCounter,
             Element::ZoomButton => Feature::Zoom,
+            Element::Tps => Feature::Tps,
+            Element::Cps => Feature::Cps,
+            Element::Inventory => Feature::Inventory,
+            Element::Effects => Feature::Effects,
         })
     }
 }

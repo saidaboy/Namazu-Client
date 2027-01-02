@@ -6,6 +6,8 @@ use std::{
     process::{Command, Stdio},
 };
 
+use launcher::words::say;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Consent {
     Accepted,
@@ -44,6 +46,7 @@ enum Kind {
 
 impl Prompter for NativePrompter {
     fn confirm(&self, title: &str, body: &str) -> Consent {
+        let [title, body] = &[title, body].map(say);
         #[cfg(windows)]
         let native = {
             use crate::desktop::windows::{MessageKind, message_box};
@@ -61,9 +64,8 @@ impl Prompter for NativePrompter {
         reason = "the terminal is the user-facing fallback when no notification or dialog surface exists"
     )]
     fn info(&self, title: &str, body: &str) {
-        let surfaces = commands(Kind::Info, title, body);
-        let title = title.to_owned();
-        let body = body.to_owned();
+        let [title, body] = [title, body].map(say);
+        let surfaces = commands(Kind::Info, &title, &body);
         std::thread::spawn(move || {
             if !notify(&title, &body) && !show_message(surfaces) {
                 eprintln!("{title}: {body}");
@@ -76,6 +78,7 @@ impl Prompter for NativePrompter {
         reason = "the terminal is the user-facing fallback when no dialog or notification surface exists"
     )]
     fn alert(&self, title: &str, body: &str) {
+        let [title, body] = &[title, body].map(say);
         #[cfg(windows)]
         {
             use crate::desktop::windows::{MessageKind, message_box};
@@ -144,6 +147,7 @@ pub enum CrashChoice {
 /// open; blocks until the player chooses. macOS dialogs hold three buttons, so they offer no
 /// Copy report.
 pub fn crash_choice(title: &str, body: &str) -> CrashChoice {
+    let [title, body] = &[title, body].map(say);
     #[cfg(windows)]
     {
         crate::desktop::windows::crash_dialog::crash_dialog(title, body)

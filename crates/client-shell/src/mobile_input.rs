@@ -22,7 +22,13 @@ mod gamepads;
 #[cfg(any(target_os = "ios", test))]
 mod hid_keys;
 #[cfg(target_os = "ios")]
-mod ios;
+pub(crate) mod ios;
+#[cfg_attr(
+    not(target_os = "ios"),
+    allow(dead_code, reason = "iOS-only text diffing, tested on every host")
+)]
+#[cfg(any(target_os = "ios", test))]
+mod ios_text_diff;
 #[cfg_attr(
     not(target_os = "ios"),
     allow(dead_code, reason = "iOS-only forwarding, tested on every host")

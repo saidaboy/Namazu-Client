@@ -25,12 +25,16 @@ pub enum TextOwner {
     ExperienceField(u64),
 }
 
-/// Android and iOS deliver software keyboard text to in-game editors as key events.
+/// Every native build types into in-game editors through the platform's text input, which
+/// Japanese and other converted text needs. Browsers deliver only key events.
 const GAME_PLATFORM_KEYBOARD: bool = game_platform_keyboard(std::env::consts::OS);
 
-/// Selects the platforms where in-game editors need the software keyboard.
+/// Selects the platforms where in-game editors take platform text input.
 const fn game_platform_keyboard(os: &str) -> bool {
-    matches!(os.as_bytes(), b"android" | b"ios")
+    matches!(
+        os.as_bytes(),
+        b"android" | b"ios" | b"windows" | b"macos" | b"linux"
+    )
 }
 
 /// Picks the visible editor that owns platform text.
@@ -40,7 +44,7 @@ fn text_owner(
     scene: Scene,
     runtime: Option<&UiRuntime>,
     view: Option<&UiPresentationRuntime>,
-    mobile: bool,
+    platform_text: bool,
 ) -> Option<TextOwner> {
     if !available {
         return None;
@@ -55,7 +59,7 @@ fn text_owner(
         return (!blocked && !menu.is_connecting() && menu.text.field.is_some())
             .then_some(TextOwner::Menu);
     }
-    if !mobile {
+    if !platform_text {
         return None;
     }
     let runtime = runtime?;
@@ -89,8 +93,8 @@ fn text_owner(
     Some(TextOwner::Game(scene, activation))
 }
 
-/// Requests the platform keyboard for menu fields and mobile in-game editors, and delivers menu
-/// composition once.
+/// Requests the platform keyboard for menu fields and in-game editors, places its candidates,
+/// and delivers menu composition once.
 #[allow(
     clippy::too_many_arguments,
     reason = "Window text ownership follows menu, screen and platform input authority."
@@ -149,12 +153,19 @@ pub fn drive_window_ime(
         if window.ime_enabled != enabled {
             window.ime_enabled = enabled;
         }
-        if owner == Some(TextOwner::Menu)
-            && let Some(position) = menu.text.field.and_then(|field| {
-                presentation
-                    .as_ref()
-                    .and_then(|presentation| presentation.menu_ime_position(field))
-            })
+        // Candidates open under the text the client draws, or under the field before any.
+        let anchor = view.filter(|view| !view.composition().is_empty());
+        let position = if let Some(view) = anchor {
+            view.composition_anchor()
+        } else if owner == Some(TextOwner::Menu) {
+            menu.text
+                .field
+                .and_then(|field| view?.menu_ime_position(field))
+        } else {
+            view.and_then(UiPresentationRuntime::composition_anchor)
+        };
+        if owner.is_some()
+            && let Some(position) = position
         {
             let position = bevy::prelude::Vec2::from_array(position);
             if window.ime_position != position {
@@ -207,7 +218,7 @@ mod tests {
         text_owner(available, menu, scene, Some(ui), None, mobile)
     }
 
-    /// Mobile chat claims platform input; desktop chat retains hardware key text.
+    /// Chat claims platform input wherever the operating system can convert text.
     #[test]
     fn chat_keyboard_platform_support() {
         let menu = MenuRuntime::new(false, 2, "Player".into());
@@ -216,9 +227,10 @@ mod tests {
         for (os, expected) in [
             ("ios", true),
             ("android", true),
-            ("linux", false),
-            ("macos", false),
-            ("windows", false),
+            ("linux", true),
+            ("macos", true),
+            ("windows", true),
+            ("", false),
         ] {
             let keyboard = game_platform_keyboard(os);
             assert_eq!(keyboard, expected, "{os}");

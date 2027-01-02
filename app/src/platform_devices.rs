@@ -7,7 +7,6 @@ use bevy::{
     input::{
         ButtonInput, InputSystems,
         gamepad::{Gamepad, GamepadAxis, GamepadButton, GamepadEvent},
-        keyboard::KeyCode,
         touch::{TouchInput, TouchPhase},
     },
     prelude::{DetectChanges, IntoScheduleConfigs, PreUpdate, Ref, Res},
@@ -17,11 +16,12 @@ use bevy::{
     ecs::entity::Entity,
     input::{
         ButtonState,
+        keyboard::{Key, KeyCode, KeyboardInput},
         mouse::{MouseButtonInput, MouseMotion, MouseScrollUnit, MouseWheel},
     },
     math::Vec2,
     prelude::{Local, MessageReader, MessageWriter, Query, ResMut, Resource, With},
-    window::{PrimaryWindow, RawCursorMoved, WindowEvent},
+    window::{Ime, PrimaryWindow, RawCursorMoved, WindowEvent},
 };
 #[cfg(not(target_arch = "wasm32"))]
 use client_shell::{
@@ -43,7 +43,12 @@ pub(crate) fn configure_android_devices(app: &mut App) {
         .init_resource::<PlatformButtonModifiers>()
         .add_systems(
             PreUpdate,
-            (sync_connected_physical_devices, drain_platform_mouse_events)
+            (
+                sync_connected_physical_devices,
+                drain_platform_mouse_events,
+                drain_platform_text_events,
+            )
+                .before(client_shell::platform_text::CompositionRouting)
                 .before(bevy::window::WindowEventSystems),
         );
 }
@@ -316,6 +321,49 @@ pub fn drain_platform_mouse_events(
                     phase: bevy::input::touch::TouchPhase::Moved,
                 };
                 ordered.write(WindowEvent::MouseWheel(wheel));
+            }
+        }
+    }
+}
+
+/// Writes the software keyboard's text and keys to the ordered window events.
+pub fn drain_platform_text_events(
+    mut ordered: MessageWriter<WindowEvent>,
+    windows: Query<Entity, With<PrimaryWindow>>,
+) {
+    let events = ingress::take_platform_text_events();
+    let Ok(window) = windows.single() else {
+        return;
+    };
+    let press = |key_code, logical_key: Key| {
+        [ButtonState::Pressed, ButtonState::Released].map(|state| {
+            WindowEvent::KeyboardInput(KeyboardInput {
+                key_code,
+                logical_key: logical_key.clone(),
+                state,
+                text: None,
+                repeat: false,
+                window,
+            })
+        })
+    };
+    for event in events {
+        match event {
+            ingress::PlatformTextEvent::Backspace => {
+                ordered.write_batch(press(KeyCode::Backspace, Key::Backspace));
+            }
+            ingress::PlatformTextEvent::Enter => {
+                ordered.write_batch(press(KeyCode::Enter, Key::Enter));
+            }
+            ingress::PlatformTextEvent::Commit(value) => {
+                ordered.write(WindowEvent::Ime(Ime::Commit { window, value }));
+            }
+            ingress::PlatformTextEvent::Preedit(value) => {
+                ordered.write(WindowEvent::Ime(Ime::Preedit {
+                    window,
+                    value,
+                    cursor: None,
+                }));
             }
         }
     }

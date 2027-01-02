@@ -236,6 +236,7 @@ fn saved_utility_positions_leave_a_visible_clear_roster_region() {
         let safe = ui::SafeArea::new(12., 8., 14., 6.).unwrap();
         presentation.set_safe_area(safe);
         presentation.enable_touch_controls(true);
+        presentation.hide_namazu();
         let mut runtime = UiRuntime::new(1);
         runtime.session.player_roster.set_entries(names(80));
         runtime.toggle_touch_player_list();

@@ -1,17 +1,19 @@
-//! The settings panel `/namazuclient` opens.
+//! The module list: every feature's switch and choices, opened from the middle of the editor.
 
 use super::{
     Drag, Hit, NamazuState,
-    config::{ArmorSlots, DurabilityDisplay, Feature, ZOOM_RANGE, ZOOM_STEP, ZoomKey},
+    binds::BindSlot,
+    config::{ArmorSlots, DurabilityDisplay, Feature, ZOOM_RANGE, ZOOM_STEP},
     labels::Labels,
     paint::{ACCENT, BORDER, DIM_TEXT, FILL, Painter, RAISED, SUNKEN, TEXT},
 };
 
 /// The panel's natural size; it shrinks to fit a smaller screen.
-const SIZE: [f32; 2] = [316.0, 190.0];
-const LIST: [f32; 4] = [8.0, 26.0, 140.0, 133.0];
+const SIZE: [f32; 2] = [440.0, 190.0];
+const LIST: [f32; 4] = [8.0, 26.0, 256.0, 133.0];
+const LIST_ROWS: usize = 7;
 const ROW: f32 = 19.0;
-const PANE: [f32; 4] = [154.0, 26.0, 154.0, 133.0];
+const PANE: [f32; 4] = [270.0, 26.0, 162.0, 133.0];
 const OPTION: f32 = 19.0;
 
 /// A choice the right side changes.
@@ -25,6 +27,7 @@ pub(super) enum Choice {
     ZoomFactor,
     ZoomMode,
     ZoomKey,
+    ZoomPad,
 }
 
 /// The choices of one feature, in order.
@@ -37,9 +40,14 @@ fn choices(feature: Feature, touch: bool) -> &'static [Choice] {
             Choice::Order,
             Choice::Warning,
         ],
-        // A phone zooms with the on-screen button.
-        Feature::Zoom if touch => &[Choice::ZoomFactor, Choice::ZoomMode],
-        Feature::Zoom => &[Choice::ZoomFactor, Choice::ZoomMode, Choice::ZoomKey],
+        // A phone zooms with the on-screen button or a controller.
+        Feature::Zoom if touch => &[Choice::ZoomFactor, Choice::ZoomMode, Choice::ZoomPad],
+        Feature::Zoom => &[
+            Choice::ZoomFactor,
+            Choice::ZoomMode,
+            Choice::ZoomKey,
+            Choice::ZoomPad,
+        ],
         _ => &[],
     }
 }
@@ -87,7 +95,8 @@ impl NamazuState {
                     step,
                 );
             }
-            Choice::ZoomKey => config.zoom.key = cycle(&ZoomKey::ALL, config.zoom.key, step),
+            // These take a press of the real control instead.
+            Choice::ZoomKey | Choice::ZoomPad => {}
             Choice::ZoomFactor => {
                 config.zoom.factor = zoom_factor(config.zoom.factor + step as f32 * ZOOM_STEP);
             }
@@ -104,7 +113,12 @@ impl NamazuState {
             Choice::Warning => labels.switch(armor.warning).into(),
             Choice::ZoomFactor => format!("x{:.1}", zoom.factor),
             Choice::ZoomMode => labels.modes[usize::from(zoom.toggle)].into(),
-            Choice::ZoomKey => zoom.key.label().into(),
+            Choice::ZoomKey => zoom
+                .key
+                .map_or_else(|| labels.unbound.into(), |bind| bind.label()),
+            Choice::ZoomPad => zoom
+                .pad
+                .map_or_else(|| labels.unbound.into(), |bind| bind.label()),
         }
     }
 
@@ -129,23 +143,24 @@ impl NamazuState {
         );
         painter.framed([0.0, 0.0, SIZE[0], SIZE[1]], 4, 2.0, FILL, BORDER);
         painter.text([12.0, 9.0], 1.0, "Namazu Client", TEXT, true);
+        painter.text([104.0, 10.0], 0.9, labels.modules, DIM_TEXT, false);
         self.button([SIZE[0] - 24.0, 6.0, 16.0, 16.0], "X", Hit::Close, painter);
         self.draw_list(labels, painter);
         self.draw_pane(labels, painter);
         let y = SIZE[1] - 27.0;
         self.button(
-            [8.0, y, 110.0, 19.0],
+            [8.0, y, 150.0, 19.0],
             labels.edit_hud,
             Hit::OpenEditor,
             painter,
         );
         self.button(
-            [122.0, y, 110.0, 19.0],
+            [162.0, y, 150.0, 19.0],
             labels.reset_all,
             Hit::ResetAll,
             painter,
         );
-        self.button([236.0, y, 72.0, 19.0], labels.close, Hit::Close, painter);
+        self.button([316.0, y, 116.0, 19.0], labels.close, Hit::Close, painter);
         painter.place([0.0; 2], 1.0);
     }
 
@@ -172,7 +187,13 @@ impl NamazuState {
     fn draw_list(&mut self, labels: &Labels, painter: &mut Painter<'_>) {
         painter.framed(LIST, 2, 1.0, SUNKEN, BORDER);
         for (index, feature) in Feature::ALL.into_iter().enumerate() {
-            let area = [LIST[0], LIST[1] + index as f32 * ROW, LIST[2], ROW];
+            let width = LIST[2] / 2.0;
+            let area = [
+                LIST[0] + (index / LIST_ROWS) as f32 * width,
+                LIST[1] + (index % LIST_ROWS) as f32 * ROW,
+                width,
+                ROW,
+            ];
             if self.feature == feature {
                 painter.rounded(
                     [area[0] + 1.0, area[1] + 1.0, area[2] - 2.0, area[3] - 2.0],
@@ -224,9 +245,34 @@ impl NamazuState {
                 Choice::ZoomFactor => labels.factor,
                 Choice::ZoomMode => labels.mode,
                 Choice::ZoomKey => labels.key,
+                Choice::ZoomPad => labels.pad,
             };
             painter.line([x, y, 48.0, OPTION - 2.0], 0.8, name, TEXT);
             let value = self.choice_value(*choice, labels);
+            let slot = match choice {
+                Choice::ZoomKey => Some((BindSlot::Key, labels.press_key)),
+                Choice::ZoomPad => Some((BindSlot::Pad, labels.press_pad)),
+                _ => None,
+            };
+            if let Some((slot, prompt)) = slot {
+                let waiting = self.capturing == Some(slot);
+                let text = if waiting { prompt } else { &value };
+                let clear = 15.0;
+                self.button(
+                    [x + 50.0, y, width - 50.0 - clear - 2.0, clear],
+                    text,
+                    Hit::Capture(slot),
+                    painter,
+                );
+                self.button(
+                    [x + width - clear, y, clear, clear],
+                    "X",
+                    Hit::ClearBind(slot),
+                    painter,
+                );
+                y += OPTION;
+                continue;
+            }
             let (start, side) = (x + 50.0, 15.0);
             let (less, more) = if *choice == Choice::ZoomFactor {
                 ("-", "+")

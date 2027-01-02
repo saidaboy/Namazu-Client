@@ -38,7 +38,6 @@ enum Glyph {
     Face,
     Chest,
     Shelves,
-    Puzzle,
     Chat,
     Discord,
     Download,
@@ -89,7 +88,6 @@ const fn tab(section: launcher::menu::settings_sections::SettingSection) -> Tab 
         Privacy => (None, [64, 113, 78], Glyph::Person, None),
         GlobalTexturePack => (Some(SETTINGS_ICONS[8]), [159, 108, 44], Glyph::Chest, None),
         Shaders => (None, [193, 142, 62], Glyph::Landscape, None),
-        Mods => (None, [112, 76, 160], Glyph::Puzzle, None),
         StorageManagement => (
             Some(SETTINGS_ICONS[9]),
             [141, 126, 73],
@@ -364,11 +362,6 @@ fn icon(canvas: &mut Canvas<'_>, tab: &Tab, at: [f32; 2]) -> Result<(), PaintErr
             for row in [3.0, 7.0, 11.0] {
                 block(2.0, row, 12.0, 2.0, [185, 166, 98, 255])?;
             }
-        }
-        Glyph::Puzzle => {
-            block(3.0, 5.0, 8.0, 8.0, TEXT)?;
-            block(6.0, 3.0, 2.0, 2.0, TEXT)?;
-            block(11.0, 8.0, 2.0, 2.0, TEXT)?;
         }
         Glyph::Chat => {
             block(2.0, 3.0, 12.0, 7.0, theme::BORDER)?;

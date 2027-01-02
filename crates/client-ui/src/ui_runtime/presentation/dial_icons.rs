@@ -322,6 +322,8 @@ mod tests {
         ] {
             let mut presentation = presentation(inventory::COMPASS_FRAMES);
             presentation.set_frame_reuse(FrameReuse::Skip);
+            // The Namazu inventory shows slots the closed game screen hides.
+            presentation.hide_namazu();
             if open {
                 presentation
                     .enable_json_ui_inline(crate::test_support::container_carrier())

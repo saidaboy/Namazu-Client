@@ -1,0 +1,1775 @@
+# English text of the client's own screens, a tab, then its Japanese.
+# `{}` matches any text, which is translated in turn; `{0}`, `{1}` place the matches out of order.
+# `\n` is a line break. A line starting with `#` is a comment.
+
+# Accounts
+Minecraft ownership account	Minecraft所有確認用アカウント
+Accounts	アカウント
+Account	アカウント
+Add account	アカウントを追加
+View profile	プロフィールを見る
+Create Xbox profile	Xboxプロフィールを作成
+Open link	リンクを開く
+Try again	もう一度試す
+Signed in	サインイン済み
+Create your Xbox profile	Xboxプロフィールを作成してください
+Sign in with Microsoft	Microsoftでサインイン
+Cancel sign-in	サインインをやめる
+Your browser couldn't open. Select Create Xbox profile to try again.	ブラウザーを開けませんでした。「Xboxプロフィールを作成」を選んでもう一度試してください。
+Your Microsoft account needs an Xbox profile. Finish creating it in your browser, then return to the game.	このMicrosoftアカウントにはXboxプロフィールが必要です。ブラウザーで作成を終えてから、ゲームに戻ってください。
+Opening Xbox profile setup in your browser…	ブラウザーでXboxプロフィールの設定を開いています…
+Select Create Xbox profile to finish setting up your account in your browser.	「Xboxプロフィールを作成」を選んで、ブラウザーでアカウントの設定を終えてください。
+Your browser couldn't open. Try Open link again.\n\nOr visit {} and enter code {}.	ブラウザーを開けませんでした。「リンクを開く」をもう一度試してください。\n\nまたは {0} を開いて、コード {1} を入力してください。
+Your browser is open. Finish signing in there, then return to the game.	ブラウザーを開きました。サインインを終えてから、ゲームに戻ってください。
+Opening your browser… You can also select Open link.	ブラウザーを開いています… 「リンクを開く」も使えます。
+Select Open link to finish signing in in your browser.	「リンクを開く」を選んで、ブラウザーでサインインを終えてください。
+Signed in. Loading Xbox profile…	サインインしました。Xboxプロフィールを読み込んでいます…
+Preparing Microsoft sign-in…	Microsoftのサインインを準備しています…
+Signed in. Loading account destinations…	サインインしました。アカウントの情報を読み込んでいます…
+Please wait for the account change to finish.	アカウントの切り替えが終わるまでお待ちください。
+Social: Refresh to try again.	ソーシャル: 更新してもう一度試してください。
+Sign-in is unavailable. Try again.	サインインできません。もう一度試してください。
+Sign-in could not start. Try again.	サインインを始められませんでした。もう一度試してください。
+Sign-in did not complete. Try again.	サインインが完了しませんでした。もう一度試してください。
+Sign-in could not complete.	サインインを完了できませんでした。
+Your sign-in code expired. Try again.	サインイン用のコードの期限が切れました。もう一度試してください。
+Could not load saved accounts.	保存されたアカウントを読み込めませんでした。
+Your Xbox profile is loading. Try again shortly.	Xboxプロフィールを読み込んでいます。少し待ってからもう一度試してください。
+Namazu Client is checking ownership with this account. Try again shortly.	このアカウントで所有確認をしています。少し待ってからもう一度試してください。
+Could not remove the ownership account.	所有確認用アカウントを削除できませんでした。
+Xbox profile unavailable. Retrying…	Xboxプロフィールを取得できません。再試行しています…
+Could not switch accounts. Try again.	アカウントを切り替えられませんでした。もう一度試してください。
+Sign-in helper stopped before authentication completed.	サインインの処理が、終わる前に止まりました。
+Could not inspect the sign-in helper.	サインインの処理を確認できませんでした。
+Sign-in helper sent an event after completion.	サインインの処理から、予期しない応答がありました。
+Sign-in helper returned malformed data.	サインインの処理から、正しくないデータが返されました。
+Sign-in helper returned an unsupported event version.	サインインの処理から、対応していない応答が返されました。
+Sign-in helper returned an unsafe sign-in prompt.	サインインの処理から、安全でないリンクが返されました。
+Sign-in helper returned an unsafe Xbox signup link.	サインインの処理から、安全でないXbox登録リンクが返されました。
+Sign-in was cancelled.	サインインを取り消しました。
+Sign-in helper returned events out of order.	サインインの処理から、正しくない順番で応答が返されました。
+Microsoft sign-in failed. Try again.	Microsoftのサインインに失敗しました。もう一度試してください。
+Sign in to load Realms, Friends, and featured servers.	Realms、フレンド、注目のサーバーを読み込むには、サインインしてください。
+Reopen Cinnabar to retry the account catalog.	アカウントの情報をもう一度読み込むには、アプリを開き直してください。
+The account catalog could not be loaded.	アカウントの情報を読み込めませんでした。
+Sign in	サインイン
+Sign In	サインイン
+Sign Out	サインアウト
+Sign out	サインアウト
+Signing in...	サインイン中...
+Website account linked.	ウェブサイトのアカウントをリンクしました。
+Check the code and try again.	コードを確かめて、もう一度試してください。
+Code expired. Get a new code on the website.	コードの期限が切れました。ウェブサイトで新しいコードを取得してください。
+An account is already linked. Check Link Xbox on the website.	すでにアカウントがリンクされています。ウェブサイトの「Link Xbox」を確かめてください。
+Too many attempts. Reconnect before trying again.	試した回数が多すぎます。つなぎ直してからもう一度試してください。
+Could not confirm the link. Check Link Xbox on the website.	リンクを確認できませんでした。ウェブサイトの「Link Xbox」を確かめてください。
+Linking…	リンク中…
+Link	リンク
+Enter code	コードを入力
+Link website account	ウェブサイトのアカウントをリンク
+Get a code from Link Xbox on the Cinnabar website.	Cinnabarのウェブサイトの「Link Xbox」でコードを取得してください。
+Sign out before using another account in this browser tab.	このタブで別のアカウントを使うには、先にサインアウトしてください。
+Offline Player	オフラインプレイヤー
+Player	プレイヤー
+
+# Servers
+Give this server a name and address.	サーバーの名前とアドレスを入力してください。
+Use a hostname or IP address.	ホスト名かIPアドレスを入力してください。
+EDIT SERVER	サーバーを編集
+ADD SERVER	サーバーを追加
+Edit server	サーバーを編集
+Add server	サーバーを追加
+Server name	サーバー名
+My server	マイサーバー
+Server address	サーバーアドレス
+Hostname or IP address	ホスト名またはIPアドレス
+Port	ポート
+Default	デフォルト
+Save	保存
+Save & join	保存して参加
+Loading ping	Pingを測定中
+Offline	オフライン
+Low ping	Ping: 良い
+Medium ping	Ping: 普通
+High ping	Ping: 悪い
+Description	説明
+Activities	アクティビティ
+News	ニュース
+Custom servers	カスタムサーバー
+Cinnabar partners	Cinnabarのパートナー
+Popular on Cinnabar	Cinnabarで人気
+Featured experiences	注目の体験
+Creator experiences	クリエイターの体験
+Sponsored	広告
+Partner	パートナー
+Cinnabar pick	Cinnabarのおすすめ
+This server paid to be listed here.	このサーバーは、掲載料を払ってここに載っています。
+Listed through a partnership with Cinnabar.	Cinnabarとの提携により掲載されています。
+Chosen by the Cinnabar team. This is not a paid listing.	Cinnabarのチームが選びました。有料の掲載ではありません。
+Enter a server name and address.	サーバーの名前とアドレスを入力してください。
+Could not save server: {}	サーバーを保存できませんでした: {}
+Could not save servers: {}	サーバーを保存できませんでした: {}
+Saved servers could not be read: {}	保存されたサーバーを読み込めませんでした: {}
+Saved servers were unreadable; moved to {}	保存されたサーバーを読み取れなかったため、{} に移しました
+Saved servers were unreadable and could not be moved aside	保存されたサーバーを読み取れず、移すこともできませんでした
+{} added to Favorites.	{}をお気に入りに追加しました。
+{} removed from Favorites.	{}をお気に入りから外しました。
+Removed {}.	{}を削除しました。
+That server has no address.	このサーバーにはアドレスがありません。
+That friend world has no stable Xbox identity.	このフレンドのワールドは、Xboxの情報が確認できません。
+{} is {} and cannot be joined right now.	{0}は現在参加できません（{1}）。
+Transferring to {}…	{}へ移動しています…
+Are you sure you want to remove this server?	このサーバーを削除しますか？
+You are connecting to {} for the first time. Only trust servers you recognize.	{}へ初めて接続します。知っているサーバーだけを信頼してください。
+Trust this server?	このサーバーを信頼しますか？
+Trust and Join	信頼して参加
+Don't Trust	信頼しない
+{#}/{#} players	{}/{}人
+{#} players	{}人
+
+# Sleeping and dying
+Sleeping through the night	夜を寝て過ごしています
+Sleeping through the thunderstorm	雷雨を寝て過ごしています
+Night will be skipped when one other player sleeps.	あと1人が寝ると、夜がスキップされます。
+Thunderstorm will be skipped when one other player sleeps.	あと1人が寝ると、雷雨がスキップされます。
+Night will be skipped when {} more players sleep.	あと{}人が寝ると、夜がスキップされます。
+Thunderstorm will be skipped when {} more players sleep.	あと{}人が寝ると、雷雨がスキップされます。
+The 'Skip night by sleeping' setting is turned off. The owner of this world needs to turn this setting on in edit world.	「寝て夜をスキップ」の設定がオフです。ワールドのオーナーが、ワールドの編集でオンにする必要があります。
+Leave bed	ベッドから出る
+Open chat	チャットを開く
+GAME OVER!	ゲームオーバー！
+YOU DIED!	死んでしまった！
+EXIT WORLD	ワールドを出る
+Spectate world	ワールドを観戦
+Game menu	ゲームメニュー
+Saving world	ワールドを保存しています
+Respawning	リスポーンしています
+
+# Joining and leaving
+Reconnect	再接続
+Quit	終了
+Cancel	キャンセル
+Quit {}?	{}を終了しますか？
+Close the client and return to your desktop.	クライアントを閉じて、デスクトップに戻ります。
+Connecting…	接続中…
+Connecting...	接続中...
+Connecting to external server	外部サーバーに接続しています
+Locating server	サーバーを探しています
+Generating World	ワールドを生成しています
+Building terrain	地形を作成しています
+Joining Realm...	Realmに参加しています...
+This may take a few moments	少し時間がかかることがあります
+This may take a few moments.	少し時間がかかることがあります。
+Loading resource packs	リソースパックを読み込んでいます
+Downloading packs {}	パックをダウンロードしています {}
+{}/s, {} left	{0}/秒、残り{1}
+Connecting to Realm	Realmに接続しています
+Starting World	ワールドを開始しています
+Entering the Overworld	オーバーワールドに入っています
+Entering the Nether	ネザーに入っています
+Entering the End	ジ・エンドに入っています
+Changing dimension	ディメンションを移動しています
+Applying resource packs…	リソースパックを適用しています…
+Preparing textures, models and UI…	テクスチャ、モデル、画面を準備しています…
+{} wants to join	{}が参加を希望しています
+Press {} to respond	{}を押して返答
+Disconnected from Server	サーバーから切断されました
+Failed to connect to the server	サーバーに接続できませんでした
+Your device's clock is behind, so sign-in was rejected. Turn on automatic date and time, then try again.	端末の時計が遅れているため、サインインが拒否されました。日付と時刻の自動設定をオンにして、もう一度試してください。
+Bedrock Dedicated Server worlds need a network connection, even in single-player. Connect to a network, then try again.	このワールドは、1人で遊ぶときもネットワーク接続が必要です。ネットワークにつないでから、もう一度試してください。
+The server accepted the connection but stopped responding before you could join. It may be starting up or having problems. Try again in a few minutes.	サーバーに接続しましたが、参加する前に応答がなくなりました。サーバーが起動中か、問題が起きている可能性があります。数分後にもう一度試してください。
+{} (launcher core)	{}（クライアント内部）
+Could not start {}: {}	{0}を開始できませんでした: {1}
+Could not open {}: no launcher core	{}を開けませんでした: 内部の通信プログラムが動いていません
+Could not open {}: {}	{0}を開けませんでした: {1}
+Could not connect: {}	接続できませんでした: {}
+Could not load world data. Check client.log for details. Reinstall with matching assets to join servers.	ワールドのデータを読み込めませんでした。詳しくはclient.logを確認してください。サーバーに参加するには、インストールし直してください。
+Login client ID loading was not started	ログイン用IDの読み込みが始まっていません
+Could not load login client ID: {}	ログイン用IDを読み込めませんでした: {}
+the launcher core did not answer	内部の通信プログラムが応答しませんでした
+network command queue is full	通信の待ち行列がいっぱいです
+network command channel is closed	通信が閉じられました
+server disconnected: {}	サーバーから切断されました: {}
+network session failed: {}	通信に失敗しました: {}
+World startup failed: {}	ワールドの開始に失敗しました: {}
+
+# Dressing room
+Dressing Room	ドレッシングルーム
+Skins	スキン
+Capes	マント
+Cosmetics	コスメ
+All	すべて
+Head	頭
+Face	顔
+Back	戻る
+Body	体
+Pet	ペット
+Aura	オーラ
+YOUR LOOK	あなたの見た目
+Remove all	すべて外す
+No cape	マントなし
+A clean silhouette.	すっきりした見た目。
+Custom cape	カスタムマント
+Minecraft cape	Minecraftのマント
+Your skin	あなたのスキン
+Current look	今の見た目
+Custom skin	カスタムスキン
+Minecraft classic	Minecraftの定番
+Classic arms	標準の腕
+Slim arms	細い腕
+Rename	名前を変更
+Remove	削除
+Select a cosmetic to equip it.	装備するコスメを選んでください。
+Unequip	外す
+Equip	装備する
+Not owned	未所持
+This removes the imported cape from your collection. You can import it again later.	読み込んだマントをコレクションから削除します。後でもう一度読み込めます。
+This removes the imported skin from your collection. You can import it again later.	読み込んだスキンをコレクションから削除します。後でもう一度読み込めます。
+RENAME SKIN	スキンの名前を変更
+RENAME CAPE	マントの名前を変更
+REMOVE SKIN?	スキンを削除しますか？
+REMOVE CAPE?	マントを削除しますか？
+Give your look a name.	名前を付けてください。
+Name	名前
+Save name	名前を保存
+You don't own any cosmetics here yet.	ここにはまだコスメがありません。
+No cosmetics in this category.	このカテゴリーにはコスメがありません。
+{#} of {#} owned	{1}個中{0}個を所持
+Choose your skin, cape and cosmetics.	スキン、マント、コスメを選べます。
++ Import cape	+ マントを読み込む
++ Import skin	+ スキンを読み込む
+Owned only	所持しているもののみ
+Keep your look simple	シンプルな見た目
+THE CLASSICS	定番
+YOUR SKINS	あなたのスキン
+MINECRAFT CAPES	Minecraftのマント
+YOUR CAPES	あなたのマント
+Two familiar faces. A fresh start.	おなじみの2人。新しいスタート。
+Your collection, your character.	あなたのコレクション、あなたのキャラクター。
+Iconic designs from Java Edition.	Java版の代表的なデザイン。
+The finishing touch, made by you.	仕上げは自分の手で。
+Custom model	カスタムモデル
+MAKE IT YOURS	自分だけの見た目に
+Loading your collection…	コレクションを読み込んでいます…
+Import a PNG cape to complete your look.	PNGのマントを読み込んで、見た目を仕上げましょう。
+Import your first PNG skin.	最初のPNGスキンを読み込みましょう。
+Import cape	マントを読み込む
+Import skin	スキンを読み込む
+Equipped	装備中
+Empty	なし
+Current skin	今のスキン
+Current cape	今のマント
+Imported skin	読み込んだスキン
+Imported cape	読み込んだマント
+Import cape PNG	マントのPNGを読み込む
+PNG images	PNG画像
+Import a .mcpack or a skin PNG with optional matching JSON	.mcpack、またはスキンのPNG（対応するJSONも可）を読み込む
+Please wait for the current skin change to finish.	今のスキンの変更が終わるまでお待ちください。
+This skin is no longer available.	このスキンは使えなくなりました。
+This cape is no longer available.	このマントは使えなくなりました。
+Select an imported skin first.	先に読み込んだスキンを選んでください。
+Default skins keep their original model.	標準のスキンは、体型を変えられません。
+Custom models keep their authored geometry.	カスタムモデルは、体型を変えられません。
+Only imported skins can be renamed.	名前を変えられるのは、読み込んだスキンだけです。
+Only imported capes can be renamed.	名前を変えられるのは、読み込んだマントだけです。
+Only imported skins can be deleted.	削除できるのは、読み込んだスキンだけです。
+Only imported capes can be deleted.	削除できるのは、読み込んだマントだけです。
+Choose files with the browser import control.	ブラウザーの読み込みボタンからファイルを選んでください。
+The selected file metadata is too large.	選んだファイルの情報が大きすぎます。
+The selected file metadata is invalid.	選んだファイルの情報が正しくありません。
+Too many selected skin files.	選んだスキンのファイルが多すぎます。
+Invalid selected file.	選んだファイルが正しくありません。
+Invalid selected filename.	選んだファイルの名前が正しくありません。
+Invalid selected bytes.	選んだファイルの内容が正しくありません。
+The selected model is unavailable.	選んだモデルは使えません。
+The skin library could not be saved because it is too large.	スキンの一覧が大きすぎるため、保存できませんでした。
+The skin selection could not be saved: {}	スキンの選択を保存できませんでした: {}
+Steve is unavailable. Install the vanilla skin assets before deleting the equipped skin.	スティーブのスキンが使えません。装備中のスキンを削除する前に、標準のスキンを用意してください。
+The selected skin model is unavailable.	選んだスキンのモデルは使えません。
+The slim model is unavailable until the vanilla skin assets are installed.	標準のスキンが用意されるまで、細い腕のモデルは使えません。
+Skin geometry is too large.	スキンのモデルが大きすぎます。
+The skin model could not be read: {}	スキンのモデルを読み取れませんでした: {}
+Choose a PNG smaller than 4 MB.	4 MBより小さいPNGを選んでください。
+The skin asset is too large.	スキンのデータが大きすぎます。
+The skin PNG could not be read: {}	スキンのPNGを読み取れませんでした: {}
+Unsupported skin dimensions {}×{}. Choose a classic skin PNG.	スキンの大きさ{}×{}には対応していません。標準のスキンのPNGを選んでください。
+This item is not owned.	このアイテムは所持していません。
+The cape library already contains {} imported capes.	読み込んだマントは、すでに{}個あります。
+The imported cape does not belong to this library.	読み込んだマントが一覧にありません。
+The cape PNG could not be read: {}	マントのPNGを読み取れませんでした: {}
+Unsupported cape dimensions {}×{}. Choose a supported cape PNG.	マントの大きさ{}×{}には対応していません。対応するマントのPNGを選んでください。
+Choose one .mcpack or a skin PNG and its matching .json or .geo.json file.	.mcpackを1つ、またはスキンのPNGと対応する.jsonか.geo.jsonのファイルを選んでください。
+Choose a skin PNG and its geometry JSON.	スキンのPNGと、モデルのJSONを選んでください。
+The skin has multiple geometry files. Keep one matching JSON file or import a skin pack.	スキンに複数のモデルのファイルがあります。対応するJSONを1つだけにするか、スキンパックを読み込んでください。
+The skin library has no room for these animation textures.	スキンの一覧に、動くテクスチャを入れる空きがありません。
+Importing this pack would exceed the library's limit of {} imported skins. It already contains {}. Delete some skins first.	このパックを読み込むと、スキンの上限{0}個を超えます。今は{1}個あります。先にいくつか削除してください。
+The skin library already contains {} imported skins. Delete some skins first.	読み込んだスキンは、すでに{}個あります。先にいくつか削除してください。
+An imported skin file is damaged. Remove it before importing again.	読み込んだスキンのファイルが壊れています。もう一度読み込む前に削除してください。
+The saved model path is invalid.	保存されたモデルの場所が正しくありません。
+The skin model could not be read.	スキンのモデルを読み取れませんでした。
+The skin model has no drawable geometry or exceeds the model limits.	スキンのモデルに表示できる形がないか、上限を超えています。
+The custom skin is missing its model.	カスタムスキンのモデルがありません。
+The animated skin layer could not be read.	スキンの動く部分を読み取れませんでした。
+The animated skin layer has no drawable geometry.	スキンの動く部分に、表示できる形がありません。
+Empty skin pack.	スキンパックが空です。
+Invalid saved skin pack.	保存されたスキンパックが正しくありません。
+The saved skin pack has changed.	保存されたスキンパックが変更されています。
+Invalid saved skin model.	保存されたスキンのモデルが正しくありません。
+Missing animated skin model.	スキンの動く部分のモデルがありません。
+Invalid skin geometry.	スキンのモデルが正しくありません。
+Missing built-in skin models.	内蔵のスキンのモデルがありません。
+Invalid built-in skin models.	内蔵のスキンのモデルが正しくありません。
+The skin model is too large.	スキンのモデルが大きすぎます。
+Choose a non-empty name within the text field's limit.	名前を入力してください（文字数の上限まで）。
+The imported skin does not belong to this library.	読み込んだスキンが一覧にありません。
+The imported image could not be removed: {}	読み込んだ画像を削除できませんでした: {}
+The selected model is unavailable until its skin assets are loaded.	スキンのデータが読み込まれるまで、選んだモデルは使えません。
+The cape image does not match its texture identity.	マントの画像がデータと一致しません。
+The skin pack is malformed or has unsafe or duplicate paths.	スキンパックが壊れているか、安全でない、または重複したファイルがあります。
+The skin pack exceeds the import size or file limit.	スキンパックが、大きさかファイル数の上限を超えています。
+The skin pack lists {} skins, but a library holds at most {}.	スキンパックにはスキンが{0}個ありますが、上限は{1}個です。
+The skin pack is missing a required file.	スキンパックに必要なファイルがありません。
+The skin pack metadata could not be read.	スキンパックの情報を読み取れませんでした。
+The skin model is missing, malformed, ambiguous, or exceeds the renderer's limits.	スキンのモデルがないか、壊れているか、上限を超えています。
+The skin pack does not contain the named model.	スキンパックに、指定されたモデルがありません。
+The skin animation has invalid metadata or texture frames.	スキンの動きの情報かテクスチャが正しくありません。
+Only free skin-pack entries can be imported.	読み込めるのは、無料のスキンだけです。
+MINECON 2011	MINECON 2011
+Migrator	移行者
+Vanilla	バニラ
+15th Anniversary	15周年
+Cherry Blossom	桜
+Purple Heart	紫のハート
+Follower's	フォロワー
+Mojang Office	Mojangオフィス
+MCC 15th Year	MCC 15周年
+Menace	脅威
+Home	ホーム
+Yearn	あこがれ
+Common	コモン
+Pan	パン
+Founder's	創設者
+Realms MapMaker	Realmsマップ制作者
+
+# Friends, inbox and profile
+Search for people	人を探す
+People	人
+Party	パーティー
+World	ワールド
+None of your friends are playing right now.	今遊んでいるフレンドはいません。
+No matching friends are playing right now.	今遊んでいるフレンドの中に、一致する人はいません。
+Friends	フレンド
+Friends ({})	フレンド（{}）
+Inbox	受信箱
+Inbox ({})	受信箱（{}）
+Recent	最近
+History	履歴
+Delete	削除
+INBOX SETTINGS	受信箱の設定
+Mark all as read	すべて既読にする
+Delete all read messages	既読のメッセージをすべて削除
+Delete read messages?	既読のメッセージを削除しますか？
+Delete message?	メッセージを削除しますか？
+This cannot be undone.	この操作は取り消せません。
+No new messages	新しいメッセージはありません
+This is where you’ll receive news and other updates about Minecraft. Check back soon for new messages.	Minecraftのニュースやお知らせはここに届きます。また後で確かめてください。
+This is where you'll receive messages about Realms, including feature updates and account information.	Realmsの新機能やアカウントについてのお知らせは、ここに届きます。
+No new invites	新しい招待はありません
+This is where your invites will show up when someone invites you to a Realm.	Realmに招待されると、ここに表示されます。
+Minecraft would like to hear from you!	Minecraftにあなたの声を聞かせてください！
+Your Profile	あなたのプロフィール
+Overview	概要
+Stats	統計
+Profile Unavailable	プロフィールを表示できません
+Please sign in to a Microsoft account to view player profiles.	プロフィールを見るには、Microsoftアカウントでサインインしてください。
+Profile couldn't load!	プロフィールを読み込めませんでした！
+We encountered an unknown error, please try again.	不明なエラーが起きました。もう一度試してください。
+Suggested next achievements	次におすすめの実績
+Recently completed achievements	最近達成した実績
+Followers	フォロワー
+Screenshot gallery	スクリーンショット
+Achievements	実績
+Time played	遊んだ時間
+Blocks broken	壊したブロック
+Mobs defeated	倒したモブ
+Distance traveled	移動した距離
+
+# Home and play
+Minecraft {} / Protocol {}	Minecraft {} / プロトコル {}
+LET'S PLAY	さあ、遊ぼう
+Your worlds, friends and favorite servers.	ワールド、フレンド、お気に入りのサーバー。
+Play	遊ぶ
+Servers	サーバー
+Settings	設定
+Replays	リプレイ
+Realms	Realms
+YOUR CHARACTER	あなたのキャラクター
+Drag to rotate	ドラッグで回転
+Continue editing	編集を続ける
+Delete world	ワールドを削除
+Are you sure?	本当によろしいですか？
+If you delete this world it will be gone forever.	このワールドを削除すると、二度と元に戻せません。
+Accept	同意する
+Decline	拒否
+View EULA	EULAを見る
+Minecraft End User License Agreement	Minecraft使用許諾契約書（EULA）
+Default worlds download Mojang's Bedrock Dedicated Server. Rust BDS may download Unastar and use data from Mojang's Bedrock and Java servers. Accept the Minecraft EULA and Privacy Policy to continue.	通常のワールドは、MojangのBedrock Dedicated Serverをダウンロードします。Rust BDSは、Unastarをダウンロードし、Mojangの統合版とJava版のサーバーのデータを使うことがあります。続けるには、MinecraftのEULAとプライバシーポリシーに同意してください。
+Something went wrong	問題が起きました
+Creating new world...	新しいワールドを作成しています...
+Importing world...	ワールドを読み込んでいます...
+World export finished	ワールドの書き出しが完了しました
+Exported world to {}	ワールドを{}に書き出しました
+Export finished successfully.	書き出しが完了しました。
+Update ready	アップデートの準備ができました
+Pick up where you left off.	続きから遊べます。
+Resume game	ゲームに戻る
+Save last 30 seconds	直前の30秒を保存
+Save & Quit	保存して終了
+Save & quit	保存して終了
+Create new world	新しいワールドを作成
+Create from template	テンプレートから作成
+Import world	ワールドを読み込む
+No worlds here... yet!	まだワールドがありません！
+Create a new world from scratch or create a world from a template.	一から新しいワールドを作るか、テンプレートから作成してください。
+{}'s world	{}のワールド
+Friend's world	フレンドのワールド
+LAN world	LANのワールド
+Hardcore	ハードコア
+Creative	クリエイティブ
+Adventure	アドベンチャー
+Survival	サバイバル
+Spectator	スペクテイター
+Edit	編集
+Worlds	ワールド
+Worlds ({})	ワールド（{}）
+Singleplayer	シングルプレイ
+Minecraft worlds	Minecraftのワールド
+Drop a world file onto the Worlds tab to import it.	ワールドのファイルを「ワールド」タブにドロップすると読み込めます。
+Cannot open file save dialog.	保存先を選ぶ画面を開けません。
+Add resource pack	リソースパックを追加
+Add behaviour pack	ビヘイビアーパックを追加
+Resource packs and add-ons	リソースパックとアドオン
+Behaviour packs and add-ons	ビヘイビアーパックとアドオン
+Packs can also be copied into the world's folder and added to its pack list file.	パックをワールドのフォルダーにコピーして、パックの一覧ファイルに追加することもできます。
+Add packs from Edit world once the world is created.	ワールドを作成した後、「ワールドを編集」からパックを追加してください。
+Local worlds are not ready; try the import again in a moment.	ワールドの準備ができていません。少し待ってから、もう一度読み込んでください。
+Local worlds are not ready; try the export again in a moment.	ワールドの準備ができていません。少し待ってから、もう一度書き出してください。
+Realms, friends' worlds and featured experiences cannot be joined from a browser yet.	ブラウザーからは、Realms、フレンドのワールド、注目の体験にまだ参加できません。
+
+# Realms
+Add/join Realm	Realmを追加/参加
+Realm invites ({})	Realmへの招待（{}）
+Your Realms	あなたのRealm
+Joined Realms	参加しているRealm
+No Realms yet	まだRealmがありません
+Invited	招待中
+Owner	オーナー
+Expired	期限切れ
+Closed	閉鎖中
+Open	開く
+Leave Realm	Realmから抜ける
+Owner: {}	オーナー: {}
+1 day left	残り1日
+{#} days left	残り{}日
+Ask the Realm owner for an invite link or code.	Realmのオーナーに、招待リンクかコードを聞いてください。
+Join Realm	Realmに参加
+Invite link or code	招待リンクまたはコード
+Enter an invite link or code	招待リンクかコードを入力
+Join	参加
+Verifying invite link...	招待リンクを確認しています...
+You joined {}. This Realm is currently unavailable.	{}に参加しました。このRealmは今は使えません。
+You joined {}. You can play now or return to your Realms.	{}に参加しました。今すぐ遊ぶか、Realmの一覧に戻れます。
+Would you like to join {}?	{}に参加しますか？
+Would you like to join {}?\nOwner: {}	{}に参加しますか？\nオーナー: {}
+Realm joined	Realmに参加しました
+Done	完了
+Confirm Leave	抜ける前の確認
+Are you sure you want to leave Realm {}?	Realm「{}」から抜けますか？
+Unable to join this Realm. Please try again.	このRealmに参加できません。もう一度試してください。
+Unable to verify this Realm invitation. Check the link or code and try again.	このRealmの招待を確認できません。リンクかコードを確かめて、もう一度試してください。
+You left {}.	{}から抜けました。
+Unable to leave {}. Please try again.	{}から抜けられません。もう一度試してください。
+Featured experiences require the launcher account core	注目の体験には、アカウントの機能が必要です
+
+# Replays
+The last 30 seconds stay in memory. Save them with F10 or from the game menu.	直前の30秒を記憶しています。F10キーかゲームメニューから保存できます。
+Keep the last 30 seconds in memory, so you can save a moment after it happens.	直前の30秒を記憶しておき、後から保存できるようにします。
+Background recording	バックグラウンド録画
+Looking for saved replays…	保存されたリプレイを探しています…
+No replays yet	まだリプレイがありません
+Join a world with recording on, then save a moment to edit it here.	録画をオンにしてワールドに参加し、場面を保存すると、ここで編集できます。
+Recorded	録画時
+Free	自由
+Path	経路
+Remove key	キーを削除
+Add key	キーを追加
+Hide	隠す
+Show	表示
+Export	書き出す
+Scene	シーン
+Drag to look. WASD to fly, Q and E to change height.	ドラッグで視点、WASDで移動、QとEで高さを変えます。
+Time of day  {}	時刻  {}
+Rain	雨
+Shader pack	シェーダーパック
+Exports the whole clip from the recorded camera at this speed.	録画時の視点で、全体をこの速さで書き出します。
+Exports the whole clip from where the free camera is now.	自由カメラの今の位置から、全体を書き出します。
+Exports the whole clip along your camera path at this speed.	作ったカメラの経路で、全体をこの速さで書き出します。
+EXPORT VIDEO	動画を書き出す
+Landscape 16:9	横 16:9
+Vertical 9:16	縦 9:16
+The window title shows progress. Press Escape to cancel.	進み具合はウィンドウのタイトルに表示されます。Escキーで取り消せます。
+EXPORTING VIDEO	動画を書き出しています
+Delete replay?	リプレイを削除しますか？
+{} · {}\n\nThis deletes the replay from this device for good.	{} · {}\n\nこのリプレイを端末から完全に削除します。
+Just now	たった今
+{} second ago	{}秒前
+{} seconds ago	{}秒前
+{} minute ago	{}分前
+{} minutes ago	{}分前
+{} hour ago	{}時間前
+{} hours ago	{}時間前
+{} day ago	{}日前
+{} days ago	{}日前
+Saved replays could not be listed.	保存されたリプレイの一覧を表示できませんでした。
+Saved replays could not be listed: {}	保存されたリプレイの一覧を表示できませんでした: {}
+The replay could not be deleted: {}	リプレイを削除できませんでした: {}
+Saved replays could not be updated: {}	リプレイを更新できませんでした: {}
+The replay viewer could not start: {}	リプレイの再生画面を開けませんでした: {}
+The replay viewer closed after an error. See the log for details.	エラーのため、リプレイの再生画面が閉じました。詳しくはログを確認してください。
+Replay saved	リプレイを保存しました
+Open it from Replays in the main menu.	メインメニューの「リプレイ」から開けます。
+Replay save failed	リプレイを保存できませんでした
+The save worker stopped unexpectedly	保存の処理が突然止まりました
+A camera path holds up to {} keys.	カメラの経路に置けるキーは{}個までです。
+Add keys from the free camera to build a path.	自由カメラからキーを追加して、経路を作ってください。
+Video export cancelled	動画の書き出しを取り消しました
+Preparing replay video	リプレイの動画を準備しています
+Exporting video {}/{}	動画を書き出しています {}/{}
+The video encoder stopped unexpectedly	動画の変換が突然止まりました
+The video export stopped making progress	動画の書き出しが進まなくなりました
+The replay frame was empty	リプレイの画像が空でした
+The replay frame had an unsupported format	リプレイの画像の形式に対応していません
+Video saved to {}	動画を{}に保存しました
+Could not start FFmpeg: {}	FFmpegを起動できませんでした: {}
+Video export was cancelled	動画の書き出しを取り消しました
+FFmpeg exited with {}	FFmpegがエラーで終了しました: {}
+The video was already published	この動画はすでに保存されています
+
+# Touch layouts
+Copied	コピーしました
+Copy code	コードをコピー
+Apply	適用
+Apply to {}?	{}に適用しますか？
+Take a screenshot to share the layout and code.	スクリーンショットを撮ると、配置とコードを共有できます。
+Some controls overlap. The hotbar and mod buttons aren’t shown, so check those too.	重なっているボタンがあります。ホットバーは表示されないので、そちらも確かめてください。
+The hotbar and mod buttons aren’t shown. Restore brings back your previous setup.	ホットバーは表示されません。「元に戻す」で前の配置に戻せます。
+Use layout	使う配置
+Edit {}	{}を編集
+Move and resize controls in this slot.	この配置のボタンを動かしたり、大きさを変えたりします。
+Edit layout	配置を編集
+Share layout	配置を共有
+Show your controls and share code together.	ボタンの配置と共有コードを一緒に表示します。
+Share	共有
+Previous setup	前の設定
+Go back to before your last switch, saved edit or import.	最後に切り替え、編集、読み込みをする前に戻します。
+Restore	元に戻す
+Friend’s layout code	フレンドの配置コード
+Paste & preview	貼り付けて確認
+Import layout	配置を読み込む
+Preview how your friend’s layout fits this screen.	フレンドの配置がこの画面に合うか確かめます。
+Preview	プレビュー
+Touch layout code	タッチ配置のコード
+Check the layout code and try again.	配置のコードを確かめて、もう一度試してください。
+This code needs a different version of Namazu Client.	このコードには、別のバージョンのNamazu Clientが必要です。
+Bridging	橋渡し
+Two fingers · move and look with your thumbs.	2本指 · 両手の親指で移動と視点を操作します。
+Three fingers · attack with your left index finger.	3本指 · 左手の人差し指で攻撃します。
+Four fingers · sneak and place with your index fingers.	4本指 · 両手の人差し指でスニークと設置をします。
+Touch controls	タッチ操作
+Drag a control or a corner to resize it. Guides align edges and centers.	ボタンをドラッグして移動、角をドラッグして大きさを変えます。線に合わせて端や中央をそろえられます。
+Joystick	ジョイスティック
+Pause	ポーズ
+Menu	メニュー
+Jump	ジャンプ
+Sprint	ダッシュ
+Sneak	スニーク
+Attack	攻撃
+Use	使う
+
+# Updates
+Close other {} windows	他の{}のウィンドウを閉じてください
+Install pending	インストール待ち
+Switch ready	切り替えの準備ができました
+Update required	アップデートが必要です
+Update available	アップデートがあります
+Release	正式版
+Beta	ベータ版
+Nightly	ナイトリー版
+Development build	開発版
+Ready to switch to {}	{}に切り替えられます
+Update required to connect ({})	接続するにはアップデートが必要です（{}）
+Update ready ({})	アップデートの準備ができました（{}）
+Open installer	インストーラーを開く
+Restart and switch	再起動して切り替える
+Restart and update	再起動してアップデート
+{} · Version {}	{} · バージョン {}
+{} · Build {}	{} · ビルド {}
+Running {}	使用中: {}
+Close other {} windows to finish installing this update.	アップデートを終えるには、他の{}のウィンドウを閉じてください。
+Checking for updates…	アップデートを確認しています…
+Downloading update…	アップデートをダウンロードしています…
+Downloading update… {}%	アップデートをダウンロードしています… {}%
+Verifying update…	アップデートを確かめています…
+Could not check or download updates. Try again.	アップデートの確認かダウンロードができませんでした。もう一度試してください。
+Keeping your current build.	今のバージョンのまま使います。
+You're up to date.	最新の状態です。
+Check for the latest release.	最新のバージョンを確認できます。
+Updates	アップデート
+Updates are managed by Flatpak. Use your software store or run flatpak update.	アップデートはFlatpakで管理されています。ソフトウェアストアか、flatpak updateを使ってください。
+App update controls are unavailable in this window.	この画面では、アプリのアップデートは操作できません。
+Following {}. {}	{0}を受け取ります。{1}
+{} Return to the home menu to check or install updates.	{} アップデートの確認やインストールは、ホームメニューでできます。
+App updates	アプリのアップデート
+Check for newer releases	新しいバージョンを確認
+Check now	今すぐ確認
+Install {} now	今すぐ{}をインストール
+{} is older than your current build	{}は今のバージョンより古いです
+Download this release now, then restart to switch channels.	今すぐダウンロードし、再起動して切り替えます。
+Keeping your current build	今のバージョンのまま使います
+Waiting for the next newer {} release. You can still install the older release above.	次の新しい{}を待っています。上の古いバージョンもインストールできます。
+Keep your current build	今のバージョンのまま使う
+Stay on this build until the selected channel publishes a newer release.	選んだ種類の新しいバージョンが出るまで、今のまま使います。
+Wait for next {}	次の{}を待つ
+Ready to install. Restart when you're ready.	インストールの準備ができました。都合のよいときに再起動してください。
+Finish installation with the downloaded package.	ダウンロードしたファイルで、インストールを終えてください。
+Downloading this channel's update…	この種類のアップデートをダウンロードしています…
+Could not download this channel's update. Try again.	この種類のアップデートをダウンロードできませんでした。もう一度試してください。
+Could not open update: {}	アップデートを開けませんでした: {}
+Could not read the installed version. Automatic installation is unavailable; use the downloaded package to repair the installation.	インストール済みのバージョンを読み取れませんでした。自動インストールは使えないので、ダウンロードしたファイルで修復してください。
+This downloaded update is running temporarily. Choose Restart and update to replace the installed copy.	ダウンロードしたアップデートを一時的に動かしています。「再起動してアップデート」を選ぶと、インストール済みのものと入れ替えます。
+The selected release is older. Choose whether to install it now or wait for a newer release.	選んだバージョンは古いものです。今すぐインストールするか、新しいものを待つか選んでください。
+Check for updates automatically	アップデートを自動で確認
+Install updates when I quit	終了時にアップデートをインストール
+Update channel	アップデートの種類
+Check and download updates in the background. Changing channels always checks immediately.	アップデートを裏で確認してダウンロードします。種類を変えると、すぐに確認します。
+Install newer updates when you quit. Older channel switches require Restart and switch.	終了するときに新しいアップデートをインストールします。古い種類への切り替えには「再起動して切り替える」が必要です。
+Changing this checks for the latest release, even with automatic checks off.	変更すると、自動確認がオフでも最新のバージョンを確認します。
+
+# Worlds
+Edit world	ワールドを編集
+Owned by me (0)	所持しているもの（0）
+Not available yet	まだ使えません
+World name	ワールド名
+My World	マイワールド
+Game mode	ゲームモード
+Difficulty	難易度
+Server	サーバー
+Rust BDS downloads automatically if needed and saves worlds separately from BDS.	Rust BDSは必要なときに自動でダウンロードされ、ワールドはBDSとは別に保存されます。
+World type	ワールドタイプ
+File management	ファイル管理
+Export world	ワールドを書き出す
+Size: {} - Last saved: {}	サイズ: {} - 最後に保存: {}
+You don’t own any content... yet!	まだコンテンツを持っていません！
+Create a world from scratch or import your own template.	一からワールドを作るか、自分のテンプレートを読み込んでください。
+World seed	シード値
+Templates	テンプレート
+Guides the algorithm that magically creates your world	ワールドの生成のもとになる値です
+A flat world to build up or mine down into	建築や採掘がしやすい、平らなワールドです
+Explore mountains, caves and biomes in a naturally generated world.	自然に生成されたワールドで、山や洞窟、バイオームを探検しましょう。
+Experiments can break your world. Save a backup before you continue. Enabled experiments are locked once saved.	実験的機能は、ワールドを壊すことがあります。続ける前にバックアップを取ってください。オンにした実験的機能は、保存すると変えられません。
+Changing a cheat setting activates cheats. Achievements stay disabled once cheats are used.	チートの設定を変えると、チートがオンになります。一度チートを使うと、実績は無効のままになります。
+{}. 0 picks a number for this device.	{}。0にすると、この端末に合わせて決まります。
+Enter a number in the range {}	{}の範囲の数字を入力してください
+Add {}	{}を追加
+Choose a .mcpack, .mcaddon or .zip file. Add-ons install all included packs. The first pack has the highest priority. Changes apply when the world opens.	.mcpack、.mcaddon、.zipのファイルを選んでください。アドオンは、含まれるパックをすべてインストールします。一番上のパックが優先されます。変更はワールドを開いたときに反映されます。
+Choose a .mcpack, .mcaddon or .zip file. Each add-on installs all included packs when you create the world. The first pack has the highest priority.	.mcpack、.mcaddon、.zipのファイルを選んでください。アドオンは、ワールドの作成時に、含まれるパックをすべてインストールします。一番上のパックが優先されます。
+Loading packs…	パックを読み込んでいます…
+A pack requires Beta APIs. Turn on Beta APIs in Experiments to run its scripts.	ベータAPIが必要なパックがあります。スクリプトを動かすには、実験的機能のベータAPIをオンにしてください。
+This world has no {}s.	このワールドには{}がありません。
+No {}s added.	{}は追加されていません。
+Packs marked not stored are only listed by this world. Find in Minecraft copies one from the game's pack folders; Add takes a pack file instead.	「未保存」のパックは、ワールドの一覧に名前だけがあります。「Minecraftから探す」はゲームのフォルダーからコピーし、「追加」はパックのファイルを使います。
+Find in Minecraft	Minecraftから探す
+Up	上へ
+Down	下へ
+Version {} · not stored in this world	バージョン {} · このワールドに未保存
+Version {}	バージョン {}
+Version {} · {}	バージョン {} · {}
+Subpack: {}  ›	サブパック: {}  ›
+You can't respawn if you die. Good luck! You'll need it.	死ぬとリスポーンできません。幸運を祈ります！
+Create	作成
+Create on Realms	Realmsで作成
+Applies the next time the world starts.	次にワールドを開いたときに反映されます。
+Your game mode changes now. The world default applies next time the world starts.	あなたのゲームモードはすぐに変わります。ワールドの標準のゲームモードは、次に開いたときに反映されます。
+The running world didn't take a change. It applies the next time the world starts.	開いているワールドには反映できませんでした。次に開いたときに反映されます。
+Couldn't save the change: {}	変更を保存できませんでした: {}
+Try the setting again.	もう一度設定してください。
+Enter a number from {} to {}.	{}から{}までの数字を入力してください。
+Enter a world name	ワールド名を入力してください
+World name is too long	ワールド名が長すぎます
+World name has invalid characters	ワールド名に使えない文字があります
+World seed is too long	シード値が長すぎます
+Infinite	無限
+Flat	フラット
+Conversion required	変換が必要
+Rust BDS (Experimental)	Rust BDS（実験的）
+Explore a mysterious world where you build, collect, craft, and fight monsters.	不思議な世界を探検して、建築、収集、クラフト、モンスターとの戦いを楽しみます。
+Create, build, and explore without limits. You can fly, have endless materials, and can't be hurt by monsters.	制限なく創造、建築、探検ができます。空を飛べて、素材は無限、モンスターにも傷つけられません。
+You get to set your own rules through in-game commands on how you and other can interact with the game.	ゲーム内のコマンドで、自分や他の人の遊び方のルールを決められます。
+No hostile mobs and only some neutral mobs spawn. Hunger bar doesn't deplete and health replenishes over time.	敵モブは出現せず、一部の中立モブだけが出現します。空腹にならず、体力は時間とともに回復します。
+Hostile mobs spawn but deal less damage. Hunger bar depletes and drains health down to 5 hearts.	敵モブが出現しますが、受けるダメージは少なめです。空腹になると、体力がハート5個まで減ります。
+Hostile mobs spawn and deal standard damage. Hunger bar depletes and drains health down to half a heart.	敵モブが出現し、受けるダメージは標準です。空腹になると、体力がハート半分まで減ります。
+Hostile mobs spawn and deal more damage. Hunger bar depletes and drains all health.	敵モブが出現し、受けるダメージは大きめです。空腹になると、体力がなくなります。
+Peaceful	ピースフル
+Easy	イージー
+Normal	ノーマル
+Hard	ハード
+The local world could not be started	ワールドを開始できませんでした
+Enter a valid number within the displayed range	表示された範囲の数字を入力してください
+Visitor	ビジター
+Member	メンバー
+Operator	オペレーター
+Custom	カスタム
+Off	オフ
+On	オン
+Upcoming Creator Features	今後のクリエイター機能
+Beta APIs	ベータAPI
+Experimental Creator Camera Features	実験的なカメラ機能
+Villager Trade Rebalancing	村人の取引の調整
+Experimental Voxel Shape Features	実験的なボクセル形状機能
+Off-hand Parity	オフハンドのJava版との統一
+Nether Spawning Rebalancing	ネザーの出現の調整
+Starting map	最初の地図
+Bonus chest	ボーナスチェスト
+Show coordinates	座標を表示
+Show days played	遊んだ日数を表示
+Fire spreads	火の延焼
+TNT explodes	TNTの爆発
+Respawn blocks explode	リスポーンブロックの爆発
+Mob loot	モブの戦利品
+Natural regeneration	自然回復
+Tile drops	ブロックのドロップ
+Immediate respawn	即時リスポーン
+Recipes unlock	レシピのロック解除
+Limited crafting	クラフトの制限
+Friendly fire (PvP)	フレンドリーファイア（PvP）
+Sleep through the night	寝て夜をスキップ
+Players sleeping percentage	睡眠が必要なプレイヤーの割合
+Respawn radius	リスポーン範囲
+Simulation distance	シミュレーション距離
+Generation threads	生成のスレッド数
+Multiplayer game	マルチプレイ
+Default player permission	プレイヤーの標準の権限
+Player waypoints	プレイヤーの位置表示
+Activate cheats	チートをオン
+Always day	常に昼
+Daylight cycle	昼夜のサイクル
+Keep inventory	持ち物の保持
+Mob spawning	モブの出現
+Mob griefing	モブによる破壊
+Entities drop loot	エンティティの戦利品
+Weather cycle	天候のサイクル
+Command blocks enabled	コマンドブロックを有効にする
+Random tick speed	ランダムティック速度
+resource pack	リソースパック
+behaviour pack	ビヘイビアーパック
+Resource pack	リソースパック
+Behaviour pack	ビヘイビアーパック
+Automatic	自動
+Missing pack {}	パックがありません: {}
+Requires Beta APIs in Experiments	実験的機能のベータAPIが必要です
+Checking Docker	Dockerを確認しています
+Downloading server image	サーバーのイメージをダウンロードしています
+Downloading Bedrock Dedicated Server	Bedrock Dedicated Serverをダウンロードしています
+Installing Bedrock Dedicated Server	Bedrock Dedicated Serverをインストールしています
+Downloading Rust BDS files	Rust BDSのファイルをダウンロードしています
+Installing Rust BDS files	Rust BDSのファイルをインストールしています
+Starting world	ワールドを開始しています
+Joining world	ワールドに参加しています
+{#} of {#} layers	{1}個中{0}個のレイヤー
+Checking for Docker	Dockerを確認しています
+Docker is needed	Dockerが必要です
+Docker is not running	Dockerが動いていません
+Looking for a running Docker app.	動いているDockerアプリを探しています。
+This world runs on Minecraft's official Bedrock Dedicated Server, which only runs on Windows and Linux, so on Mac it runs inside Docker. {}	このワールドは、Minecraft公式のBedrock Dedicated Serverで動きます。これはWindowsとLinuxでしか動かないため、MacではDockerの中で動かします。{}
+Worlds run on Minecraft's official Bedrock Dedicated Server, which only runs on Windows and Linux, so on Mac it runs inside Docker. {}	ワールドは、Minecraft公式のBedrock Dedicated Serverで動きます。これはWindowsとLinuxでしか動かないため、MacではDockerの中で動かします。{}
+Install a free Docker app such as Docker Desktop, OrbStack or Colima, start it, then choose Retry.	Docker Desktop、OrbStack、Colimaなどの無料のDockerアプリをインストールして起動し、「再試行」を選んでください。
+Docker is installed but not running. Start Docker Desktop, OrbStack or Colima, then choose Retry.	Dockerはインストールされていますが、動いていません。Docker Desktop、OrbStack、Colimaのどれかを起動して、「再試行」を選んでください。
+Get Docker	Dockerを入手
+Retry	再試行
+General	一般
+Advanced	詳細
+Multiplayer	マルチプレイ
+Cheats	チート
+Resource packs	リソースパック
+Behaviour packs	ビヘイビアーパック
+Behavior packs	ビヘイビアーパック
+Experiments	実験的機能
+This world was created with Dragonfly. BDS cannot open it, and conversion is not available in this version. The saved world is kept on this device.	このワールドはDragonflyで作られました。BDSでは開けず、このバージョンでは変換もできません。ワールドは端末に残っています。
+Downloading local world server: {} / {} MB	ワールド用サーバーをダウンロードしています: {} / {} MB
+Downloading local world server	ワールド用サーバーをダウンロードしています
+Preparing local worlds	ワールドを準備しています
+The local BDS server could not be prepared. Continuing without it; setup tries again on the next launch.	ワールド用サーバーを準備できませんでした。このまま続けます。次に起動したときにもう一度試します。
+Rust BDS worlds cannot be exported as .mcworld files	Rust BDSのワールドは、.mcworldのファイルとして書き出せません
+Rust BDS does not support world packs	Rust BDSは、ワールドのパックに対応していません
+Bedrock Dedicated Server is unavailable on this platform	この端末では、Bedrock Dedicated Serverを使えません
+Bedrock Dedicated Server has no build for this platform	この端末に対応したBedrock Dedicated Serverがありません
+Imported world	読み込んだワールド
+
+# Settings search and lists
+Search settings	設定を検索
+Clear	クリア
+Go to setting	設定へ移動
+Open category	カテゴリーを開く
+No favorites yet	お気に入りはまだありません
+Select the star beside a setting to find it here.	設定の横にある星を選ぶと、ここに表示されます。
+No modified settings	変更した設定はありません
+No matching settings	一致する設定がありません
+Try a different search or clear the search to browse all settings.	別の言葉で検索するか、検索を消すとすべての設定を見られます。
+Search results	検索結果
+Favorites	お気に入り
+Modified only	変更したもののみ
+Add to favorites	お気に入りに追加
+Remove from favorites	お気に入りから外す
+Reset to default	デフォルトに戻す
+Reset	リセット
+Gameplay	ゲームプレイ
+Controls	操作
+Audio & Video	音と映像
+Personalization	カスタマイズ
+System	システム
+Appearance	外観
+Display	ディスプレイ
+Performance	パフォーマンス
+Graphics	グラフィック
+Camera	カメラ
+HUD	HUD
+Quick settings	クイック設定
+Sky & terrain	空と地形
+Crosshair & names	照準と名前
+Motion	動き
+Quality	画質
+Window mode	ウィンドウモード
+Frame rate & rendering	フレームレートと描画
+Perspective	視点
+Interface	画面表示
+Server Settings	サーバー設定
+Settings supplied by the connected server appear here when available.	接続中のサーバーの設定があると、ここに表示されます。
+Privacy	プライバシー
+Choose what Namazu Client shares about you.	あなたについて何を共有するか選びます。
+Restore Video and Appearance settings to their defaults.	ビデオと外観の設定をデフォルトに戻します。
+Command is too long. Include the slash within the {}-byte chat limit.	コマンドが長すぎます。スラッシュも含めて{}バイト以内にしてください。
+Keep the last 30 seconds of gameplay in memory. Press F10 or use the game menu to save them.	プレイの直前の30秒を記憶します。F10キーかゲームメニューから保存できます。
+Copy performance report	動作レポートをコピー
+Copy hardware, settings and recent frame timing for a bug report, without private details.	不具合報告用に、機器、設定、最近の描画時間をコピーします。個人情報は含まれません。
+Copy	コピー
+Performance report copied to the clipboard	動作レポートをコピーしました
+Could not copy the performance report to the clipboard	動作レポートをコピーできませんでした
+Export settings	設定を書き出す
+Save settings and key bindings to a file. Server pins and command macros stay on this device.	設定とキーの割り当てをファイルに保存します。サーバーのピン留めとコマンドマクロは、この端末に残ります。
+Import settings	設定を読み込む
+Replace your current settings with an exported file. You will be asked to confirm.	今の設定を、書き出したファイルの内容に置き換えます。実行前に確認します。
+Import settings?	設定を読み込みますか？
+Replace your settings and key bindings with those in {}? This cannot be undone.	設定とキーの割り当てを{}の内容に置き換えますか？この操作は取り消せません。
+Import	読み込む
+Reset to Default	デフォルトに戻す
+Reset all bindings to their defaults?	すべてのキーの割り当てをデフォルトに戻しますか？
+Continue	続ける
+Close	閉じる
+Do you want to exit Minecraft?	Minecraftを終了しますか？
+Yes	はい
+No	いいえ
+Quit to Main Menu?	メインメニューに戻りますか？
+Are you sure you want to exit the game to the main menu?	ゲームを終えて、メインメニューに戻りますか？
+Settings files are unavailable on this device.	この端末では、設定のファイルを使えません。
+Saving settings…	設定を保存しています…
+Could not save settings: {}	設定を保存できませんでした: {}
+Could not save imported settings: {}	読み込んだ設定を保存できませんでした: {}
+Settings writer stopped.	設定の保存処理が止まりました。
+Settings changed during import. Your newer edits were kept.	読み込み中に設定が変わったため、新しい変更を残しました。
+Settings imported.	設定を読み込みました。
+Settings exported to {}.	設定を{}に書き出しました。
+Could not export settings. Try again.	設定を書き出せませんでした。もう一度試してください。
+Could not import settings. Try again.	設定を読み込めませんでした。もう一度試してください。
+Could not export settings: {}.	設定を書き出せませんでした: {}。
+Could not read this file: {}.	このファイルを読み取れませんでした: {}。
+This file is too large to be a settings file.	設定のファイルとしては大きすぎます。
+This file isn't valid JSON. Check line {}, column {}.	正しいJSONではありません。{}行目の{}文字目を確かめてください。
+This isn't a {} settings file.	{}の設定のファイルではありません。
+This file was made by a newer version of {}.	このファイルは、新しいバージョンの{}で作られました。
+This settings file has no valid version.	この設定のファイルには、正しいバージョンがありません。
+This file has no settings in it.	このファイルには設定がありません。
+The video settings in this file are missing or damaged.	このファイルのビデオ設定がないか、壊れています。
+The settings in this file are damaged.	このファイルの設定は壊れています。
+This file has key bindings that can't be used together.	このファイルには、一緒に使えないキーの割り当てがあります。
+This file has more settings than can be saved.	このファイルの設定は、保存できる数を超えています。
+Video settings could not be read: {}	ビデオ設定を読み込めませんでした: {}
+Video settings could not be saved: {}	ビデオ設定を保存できませんでした: {}
+Video settings writer could not start: {}	ビデオ設定の保存処理を始められませんでした: {}
+video settings: {}	ビデオ設定: {}
+That macro key was not assigned.	マクロのキーを割り当てられませんでした。
+That default control could not be restored.	デフォルトの操作に戻せませんでした。
+That control cannot be assigned to this action.	その操作は割り当てられません。
+
+# Minecraft import
+Import from Minecraft	Minecraftから読み込む
+Import from Minecraft?	Minecraftから読み込みますか？
+Preview settings, servers and user-installed resource packs from a Minecraft profile.	Minecraftのプロフィールから、設定、サーバー、リソースパックを確かめて読み込みます。
+Revert Minecraft import	Minecraftからの読み込みを元に戻す
+Revert Minecraft import?	Minecraftからの読み込みを元に戻しますか？
+Restore the settings, servers and pack order saved before the last import.	最後に読み込む前の設定、サーバー、パックの順番に戻します。
+Revert	元に戻す
+Choose a Minecraft profile	Minecraftのプロフィールを選択
+Review Minecraft import	読み込む内容の確認
+Import these preferences?	この内容を読み込みますか？
+Stop sending Minecraft's client ID?	MinecraftのクライアントIDの送信をやめますか？
+Import these settings, servers and packs? Servers you join while signed in will also get the client ID of the Minecraft profile you played last, so they can recognize you in both games. You can revert this later in Settings.	これらの設定、サーバー、パックを読み込みますか？サインインして参加するサーバーには、最後に遊んだMinecraftのプロフィールのクライアントIDも送られ、両方のゲームで同じ人だとわかるようになります。後で設定から元に戻せます。
+Preview and import your Minecraft settings, saved servers, resource packs and client ID.	Minecraftの設定、保存したサーバー、リソースパック、クライアントIDを確かめて読み込みます。
+Choose another profile	別のプロフィールを選ぶ
+Profile	プロフィール
+Not now	今はしない
+Only stop sending client ID	クライアントIDの送信だけやめる
+Stop sending client ID	クライアントIDの送信をやめる
+Saved servers could not be recovered. Restore their file before importing.	保存したサーバーを復元できませんでした。読み込む前にファイルを元に戻してください。
+Return to the launcher and finish resource pack changes before importing.	読み込む前に、最初の画面に戻ってリソースパックの変更を終えてください。
+Saving your choice…	選んだ内容を保存しています…
+Closing preview…	プレビューを閉じています…
+Reviewing your import…	読み込む内容を確かめています…
+Importing the previewed data…	確かめたデータを読み込んでいます…
+Restoring the previous preferences…	前の設定に戻しています…
+Reading the saved backup…	保存したバックアップを読み込んでいます…
+Preparing the import preview…	読み込みのプレビューを準備しています…
+Import could not finish: {}.	読み込みを完了できませんでした: {}。
+No supported Minecraft user data was found.	対応しているMinecraftのデータが見つかりませんでした。
+Choose the profile to preview. Settings and servers come from that profile; shared user packs are included.	確かめるプロフィールを選んでください。設定とサーバーはそのプロフィールのもので、共有のパックも含まれます。
+Review the import before applying it	適用する前に、読み込む内容を確かめてください
+Resource packs changed; preview the import again	リソースパックが変わりました。もう一度内容を確かめてください
+Settings and servers imported; resource packs are being applied. Skipped {} entries. Revert restores the previous preferences and active pack order; copied packs stay installed.	設定とサーバーを読み込みました。リソースパックを適用しています。{}件をとばしました。「元に戻す」で前の設定とパックの順番に戻せます。コピーしたパックは残ります。
+Previous settings and servers restored; previous resource packs are being applied. Copied packs remain installed.	前の設定とサーバーに戻しました。前のリソースパックを適用しています。コピーしたパックは残っています。
+Choose an available Minecraft profile	使えるMinecraftのプロフィールを選んでください
+{}\n\nSettings ({})\n{}\n\nNew servers ({})\n{}\n\nResource packs ({})\n{}\n\nActive packs, highest priority first ({})\n{}\n\nSkipped: {} unsupported, duplicate or unavailable entries.\n\nRevert later in Settings; copied packs stay installed.	{}\n\n設定（{}）\n{}\n\n新しいサーバー（{}）\n{}\n\nリソースパック（{}）\n{}\n\n使用中のパック、優先度の高い順（{}）\n{}\n\n対応していない、重複、または使えない{}件をとばしました。\n\n後で設定から元に戻せます。コピーしたパックは残ります。
+Restore the settings, server list and active pack order saved before the last import, and stop sending Minecraft's client ID? This also replaces changes you made since that import. Copied packs stay installed.	最後に読み込む前の設定、サーバーの一覧、パックの順番に戻し、MinecraftのクライアントIDの送信をやめますか？読み込んだ後の変更も元に戻ります。コピーしたパックは残ります。
+Restore the settings, server list and active pack order saved before the last import? This also replaces changes you made since that import. Copied packs stay installed.	最後に読み込む前の設定、サーバーの一覧、パックの順番に戻しますか？読み込んだ後の変更も元に戻ります。コピーしたパックは残ります。
+The backup from before the last import cannot be read, so your previous preferences cannot be restored. You can still stop sending Minecraft's client ID.	最後に読み込む前のバックアップを読み取れないため、前の設定に戻せません。MinecraftのクライアントIDの送信をやめることはできます。
+Minecraft's client ID is no longer sent. Your settings, servers and packs did not change.	MinecraftのクライアントIDの送信をやめました。設定、サーバー、パックは変わっていません。
+Minecraft's client ID is no longer sent, but your previous preferences could not be restored	MinecraftのクライアントIDの送信をやめましたが、前の設定には戻せませんでした
+Resource packs are unavailable, so your previous preferences cannot be restored now. You can still stop sending Minecraft's client ID.	リソースパックが使えないため、今は前の設定に戻せません。MinecraftのクライアントIDの送信をやめることはできます。
+Audio	オーディオ
+Video	ビデオ
+Other	その他
+Accessibility	アクセシビリティ
+volume setting	音量の設定
+key binding	キーの割り当て
+None	なし
+
+# Setting names
+Borderless Fullscreen	ボーダーレス全画面
+Stay on the current desktop the next time you enter fullscreen.	次に全画面にするとき、今のデスクトップのまま表示します。
+Fill the current display without changing its resolution.	解像度を変えずに、今の画面いっぱいに表示します。
+Cloud Distance	雲の表示距離
+Adjust how far clouds render in chunks (up to 128 chunks) with smooth distance fog fade.	雲を表示する距離を変えます（最大128チャンク）。遠くの雲は霧でなめらかに消えます。
+Esthetic Tab	きれいなTab一覧
+Display an aesthetic Lunar-style player list overlay with server MOTD and latency indicators.	サーバーの説明とPingが付いた、Lunar風のプレイヤー一覧を表示します。
+Render Clouds	雲を表示
+Show clouds in the sky.	空に雲を表示します。
+Mouse wheel hotbar scrolling	マウスホイールでホットバーを切り替え
+Cycle hotbar slots with the mouse wheel. Turn off to ignore wheel input in gameplay.	マウスホイールでホットバーの枠を切り替えます。オフにすると、プレイ中はホイールを無視します。
+Max FPS	最大FPS
+VSync caps FPS at your display’s refresh rate, even on Unlimited. Menus also use this cap. VRR can lower it further.	VSyncがオンのときは、「無制限」でもディスプレイの更新頻度がFPSの上限になります。メニューにも上限がかかります。VRRでさらに下がることがあります。
+VSync	VSync
+Off (no tearing)	オフ（画面のずれなし）
+Variable Refresh Rate	可変リフレッシュレート
+Automatic uses display detection. Choose On if variable refresh is enabled in your display and system settings, or Off to disable the VRR frame cap.	「自動」はディスプレイから判断します。ディスプレイとシステムでVRRを有効にしているなら「オン」、VRRによる上限をなくすなら「オフ」を選んでください。
+Show exact server ping	サーバーの正確なPingを表示
+Show server latency in milliseconds instead of Low, Medium or High ping.	サーバーの遅延を、良い・普通・悪いではなくミリ秒で表示します。
+Dark Mode	ダークモード
+Use dark surfaces for menus, settings and dialogs.	メニュー、設定、確認画面を暗い色にします。
+Fog	霧
+Fade distant objects into fog. Blindness and darkness still limit visibility.	遠くのものを霧でぼかします。盲目と暗闇の効果は、オフでも視界をさえぎります。
+Social	ソーシャル
+Chat	チャット
+Chat appearance, opacity, size and colors	チャットの見た目、透明度、大きさ、色
+Reset Chat Settings	チャットの設定をリセット
+Restore all chat options to default values	チャットの設定をすべてデフォルトに戻します
+Mute All Chat	チャットをすべてミュート
+Hide all incoming chat messages	届いたチャットをすべて隠します
+Mute Emotes	エモートをミュート
+Saved preference; emote chat filtering is not available yet	設定は保存されますが、エモートのミュートはまだ使えません
+Text to Speech for Chat	チャットの読み上げ
+Saved preference; chat narration is not available yet	設定は保存されますが、チャットの読み上げはまだ使えません
+Font Size	文字の大きさ
+Adjust the scale of chat text	チャットの文字の大きさを変えます
+Line Spacing	行の間隔
+Set the spacing between lines in chat	チャットの行の間隔を変えます
+Chat Color	チャットの色
+Default color for chat text	チャットの文字の標準の色
+Mentions Color	メンションの色
+Color used to highlight chat mentions	チャットのメンションを目立たせる色
+Highlight Mentions	メンションを目立たせる
+Choose which player mentions to highlight	どのプレイヤーへのメンションを目立たせるか選びます
+Everyone	全員
+Only Me	自分だけ
+Nametag Background Opacity	名前の背景の透明度
+Adjust the opacity of nametag backgrounds. 0% hides the background.	名前の背景の濃さを変えます。0%にすると背景が消えます。
+Chat Background Opacity	チャットの背景の透明度
+Adjust the opacity of the chat background box	チャットの背景の濃さを変えます
+Chat Notification Duration	チャットの表示時間
+How long chat notifications remain visible on the HUD	チャットが画面に表示される時間
+Chat Position	チャットの位置
+Position the chat HUD at the bottom or top of the screen	チャットを画面の下か上に表示します
+Bottom	下
+Top	上
+Chat Input	チャットの入力方法
+Type in Java's input line over the game, or in Bedrock's full chat screen	Java版のようにゲーム画面の上で入力するか、統合版のチャット画面で入力します
+Java	Java
+Bedrock	統合版
+Discord	Discord
+Control what Namazu Client shares with the Discord desktop app	Discordのアプリと共有する内容を選びます
+Discord Rich Presence	Discordに遊んでいる内容を表示
+Publish your current Namazu Client activity to the Discord desktop app	今遊んでいる内容を、Discordのアプリに表示します
+Activity details	表示する内容
+Choose which optional information the Discord activity card can show	Discordに表示する内容を選びます
+Show server and world details	サーバーとワールドの情報を表示
+Display a public server's name or your local world's name. Addresses and private servers are never shown	公開サーバーの名前か、ワールドの名前を表示します。アドレスや非公開のサーバーは表示されません
+Show party size	人数を表示
+Display the current and maximum player count when available	今の人数と最大人数を表示します
+Allow Discord joins	Discordからの参加を許可
+Let Discord friends join your worlds and public servers, or ask to. Private servers are never shared	Discordのフレンドが、あなたのワールドや公開サーバーに参加したり、参加を申し込んだりできます。非公開のサーバーは共有されません
+Show elapsed time	経過時間を表示
+Show how long you have been in the current activity	今の内容をどれくらい続けているか表示します
+Reset Discord Settings	Discordの設定をリセット
+Restore all Discord options to default values	Discordの設定をすべてデフォルトに戻します
+White	白
+Green	緑
+Aqua	水色
+Red	赤
+Light Purple	明るい紫
+Yellow	黄
+Gold	金
+Gray	灰色
+Dark Gray	濃い灰色
+Blue	青
+Dark Green	濃い緑
+Dark Aqua	濃い水色
+Dark Purple	濃い紫
+Dark Red	濃い赤
+Dark Blue	濃い青
+Black	黒
+Third-Person Self Visuals	三人称視点で自分の情報を表示
+Display nametag, score, badges, and status overhead on your own player in third-person view.	三人称視点のとき、自分の頭の上に名前、スコア、バッジ、状態を表示します。
+Show Other Players' Cosmetics	他のプレイヤーのコスメを表示
+Show other players' equipped cosmetics, companions, and effects. Your own cosmetics stay visible.	他のプレイヤーのコスメ、仲間、効果を表示します。自分のコスメは、オフでも表示されます。
+Dynamic Resolution	動的解像度
+Lowers world resolution when your graphics hardware can't reach your frame rate, then restores it. Render Resolution is the maximum. Not used with shader packs.	フレームレートに届かないとき、ワールドの解像度を自動で下げ、余裕ができると戻します。描画解像度が上限です。シェーダーパックの使用中は働きません。
+Upscaling	アップスケーリング
+Enlarges the world when it renders below 100% resolution. Fast keeps the most frame rate. FSR1 gives cleaner edges and FSR1 + Sharpness also sharpens the image, but both lower the frame rate, most on high-resolution displays.	解像度が100%より低いとき、ワールドの映像を引きのばします。「高速」が最も軽いです。FSR1は輪郭がきれいになり、「FSR1 + シャープ」はさらにくっきりしますが、どちらもフレームレートが下がります（特に高解像度の画面）。
+Fast	高速
+FSR1	FSR1
+FSR1 + Sharpness	FSR1 + シャープ
+Minecraft is for everyone, including you	Minecraftは、あなたを含むみんなのものです
+Change accessibility options for in-game visuals and camera movements	見た目やカメラの動きの、アクセシビリティ設定を変えます
+User Interface	画面表示
+Set the game’s UI to fit your playing style	遊び方に合わせて画面表示を変えます
+Keyboard & Mouse	キーボードとマウス
+Adjust input and mapping options	入力と割り当ての設定を変えます
+Keyboard & Mouse Mappings	キーボードとマウスの割り当て
+Remap any and all keyboard & mouse buttons to play your way	キーボードとマウスのボタンを、好きなように割り当て直せます
+Macros	マクロ
+Run a command with its bound control and the Macro Modifier selected above. Choose None to use the control alone.	割り当てたキーと、上で選んだマクロの修飾キーを一緒に押すと、コマンドを実行します。「なし」を選ぶと、キーだけで実行できます。
+Command to run	実行するコマンド
+Controller	コントローラー
+Input options, sensitivity settings and button mapping for controllers	コントローラーの入力、感度、ボタンの割り当ての設定
+Button mapping	ボタンの割り当て
+Remap any and all controller buttons to play your way	コントローラーのボタンを、好きなように割り当て直せます
+A bunch of stuff, from network settings to game credits	ネットワーク設定からクレジットまで、いろいろな設定
+Take a break while playing on your own	1人で遊んでいるときの一時停止
+Network Settings	ネットワーク設定
+Adjust the online experience on a technical and social level	オンラインで遊ぶときの設定を変えます
+Miscellaneous	その他
+We didn’t know where else to put these settings	他に分類できない設定です
+Tutorial	チュートリアル
+Help learning the game	ゲームの遊び方を学べます
+Creator	クリエイター
+Adjust graphics and visual quality	グラフィックと画質の設定を変えます
+Common video settings	よく使うビデオ設定
+Graphics, performance and layout	グラフィック、パフォーマンス、配置
+Control how Minecraft looks and runs	Minecraftの見た目と動作を変えます
+View customization	表示のカスタマイズ
+Build, stream, or take screenshots without distractions	建築、配信、スクリーンショットの邪魔になる表示を消せます
+Accessibility: Video	アクセシビリティ: ビデオ
+Controls to make Minecraft more comfortable to play	Minecraftをもっと快適に遊ぶための設定
+Mode	モード
+Fancy Graphics Options	きれいなグラフィックの設定
+Simple Graphics Options	シンプルなグラフィックの設定
+Adjust volume settings for music and sound effects	音楽と効果音の音量を変えます
+Access your account information	アカウントの情報を見ます
+Gamertag	ゲーマータグ
+Change Gamertag	ゲーマータグを変更
+Manage Account	アカウントを管理
+Sign out of your Microsoft account	Microsoftアカウントからサインアウト
+Sign in for free	無料でサインイン
+Clear data	データを消去
+Language	言語
+Select your preferred language for Minecraft	Minecraftで使う言語を選びます
+Storage	ストレージ
+Manage worlds, world templates, resource packs, behavior packs and cached data	ワールド、テンプレート、リソースパック、ビヘイビアーパック、キャッシュを管理します
+World templates	ワールドテンプレート
+Skin Packs	スキンパック
+Cached data	キャッシュデータ
+No {} found	{}が見つかりません
+Worlds folder	ワールドのフォルダー
+Where your worlds are saved	ワールドの保存場所
+Resource packs folder	リソースパックのフォルダー
+Where your imported resource packs are stored	読み込んだリソースパックの保存場所
+Shader packs folder	シェーダーパックのフォルダー
+Add Java shader packs here, or drop them onto this window	Java版のシェーダーパックをここに入れるか、この画面にドロップしてください
+Open folder	フォルダーを開く
+Shader pack settings	シェーダーパックの設定
+The selected pack's own options. Applying them reloads the pack.	選んだパック専用の設定です。適用するとパックを読み込み直します。
+Shader options…	シェーダーの設定…
+Clear All Cache	キャッシュをすべて消去
+Clear download cache	ダウンロードのキャッシュを消去
+Delete Local Screenshots	端末のスクリーンショットを削除
+Delete all local screenshots?	端末のスクリーンショットをすべて削除しますか？
+Touch	タッチ
+Input options, sensitivity settings and button mapping for touch screens	タッチ画面の入力、感度、ボタンの設定
+Use a touch device to customize controls	ボタンの配置は、タッチ画面の端末で変えられます
+Control mode	操作モード
+Joystick & tap to interact	ジョイスティックとタップ操作
+D-Pad & tap to interact	十字キーとタップ操作
+Joystick & aim crosshair	ジョイスティックと照準
+Drag joystick to move. Drag anywhere else to look around. Tap and hold blocks to interact with them.	ジョイスティックをドラッグして移動し、他の場所をドラッグして見回します。ブロックをタップや長押しで操作します。
+Tap arrows to move. Drag anywhere else to look around. Tap and hold blocks to interact with them.	矢印をタップして移動し、他の場所をドラッグして見回します。ブロックをタップや長押しで操作します。
+Drag joystick to move. Drag anywhere else to look around. Aim crosshair and use buttons to interact with blocks.	ジョイスティックをドラッグして移動し、他の場所をドラッグして見回します。照準を合わせて、ボタンでブロックを操作します。
+Global Resources	グローバルリソース
+Active	使用中
+My Packs	マイパック
+There are no available packs on this device.	この端末に使えるパックがありません。
+Deactivate	無効にする
+Activate	有効にする
+Resource packs are applied bottom to top. This means any asset that is in two packs will be overridden by the higher pack. Packs in your worlds will apply on top of these global packs. These resources are just for you. No one else will see the resources you set here. Resource Packs in your worlds or worlds you join will apply on top of these global resources.	リソースパックは下から順に適用されます。同じ内容が2つのパックにあるときは、上のパックが優先されます。ワールドのパックは、このグローバルパックより優先されます。ここで設定した内容は自分だけに表示されます。
+Select	選択
+Help Center	ヘルプセンター
+Get answers to all of your burning support queries	困ったときの答えを探せます
+Attribution	帰属表示
+Technology partners and systems	技術パートナーとシステム
+Licensed Content	ライセンスされたコンテンツ
+All licensed content available in Minecraft	Minecraftで使われているライセンスされたコンテンツ
+Font License	フォントのライセンス
+A license for third-party fonts	他社のフォントのライセンス
+View	見る
+UI scale modifier	画面表示の大きさ
+{#} chunks	{}チャンク
+Unlimited	無制限
+Select the size of the HUD and other UI elements to make them easier to use on different devices	HUDや画面表示の大きさを、端末に合わせて使いやすく変えます
+Extra large new UI	新しい画面を特大にする
+Increase the size of the UI for clarity and easy reading	見やすいように、画面表示を大きくします
+Reset to default mapping	割り当てをデフォルトに戻す
+Restore all keyboard & mouse button mappings to their original values	キーボードとマウスの割り当てを、すべて元に戻します
+Reset mapping to default	割り当てをデフォルトに戻す
+Restore all controller button mappings to their original values	コントローラーの割り当てを、すべて元に戻します
+Return all accessibility settings and sliders to their original values	アクセシビリティの設定を、すべて元に戻します
+Restore all video settings to their original values	ビデオの設定を、すべて元に戻します
+Set all options to their original values	すべての設定を元に戻します
+Unassigned	未設定
+
+# Setting descriptions
+Your display or graphics driver appears to limit FPS to the refresh rate even with VSync off.	VSyncがオフでも、ディスプレイかグラフィックドライバーがFPSを更新頻度までに抑えているようです。
+Controlled by the launch options. Remove the VSync override to change it here.	起動オプションで決まっています。ここで変えるには、VSyncの指定を外してください。
+Skip terrain hidden behind other blocks. Visible terrain stays available.	他のブロックに隠れた地形を描きません。見えている地形はそのまま表示されます。
+How far away mobs, dropped items and other entities are drawn. Players are never hidden.	モブ、落ちたアイテムなどを表示する距離です。プレイヤーは隠れません。
+Draw simplified terrain received from this world. Off by default. Auto enables it above this device's full-detail distance.	このワールドで受け取った遠くの地形を、簡単な形で表示します。最初はオフです。「自動」は、この端末の詳細表示の距離を超えると有効になります。
+Chunks around you drawn with every block while Far Terrain is enabled. Auto chooses for this device.	遠景がオンのとき、すべてのブロックを描く範囲です。「自動」は、この端末に合わせて決めます。
+Restart required. Auto checks driver stability before choosing an API. WGPU_BACKEND takes priority over this setting.	再起動が必要です。「自動」は、ドライバーの安定性を確かめてから選びます。WGPU_BACKENDの指定があれば、そちらが優先されます。
+Minimal bobs only the hand; Full also bobs the camera.	「最小」は手だけ、「すべて」はカメラも揺れます。
+Let other Cinnabar players see a Cinnabar badge next to your name.	他のCinnabarプレイヤーに、あなたの名前の横のバッジを見せます。
+Count your play on servers in Cinnabar's public list toward Popular on Cinnabar. Only the listing's ID is sent, never an address. Servers that aren't on that list, including private ones, are never reported. Nothing is counted while you are hidden.	Cinnabarの公開リストにあるサーバーで遊んだことを、「Cinnabarで人気」の集計に含めます。送られるのは掲載番号だけで、アドレスは送られません。リストにないサーバーや非公開のサーバーは報告されません。自分を隠しているときは集計されません。
+Show Cinnabar badges beside player names and in the player list.	プレイヤーの名前の横と一覧に、Cinnabarのバッジを表示します。
+Smooth highlights, button presses and screen transitions. Turn off for an instant interface.	選択、ボタン、画面の切り替えをなめらかに動かします。オフにすると、すぐに切り替わります。
+Write detailed network, session, core and resource pack logs. Applies now and at launch. CINNABAR_LOG or RUST_LOG take priority when set.	通信やリソースパックなどの詳しいログを書き出します。すぐに反映され、次の起動後も続きます。CINNABAR_LOGかRUST_LOGの指定があれば、そちらが優先されます。
+Use custom hotbar textures from active resource packs when available. Turn off to keep the vanilla hotbar.	使用中のリソースパックのホットバーの見た目を使います。オフにすると、標準のホットバーになります。
+Save each new server session's packets to the logs folder. The recording contains chat messages and player names. It stays on this device and is never uploaded.	サーバーとの通信の内容をログのフォルダーに保存します。チャットやプレイヤーの名前が含まれます。この端末だけに残り、送信されません。
+Adds smooth client-side light from nearby players holding light-emitting items and from dropped light-emitting items. Existing block and sky lighting stay unchanged.	光るアイテムを持った近くのプレイヤーや、落ちている光るアイテムの周りを明るくします。ブロックや空の明るさは変わりません。
+Lower values improve frame rate by rendering the world at a lower resolution. Menus and the HUD stay at native resolution. Applies to a single full-window game view. Reset picks a value for your graphics hardware and window size.	低くすると、ワールドを低い解像度で描いてフレームレートを上げます。メニューとHUDの解像度は変わりません。リセットすると、機器とウィンドウの大きさに合わせて決まります。
+Video preset: {}	ビデオのプリセット: {}
+Choose a graphics preset. {} is the default. Changes to preset settings show Custom.	グラフィックのプリセットを選びます。標準は「{}」です。個別に変えると「カスタム」になります。
+Low	低
+Mid	中
+Medium	中
+High	高
+Minimum	最低
+Balanced	バランス
+Ultra	最高
+Detected hardware: {} tier — {}	検出した機器: 性能「{}」 — {}
+Hardware tier: {}	機器の性能: {}
+Auto	自動
+Full	すべて
+Minimal	最小
+Java 1.7	Java 1.7
+Bedrock 1.12	統合版 1.12
+Latest Bedrock	最新の統合版
+Macro Modifier	マクロの修飾キー
+Far Terrain (LOD)	遠景（LOD）
+Full-Detail Distance	詳細表示の距離
+Chunk Occlusion Culling	隠れたチャンクを描かない
+Entity Distance	エンティティの表示距離
+Spatial Anti-Aliasing	アンチエイリアス（空間）
+Anti-Aliasing	アンチエイリアス
+Motion Blur	モーションブラー
+Bedrock Hotbar Position	統合版のホットバーの位置
+Third Person Crosshair	三人称視点の照準
+Invert Crosshair Colors	照準の色を反転
+Animations	アニメーション
+Show me as a Cinnabar player	自分をCinnabarプレイヤーとして表示
+Count my play on listed servers	掲載サーバーで遊んだことを集計に含める
+Show Cinnabar badges	Cinnabarのバッジを表示
+Always Sprint	常にダッシュ
+Bedrock Skybox Vertical Offset	統合版の空の高さのずれ
+Custom 3D Item Models	カスタム3Dアイテムモデル
+Render Resolution	描画解像度
+Dynamic Lights	動的な光
+Graphics API	グラフィックAPI
+Verbose logging	詳しいログ
+Record network session	通信を記録
+Touch sensitivity	タッチの感度
+Touch Controls Opacity	タッチボタンの透明度
+Resource Pack Hotbar	リソースパックのホットバー
+Open Plain Inventory	シンプルな持ち物画面を開く
+Tap to toggle sprint	タップでダッシュを切り替え
+Tap to toggle crouch	タップでスニークを切り替え
+{} (VSync)	{}（VSync）
+Freelook	フリールック
+Player List	プレイヤーの一覧
+Debug Overlay	デバッグ表示
+Reload Shaders	シェーダーを読み込み直す
+Command Macro {}	コマンドマクロ {}
+{#} blocks	{}ブロック
+
+# Key names
+Tab	Tab
+Space	スペース
+Enter	Enter
+Escape	Esc
+Backspace	Backspace
+Left Control	左Ctrl
+Right Control	右Ctrl
+Left Shift	左Shift
+Right Shift	右Shift
+Left Alt	左Alt
+Right Alt	右Alt
+Caps Lock	Caps Lock
+Print Screen	Print Screen
+Scroll Lock	Scroll Lock
+Num Lock	Num Lock
+Insert	Insert
+Page Up	Page Up
+Page Down	Page Down
+End	End
+Numpad Enter	テンキー Enter
+Numpad {}	テンキー {}
+Intl Backslash	バックスラッシュ（国際）
+Context Menu	メニューキー
+Mouse {#}	マウス {}
+Key {#}	キー {}
+D-pad Up	十字キー 上
+D-pad Down	十字キー 下
+D-pad Left	十字キー 左
+D-pad Right	十字キー 右
+Left	左
+Right	右
+Alt	Alt
+Ctrl	Ctrl
+Shift	Shift
+Super	Windowsキー
+
+# Shaders
+Shaders	シェーダー
+Shaders: {}	シェーダー: {}
+Change your world's lighting with Java shader packs.	Java版のシェーダーパックで、ワールドの光を変えます。
+Shader packs are experimental. If a pack can't load, the game uses Vanilla rendering.	シェーダーパックは実験的な機能です。読み込めないときは、標準の描画になります。
+Discover shaders	シェーダーを探す
+Vanilla rendering	標準の描画
+Selected pack	選択中のパック
+Not in your shader pack library	シェーダーパックの一覧にありません
+Adding shader packs…	シェーダーパックを追加しています…
+Import shader pack	シェーダーパックを読み込む
+Tap to choose a .zip	タップして.zipを選択
+Loading…	読み込んでいます…
+Loading...	読み込んでいます...
+Failed	失敗
+Active with warnings	使用中（警告あり）
+Removing…	削除しています…
+Folder	フォルダー
+Compare	比べる
+Drop a .zip or folder here, or click to browse	.zipかフォルダーをここにドロップするか、クリックして選んでください
+Tap to add a .zip shader pack	タップして.zipのシェーダーパックを追加
+Shader packs you add appear in this list.	追加したシェーダーパックが、ここに表示されます。
+Browse Java shader packs by their creators’ intended style.	Java版のシェーダーパックを、雰囲気から選べます。
+Details	詳細
+Installed shaders	インストール済みのシェーダー
+By {}. {}	作者: {0}。{1}
+GPU requirements could not be checked.	GPUが条件を満たすか確認できませんでした。
+This GPU can’t run shader packs in Namazu Client.	このGPUでは、シェーダーパックを使えません。
+This GPU meets the shader renderer’s minimum requirement.	このGPUは、シェーダーの最低条件を満たしています。
+Device compatibility	端末の対応状況
+{} This pack’s compatibility and frame rate are unverified in Namazu Client.	{} このパックの動作とフレームレートは、Namazu Clientでは確かめていません。
+Creator download	作者のダウンロードページ
+Creator gallery	作者の画像ページ
+Release {} · {}	リリース {} · {}
+Installed	インストール済み
+Downloading…	ダウンロードしています…
+Install shader	シェーダーをインストール
+Install the pack to compare it with shaders off in your world.	インストールすると、シェーダーなしの状態と自分のワールドで比べられます。
+Download the shader ZIP, then import it in Installed shaders to compare in your world.	シェーダーのZIPをダウンロードし、「インストール済みのシェーダー」で読み込むと、自分のワールドで比べられます。
+Back to Discover	シェーダー探しに戻る
+Open Shaders in a world to compare before and after.	ワールドの中で「シェーダー」を開くと、使用前と使用後を比べられます。
+Compare in world	ワールドで比べる
+Before · Shaders off	使用前 · シェーダーなし
+Loading shader…	シェーダーを読み込んでいます…
+After · Shader on	使用後 · シェーダーあり
+Shader could not load	シェーダーを読み込めませんでした
+Before	使用前
+After	使用後
+Cinematic	映画風
+Realistic	写実的
+Optional shadows, clouds and water reflections. Includes presets for slower PCs.	影、雲、水の反射を選べます。遅いPC向けのプリセットもあります。
+Familiar lighting and adjustable water reflections. Designed for phones by its creator.	見慣れた光と、調整できる水の反射。スマートフォン向けに作られています。
+Realistic water, clouds and atmospheric lighting for scenic builds.	景色の映える建築に合う、写実的な水、雲、光。
+A simple shader designed for PvP.	PvP向けのシンプルなシェーダー。
+Shader pack {} loaded	シェーダーパック「{}」を読み込みました
+Shader pack {} failed to load	シェーダーパック「{}」を読み込めませんでした
+Loading shader pack {}…	シェーダーパック「{}」を読み込んでいます…
+Built {} of {} pipelines	{1}個中{0}個の描画処理を準備しました
+Translated {} of {} programs	{1}個中{0}個のプログラムを変換しました
+Building pipelines	描画処理を準備しています
+{} (+{} more)	{0}（他{1}件）
+Some programs are unavailable. Supported passes continue running.	一部のプログラムが使えません。対応している部分は動きます。
+This pack failed to load, so Vanilla draws instead.	このパックを読み込めなかったため、標準の描画になります。
+{}\n…and {} more in the client log.	{0}\n…他{1}件はログにあります。
+Saving changes…	変更を保存しています…
+Could not save options: {}. Try again.	設定を保存できませんでした: {}。もう一度試してください。
+Reading {}…	{}を読み込んでいます…
+{} has no usable options: {}	{0}には使える設定がありません: {1}
+{} has no options.	{}には設定がありません。
+Remove shader pack?	シェーダーパックを削除しますか？
+Remove {} from your shader packs? The imported copy and its saved shader settings will be deleted. The original file you imported is kept.	「{}」をシェーダーパックから削除しますか？読み込んだコピーと、その設定が削除されます。元のファイルは残ります。
+this pack	このパック
+No direct download	直接ダウンロードできません
+Archive exceeds the import limit	ファイルが、読み込める大きさを超えています
+Could not start the download	ダウンロードを始められませんでした
+Archive did not match the published release	ファイルが、公開されているものと一致しません
+
+# Resource packs
+Change how your worlds look.	ワールドの見た目を変えます。
+You have unapplied changes.	まだ適用していない変更があります。
+Active packs ({})	使用中のパック（{}）
+Packs at the top override packs below them.	上のパックが、下のパックより優先されます。
+My packs ({})	マイパック（{}）
+No imported packs	読み込んだパックはありません
+Import a .mcpack, .mcaddon or Java Edition pack to add your own textures.	.mcpack、.mcaddon、Java版のパックを読み込むと、好きなテクスチャを使えます。
+Import pack	パックを読み込む
+Apply changes	変更を適用
+Vanilla Textures	標準のテクスチャ
+Base pack · Always active	基本のパック · 常に使用
+Priority {} · v{}	優先度 {} · v{}
+Ready to activate · v{}	使用できます · v{}
+Default textures	標準のテクスチャ
+Variant: {}	種類: {}
+Move up	上へ移動
+Move down	下へ移動
+{} · Variant	{} · 種類
+The resource pack worker is unavailable. Restart the client after correcting the resource pack storage error.	リソースパックの処理が使えません。保存場所の問題を直してから、クライアントを起動し直してください。
+Preparing resource packs…	リソースパックを準備しています…
+Resource packs could not be applied: {}	リソースパックを適用できませんでした: {}
+Texture packs applied.	テクスチャパックを適用しました。
+Import resource pack	リソースパックを読み込む
+Drop a pack onto the window to import it.	パックを画面にドロップすると読み込めます。
+These packs' files are missing, so they were removed: {}. Import them again to use them.	ファイルが見つからないため、次のパックを一覧から外しました: {}。使うには、もう一度読み込んでください。
+Resource pack list changed; select the pack again.	リソースパックの一覧が変わりました。もう一度パックを選んでください。
+Updating resource packs…	リソースパックを更新しています…
+Resource packs applied and saved.	リソースパックを適用して保存しました。
+Resource pack preferences could not be saved: {}	リソースパックの設定を保存できませんでした: {}
+Imported {} resource pack.	リソースパックを{}個読み込みました。
+Imported {} resource packs.	リソースパックを{}個読み込みました。
+Resource pack worker stopped	リソースパックの処理が止まりました
+
+# Storage
+Loading storage…	ストレージを読み込んでいます…
+Your saved content will appear here shortly.	保存された内容が、まもなくここに表示されます。
+Downloaded server packs	ダウンロードしたサーバーのパック
+Search by pack name, version, ID or filename. Packs download again when a server needs them.	パックの名前、バージョン、ID、ファイル名で検索できます。サーバーが必要とすると、もう一度ダウンロードされます。
+Search downloaded packs	ダウンロードしたパックを検索
+Clear search	検索を消す
+No matching packs	一致するパックがありません
+Try another name, version or ID, or clear the search.	別の名前、バージョン、IDで検索するか、検索を消してください。
+Metadata unavailable	情報を取得できません
+Clear all downloaded server packs	ダウンロードしたサーバーのパックをすべて削除
+Removes every downloaded pack, including packs hidden by search. Imported resource packs stay installed.	検索で隠れているものも含めて、ダウンロードしたパックをすべて削除します。読み込んだリソースパックは残ります。
+Clear all	すべて削除
+Delete pack	パックを削除
+Delete downloaded server packs?	ダウンロードしたサーバーのパックを削除しますか？
+{}\n\nOnly these downloaded copies will be removed. Packs download again when a server needs them. Imported resource packs stay installed.	{}\n\n削除されるのは、このダウンロードしたコピーだけです。サーバーが必要とすると、もう一度ダウンロードされます。読み込んだリソースパックは残ります。
+Leave the world before clearing downloaded packs.	ダウンロードしたパックを削除する前に、ワールドを出てください。
+All {} downloaded server packs	ダウンロードしたサーバーのパック{}個すべて
+Could not delete stored content: {}	保存された内容を削除できませんでした: {}
+Could not load storage. Reopen Storage to retry.	ストレージを読み込めませんでした。ストレージを開き直してください。
+This world is not available in the local world catalog. Reopen Storage after the world list loads.	このワールドは、ワールドの一覧にありません。一覧が読み込まれてから、ストレージを開き直してください。
+Cinnangles Sans\n\nBundled with Namazu Client.	Cinnangles Sans\n\nNamazu Clientに含まれています。
+
+# Ownership account dialog
+Remove ownership account?	所有確認用アカウントを削除しますか？
+Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client needs Minecraft installed from the Microsoft Store or the Xbox app, or a new sign-in, the next time it starts.	このMicrosoftアカウントは、Minecraftを持っていることの確認だけに使います。削除すると、次に起動するときに、Microsoft StoreかXboxアプリから入れたMinecraft、または新しいサインインが必要になります。
+Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client needs Minecraft installed from Google Play, or a new sign-in, the next time it starts.	このMicrosoftアカウントは、Minecraftを持っていることの確認だけに使います。削除すると、次に起動するときに、Google Playから入れたMinecraft、または新しいサインインが必要になります。
+Namazu Client uses this Microsoft account only to confirm that you own Minecraft. Without it, Namazu Client asks you to sign in again the next time it starts.	このMicrosoftアカウントは、Minecraftを持っていることの確認だけに使います。削除すると、次に起動するときに、もう一度サインインが必要になります。
+
+# Sound and graphics notices
+No audio	音が出ません
+Install pipewire-alsa or your ALSA PulseAudio plugin, then restart {}. {} can't open your sound output and keeps retrying.	pipewire-alsaか、ALSA用のPulseAudioプラグインをインストールして、{0}を起動し直してください。音の出力先を開けないため、再試行を続けています。
+Pick an output device in Sound settings; {} retries on its own. {} can't open your sound output and keeps retrying.	サウンドの設定で出力先を選んでください。{0}は自動で再試行します。
+Pick an output device in Sound settings; {} retries on its own.	サウンドの設定で出力先を選んでください。{}は自動で再試行します。
+Pick an output device in System Settings > Sound; {} retries on its own.	「システム設定」の「サウンド」で出力先を選んでください。{}は自動で再試行します。
+{} could not start, so this launch uses {}. Update your graphics driver or choose another Graphics API in Video settings. Reason: {}	{0}を使えなかったため、今回は{1}で動いています。グラフィックドライバーを更新するか、ビデオ設定で別のグラフィックAPIを選んでください。理由: {2}
+it failed during an earlier launch	前回の起動で失敗しました
+
+# In-game screens
+Open link?	リンクを開きますか？
+Too Expensive!	コストが高すぎます！
+Barrel	樽
+Next page	次のページ
+Tab: more	Tab: 次へ
+RB: more	RB: 次へ
+Choose ({}/{}). {}	選択（{}/{}）。{}
+Choose a wheel slot	ホイールの枠を選んでください
+1–4: play. C: catalog	1–4: 再生　C: 一覧
+D-pad/{}: play. {}: catalog	十字キー/{}: 再生　{}: 一覧
+Tap an emote or Change Emotes	エモートか「エモートを変更」をタップしてください
+Choose an emote ({}/{}). Tab / RB: next page	エモートを選んでください（{}/{}）。Tab / RB: 次のページ
+Online players: {} (first {})	参加中のプレイヤー: {0}人（最初の{1}人を表示）
+Online players: {}	参加中のプレイヤー: {}人
+Rename Map	地図の名前を変更
+Basic Map	基本の地図
+Map that Shows Players	プレイヤーが表示される地図
+Zoom Out & Clear	縮小して消去
+Copy Map	地図をコピー
+Lock Map	地図を固定
+Command	コマンド
+Text	文字
+Sign	看板
+Levels	レベル
+Submit	決定
+Unsupported server form	対応していないサーバーの画面です
+This form uses controls that are not supported yet. You can close it without submitting an answer.	まだ対応していない項目が使われています。答えを送らずに閉じられます。
+{} button images omitted. Text-only buttons.	ボタンの画像{}個を省きました。文字だけのボタンです。
+The server's text could not be displayed. Close this form.	サーバーの文字を表示できませんでした。この画面を閉じてください。
+Enchantment {}	エンチャント {}
+Unknown Item	不明なアイテム
+and {} more...	他{}個...
+Mining Efficiency	採掘効率
+Chop Efficiency	伐採効率
+Dig Efficiency	掘削効率
+Armor	防具
+Toughness	防具強度
+Knockback Resistance	ノックバック耐性
+Attack Damage	攻撃力
+Position: {}, {}, {}	位置: {}, {}, {}
+Too many to count!	数えきれません！
+Days played: {}	遊んだ日数: {}
+Saved screenshot as {}	スクリーンショットを保存しました: {}
+Failed to save screenshot: {}	スクリーンショットを保存できませんでした: {}
+Cinnabar: experience helper unavailable; using server fallback. F9: dismiss	サーバー専用の機能を使えないため、標準の表示にしています。F9: 閉じる
+Cinnabar: restricted runtime unavailable; using server fallback. F9: dismiss	サーバー専用の機能を使えないため、標準の表示にしています。F9: 閉じる
+Cinnabar: downloading approved experience. F9: cancel	許可したサーバー専用の機能をダウンロードしています。F9: 取り消し
+Cinnabar: {} client part stopped {}.	サーバー専用の機能「{0}」が止まりました（{1}）。
+Cinnabar: server code running (developer helper). F9: disable	サーバー専用の機能が動いています（開発用）。F9: 無効にする
+{} F9: disable server code	{} F9: サーバー専用の機能を無効にする
+
+# First setup
+Namazu Client is for people who own Minecraft. Setup downloads the official sample resource pack and the Java Edition client from Mojang. It keeps only the Java font files. Local worlds may download the dedicated server separately. Namazu Client never redistributes these downloads.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.	Namazu Clientは、Minecraftを持っている人のためのクライアントです。準備では、Mojangの公式サンプルリソースパックとJava版のクライアントをダウンロードし、Java版からはフォントだけを残します。ワールドで遊ぶときは、専用サーバーを別にダウンロードすることがあります。Namazu Clientが、これらを再配布することはありません。\n\n続けると、MinecraftのEULA（https://www.minecraft.net/eula）に同意したことになります。準備には数分かかります。
+Namazu Client is for people who own Minecraft. Setup downloads the official sample resource pack, Java Edition client and dedicated server from Mojang. It keeps only the font files from the Java client. Namazu Client prepares these resources on this device and never redistributes them. Local worlds may need preparation again after an app update.\n\nContinuing confirms you accept the Minecraft EULA (https://www.minecraft.net/eula). Setup takes a few minutes.	Namazu Clientは、Minecraftを持っている人のためのクライアントです。準備では、Mojangの公式サンプルリソースパック、Java版のクライアント、専用サーバーをダウンロードし、Java版からはフォントだけを残します。これらはこの端末の中で準備され、再配布されることはありません。アプリの更新後に、ワールドの準備がもう一度必要になることがあります。\n\n続けると、MinecraftのEULA（https://www.minecraft.net/eula）に同意したことになります。準備には数分かかります。
+setup is incomplete; close and reopen the app to finish setup	準備が終わっていません。アプリを閉じて開き直すと続けられます
+{} first-time setup	{}の最初の準備
+No consent prompt	確認画面を表示できません
+Updating game assets for this version of Namazu Client. This takes a few minutes.	このバージョン用にゲームのデータを更新しています。数分かかります。
+Preparing game assets. This happens once and takes a few minutes.	ゲームのデータを準備しています。最初の1回だけで、数分かかります。
+Setup finished. Starting Namazu Client.	準備ができました。Namazu Clientを起動します。
+Setup failed: {}\n\nDetails: {}	準備に失敗しました: {}\n\n詳細: {}
+Namazu Client is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.	Namazu Clientは、Minecraftの公式製品ではありません。MojangやMicrosoftの承認を受けておらず、関係もありません。
+Minecraft isn't installed	Minecraftがインストールされていません
+This account doesn't own Minecraft	このアカウントはMinecraftを持っていません
+Confirm you own Minecraft	Minecraftを持っていることの確認
+Couldn't confirm ownership	持っていることを確認できませんでした
+On Windows, Namazu Client can use Minecraft installed from the Microsoft Store or the Xbox app. If you bought Minecraft for Windows or Minecraft: Java & Bedrock Edition for PC, it's already in your library there.	Windowsでは、Microsoft StoreかXboxアプリから入れたMinecraftが必要です。「Minecraft for Windows」か「Minecraft: Java & Bedrock Edition for PC」を買ったことがあれば、ライブラリにあります。
+On Android, Namazu Client can use Minecraft installed from Google Play. A copy bought on another platform or store, such as the Amazon Appstore, doesn't count here. If Google Play already shows it as installed, update it there; if no update is available, back up your worlds, then reinstall it from Google Play.	Androidでは、Google Playから入れたMinecraftが必要です。Amazonアプリストアなど、他の場所で買ったものは使えません。Google Playで「インストール済み」と出ているときは、そこで更新してください。更新がなければ、ワールドをバックアップしてから、Google Playで入れ直してください。
+Namazu Client is for people who own Minecraft. {} Install it, then select Try again.	Namazu Clientは、Minecraftを持っている人のためのクライアントです。{} インストールしてから、「もう一度試す」を選んでください。
+Namazu Client is for people who own Minecraft. {} Install it, then close and reopen the app.	Namazu Clientは、Minecraftを持っている人のためのクライアントです。{} インストールしてから、アプリを閉じて開き直してください。
+The Microsoft account you signed in with doesn't own Minecraft for PC. A copy bought on a phone or console doesn't include PC. Sign in with the account that bought it, or get Minecraft.	サインインしたMicrosoftアカウントは、PC版のMinecraftを持っていません。スマートフォンやゲーム機で買ったものには、PC版は含まれません。買ったアカウントでサインインするか、Minecraftを入手してください。
+Namazu Client is for people who own Minecraft. Sign in once with the Microsoft account that owns Minecraft for PC so Namazu Client can confirm it. Afterwards you can play with any of your accounts.	Namazu Clientは、Minecraftを持っている人のためのクライアントです。確認のため、PC版のMinecraftを持っているMicrosoftアカウントで一度サインインしてください。その後は、どのアカウントでも遊べます。
+Namazu Client couldn't reach Microsoft to confirm that you own Minecraft. Check your connection, then try again.	Microsoftに接続できず、Minecraftを持っていることを確認できませんでした。インターネットの接続を確かめて、もう一度試してください。
+Namazu Client couldn't read this device's app details to confirm that Minecraft is installed. Try again.	この端末のアプリの情報を読み取れず、Minecraftが入っていることを確認できませんでした。もう一度試してください。
+Namazu Client couldn't read this device's app details to confirm that Minecraft is installed. Close and reopen the app to try again.	この端末のアプリの情報を読み取れず、Minecraftが入っていることを確認できませんでした。アプリを閉じて開き直してください。
+Open {} and enter the code {}, then return here. Sign in with any of your Microsoft accounts that owns Minecraft for PC; it doesn't have to be the one you play on. You only need to do this once.	{}を開いてコード{}を入力し、ここに戻ってください。PC版のMinecraftを持っているMicrosoftアカウントなら、遊ぶアカウントと別でもかまいません。この確認は一度だけです。
+Sign in with a Microsoft account now?	今すぐMicrosoftアカウントでサインインしますか？
+Try again?	もう一度試しますか？
+Sign in with a different Microsoft account?	別のMicrosoftアカウントでサインインしますか？
+Accept and continue	同意して続ける
+Accept and download	同意してダウンロード
+Use another account	別のアカウントを使う
+Get Minecraft	Minecraftを入手
+Checking that you own Minecraft…	Minecraftを持っているか確認しています…
+First-time setup	最初の準備
+Namazu Client needs updated resources	データの更新が必要です
+Updating Minecraft resources…	Minecraftのデータを更新しています…
+Starting setup…	準備を始めています…
+Starting setup	準備を始めています
+Downloading Minecraft resources…	Minecraftのデータをダウンロードしています…
+Downloading Minecraft resources	Minecraftのデータをダウンロードしています
+Preparing assets…	データを準備しています…
+Preparing assets	データを準備しています
+Setup failed	準備に失敗しました
+Update failed	更新に失敗しました
+Starting Namazu Client…	Namazu Clientを起動しています…
+Step {} of {}: {}	手順 {}/{}: {}
+{#} of {#}	{1}中{0}
+Waiting for consent	同意を待っています
+Waiting for ownership proof	所有の確認を待っています
+Ready	準備完了
+Declined	同意されませんでした
+Unpacking the Minecraft sample resource pack	Minecraftのサンプルリソースパックを展開しています
+Downloading the Minecraft Java Edition font	Java版のフォントをダウンロードしています
+Could not download the Minecraft resources. Check your internet connection, then retry	Minecraftのデータをダウンロードできませんでした。インターネットの接続を確かめて、もう一度試してください
+Could not download the Minecraft resources. Check your internet connection, then retry: {}	Minecraftのデータをダウンロードできませんでした。インターネットの接続を確かめて、もう一度試してください: {}
+the downloaded pack failed verification (SHA-256 {}); retry to download it again	ダウンロードしたデータが正しくありませんでした（SHA-256 {}）。もう一度ダウンロードしてください
+connect to the download server	ダウンロードサーバーに接続できません
+the download server answered {}	ダウンロードサーバーの応答: {}
+the download was interrupted	ダウンロードが途中で止まりました
+setup was cancelled	準備を取り消しました
+setup declined	同意されませんでした
+installer preparation kit is missing at {}; reinstall Namazu Client	準備に必要なファイルがありません（{}）。Namazu Clientをインストールし直してください
+Details: {}	詳細: {}
+Loading world	ワールドを読み込んでいます
+Waiting for content	データを待っています
+Preparing interface	画面を準備しています
+Starting renderer	描画を準備しています
+
+# File pickers and crash notices
+Install zenity or kdialog and try again.	zenityかkdialogをインストールして、もう一度試してください。
+{} already exists. Choose it in the dialog to replace it.	{}はすでにあります。置き換えるには、画面で選んでください。
+File picker failed (error {}). {}	ファイルの選択画面でエラーが起きました（{}）。{}
+Saving files is not available on Android.	Androidでは、ファイルの保存を使えません。
+Choose at most {} files.	選べるファイルは{}個までです。
+Choose a {} file.	{}のファイルを選んでください。
+Enable a document picker and try importing again.	ファイルを選ぶアプリを有効にして、もう一度試してください。
+File picker unavailable: {}. {}	ファイルの選択画面を使えません: {}。{}
+Restart	再起動
+Copy report	レポートをコピー
+{}\n\nSelect Yes to restart, No to open the report folder or Cancel to close.	{}\n\n「はい」で再起動、「いいえ」でレポートのフォルダーを開き、「キャンセル」で閉じます。
+
+# Debug overlay
+FPS: sampling frame timing...	FPS: 計測中...
+{} fps | {} ms avg / {} ms max	{} fps | 平均 {} ms / 最大 {} ms
+Reload chunks	チャンクを読み込み直す
+Clear chat	チャットを消去
+Show chunk borders	チャンクの境界を表示
+Show this help list	この一覧を表示
+{}: hide debug | {}: screenshot	{}: デバッグ表示を隠す | {}: スクリーンショット
+World: disconnected	ワールド: 未接続
+Session error: {}	通信エラー: {}
+Overworld	オーバーワールド
+Nether	ネザー
+The End	ジ・エンド
+Dimension: {}	ディメンション: {}
+Sections: {} cave-visible / {} meshed / {} resident	区画: 見える{} / 作成済み{} / 読み込み済み{}
+Sections: {} resident	区画: 読み込み済み{}
+View distance: {} chunks | publisher: {}	表示距離: {}チャンク | 送信範囲: {}
+Entities: {} tracked	エンティティ: {}
+Decode: {} queued / {} running / {} ready	解読: 待ち{} / 処理中{} / 完了{}
+Mesh: {} queued / {} running | light: {} / {}	メッシュ: 待ち{} / 処理中{} | 光: {} / {}
+Chunk requests: {} queued / {} waiting / {} retries	チャンクの要求: 待ち{} / 応答待ち{} / 再試行{}
+Errors: {} network / {} decode / {} normalized	エラー: 通信{} / 解読{} / 補正{}
+World time: {} ticks | daylight: {}	ワールド時間: {}ティック | 昼夜: {}
+Weather: rain {} / lightning {}	天気: 雨 {} / 雷 {}
+Peak worker ms: decode {} / mesh {}	最大処理時間(ms): 解読 {} / メッシュ {}
+Peak light {} ms / remesh {} ms	最大処理時間: 光 {} ms / 再作成 {} ms
+Game mode: {}	ゲームモード: {}
+Velocity: {} blocks/s	速度: {} ブロック/秒
+Movement: {}	移動: {}
+Ground: {} | sneak: {} | sprint: {}	接地: {} | スニーク: {} | ダッシュ: {}
+Session: {} | tick: {} | FIFO: {}	セッション: {} | ティック: {} | FIFO: {}
+Authority: {} | inputs pending: {}	同期: {} | 待ちの入力: {}
+Inputs sent: {} | dropped ticks: {}	送った入力: {} | 抜けたティック: {}
+UI: {} draws / {} vertices ({} MiB GPU)	UI: 描画{} / 頂点{}（GPU {} MiB）
+Rust client ({}, {})	Rustクライアント（{}、{}）
+Wire protocol: {} | content: {}	通信プロトコル: {} | 内容: {}
+Display: {} | DPI: {} | GUI: {}	画面: {} | DPI: {} | GUI: {}
+Window: {} | mouse: {}	ウィンドウ: {} | マウス: {}
+Camera: {} | FOV: {}	カメラ: {} | 視野: {}
+Renderer: {}	描画: {}
+Driver: {}	ドライバー: {}
+Present: {}	表示方式: {}
+GPU uploads: {} pending ({} MiB)	GPU転送: 待ち{}（{} MiB）
+Terrain upload total: {} MiB	地形の転送の合計: {} MiB
+Network queues: {} in / {} out	通信の待ち: 受信{} / 送信{}
+Missing block visuals: {}	見た目のないブロック: {}
+Targeted Entity: none within {} blocks	見ているエンティティ: {}ブロック以内になし
+Targeted Entity:	見ているエンティティ:
+Runtime ID: {} | unique ID: {}	実行ID: {} | 固有ID: {}
+Runtime ID: {}	実行ID: {}
+Distance: {} blocks	距離: {}ブロック
+Invisible: {} | render scale: {}	透明: {} | 表示倍率: {}
+Hitbox: {} wide | {} high	当たり判定: 幅{} | 高さ{}
+Hitbox: unavailable for interaction	当たり判定: なし
+Flags: absent	フラグ: なし
+Flags[{}]: {}	フラグ[{}]: {}
+Name: {}	名前: {}
+Rig: {} | fallback: {} | layers: {}	骨組み: {} | 代用: {} | レイヤー: {}
+Base geometry: {}	基本モデル: {}
+Draw geometry: {}	描画モデル: {}
+Rig: unavailable	骨組み: なし
+Log: {}	ログ: {}
+XYZ: unavailable (waiting for player)	XYZ: なし（プレイヤーを待っています）
+Client Light: {} ({} sky, {} block)	明るさ: {}（空{}、ブロック{}）
+Biome: {}	バイオーム: {}
+Targeted Block: unavailable (no registry)	見ているブロック: 不明（一覧なし）
+Targeted Block: none within {} blocks	見ているブロック: {}ブロック以内になし
+Targeted Block: unavailable (unloaded terrain)	見ているブロック: 不明（未読み込みの地形）
+Targeted Block: {}	見ているブロック: {}
+Face: {} | distance: {} blocks	面: {} | 距離: {}ブロック
+Block: {}	ブロック: {}
+Chunk: {} in {}	チャンク: {1}の中の{0}
+Facing: {} ({}) ({} / {})	向き: {}（{}）（{} / {}）
+north	北
+south	南
+east	東
+west	西
+up	上
+down	下
+yes	はい
+no	いいえ
+true	はい
+false	いいえ
+unavailable	なし
+unknown	不明
+Unknown	不明
+focused	選択中
+unfocused	選択されていません
+clear	なし
+Timeout	時間切れ
+Kicked	キックされました
+Shutdown	終了しました
+
+# 起動画面
+Loading resources…	データを読み込んでいます…
+Preparing menus…	メニューを準備しています…
+Starting…	起動しています…
+Opening screen…	画面を開いています…
+Get Minecraft: {}	Minecraftの入手先: {}
+
+# 初回の準備
+Compiling world assets	ワールドのデータを作っています
+Compiling item facts	アイテムのデータを作っています
+Compiling block geometry	ブロックの形を作っています
+Compiling sky assets	空のデータを作っています
+Compiling entity assets	モブのデータを作っています
+Compiling HUD sprites	画面表示の画像を作っています
+Compiling language files	言語データを作っています
+Compiling other languages	ほかの言語のデータを作っています
+Compiling item icons	アイテムの画像を作っています
+Compiling audio catalog	音の一覧を作っています
+Compiling actor assets	キャラクターのデータを作っています
+Compiling sound bank	効果音を作っています
+Compiling equipment assets	装備のデータを作っています
+Compiling UI textures	画面の画像を作っています
+Compiling particles	パーティクルを作っています
+Compiling block entities	特殊なブロックのデータを作っています
+Compiling weather textures	天気の画像を作っています
+Compiling starter skins	最初のスキンを作っています
+Compiling OreUI icons	メニューのアイコンを作っています
+Compiling Cinnangles {}	フォント（Cinnangles {}）を作っています
+Compiling Noto Sans	フォント（Noto Sans）を作っています
+Compiling {}	{}を作っています
+
+# エラー画面
+{} couldn't start	{}を起動できませんでした
+{} stopped	{}が停止しました
+{} crashed	{}が強制終了しました
+{} stopped unexpectedly while you were {}. A crash report was saved on this computer; nothing was sent anywhere.	{0}は、{1}に予期せず終了しました。レポートはこのパソコンに保存しました。どこにも送信していません。
+{} couldn't start. The error is below and a report was saved on this computer; nothing was sent anywhere.	{}を起動できませんでした。エラーの内容は下のとおりです。レポートはこのパソコンに保存しました。どこにも送信していません。
+{} stopped on an error while you were {}. The error is below and a report was saved on this computer; nothing was sent anywhere.	{0}は、{1}にエラーで停止しました。エラーの内容は下のとおりです。レポートはこのパソコンに保存しました。どこにも送信していません。
+What happened	起きたこと
+Where	場所
+Version	バージョン
+Session	セッション
+client.log, last {} lines	client.logの最後の{}行
+Last {} packets, newest last	最後の{}個の通信（下が最新）
+Saved to	保存先
+Show details	詳細を表示
+Hide details	詳細を隠す
+Copy failed	コピーできませんでした
+Join our Discord	Discordに参加
+The report is in {}	レポートの保存先: {}
+starting the game	ゲームの起動中
+in the menus	メニューの操作中
+joining {}	{}への参加中
+playing {}	{}でのプレイ中
+playing on {}	{}でのプレイ中
+playing in {}	{}でのプレイ中
+a server	サーバー
+a featured server	注目のサーバー
+a Realm	Realm
+a friend's world	フレンドのワールド
+an experience	エクスペリエンス
+a local world	自分のワールド
+a world	ワールド
+Before the game started	ゲームの起動前
+While the game was running	ゲームの実行中
+Thread {}, which stopped responding	応答しなくなったスレッド {}
+Unknown: no crash dump	不明（記録がありません）
+Not started yet	まだ始まっていません
+{} on thread {}	{0}（スレッド {1}）
+Panic: {}	内部エラー: {}
+Exited with code {} without a crash dump	終了コード {} で終了しました（記録なし）
+Ended without a crash dump: aborted or killed	中断または強制終了されました（記録なし）
+Native crash	プログラムの強制終了
+Not responding: the main thread finished no frame for {} s after frame {}	応答なし: フレーム{1}のあと{0}秒間、画面が更新されませんでした
+Select Yes to restart, No to open the report folder or Cancel to close.	「はい」で再起動、「いいえ」でレポートのフォルダーを開き、「キャンセル」で閉じます。
+
+# その他
+D-Pad	十字ボタン
+[Debug] Chunk borders: shown	[デバッグ] チャンクの境界: 表示
+[Debug] Chunk borders: hidden	[デバッグ] チャンクの境界: 非表示
+[Debug] {}	[デバッグ] {}
+Reloading all chunks	すべてのチャンクを読み込み直しています
+Cannot reload chunks: no world is loaded	チャンクを読み込み直せません: ワールドに入っていません
+Cleared chat	チャットを消しました
+Cinnabar: {} client part stopped {}. F9: disable server code	{0}のクライアント側の処理が停止しました（{1}）。F9: サーバーの処理を無効にする
+
+# 取りこぼし
+Create From Template	テンプレートから作成
+Create New World	新しいワールドを作成
+Dressing room	ドレッシングルーム
+Performance report	動作レポート
+Server widgets: {}	サーバーの表示: {}
+Renderer startup failed	描画の準備に失敗しました
+Bevy app exited after a fatal runtime error: {}	エラーで動作を続けられなくなりました: {}
+Bevy app exited after a fatal runtime error	エラーで動作を続けられなくなりました
+Namazu Client couldn't read this device's app details to confirm that Minecraft is installed.	この端末のアプリの情報を読み取れず、Minecraftが入っていることを確認できませんでした。
+Setup needs your consent, but no setup window, dialog or terminal could ask for it. Install zenity or kdialog, or start Cinnabar with {}=1 to accept the Minecraft EULA ({}).	準備を始めるには同意が必要ですが、確認の画面を出せませんでした。zenityかkdialogをインストールするか、{0}=1を指定して起動すると、MinecraftのEULA（{1}）に同意したことになります。
+Windows Preview	Windows プレビュー版
+Windows legacy	Windows 旧版
+Too many Minecraft profiles; import at most {} profiles from one install.	Minecraftのプロフィールが多すぎます。一度に読み込めるのは{}個までです。
+User pack folder exceeds the candidate limit	パックのフォルダーに入っている数が多すぎます
+Linked user-data roots are unsupported	リンクになっているデータのフォルダーには対応していません
+Invalid user-data path	データの場所が正しくありません
+Linked user-data files are unsupported	リンクになっているデータのファイルには対応していません
+User-data source is not a regular file	データが通常のファイルではありません
+User-data file exceeds its size limit	データのファイルが大きすぎます
+Import backup is invalid	読み込み前のバックアップが壊れています
+Import backup settings are invalid	読み込み前のバックアップの設定が壊れています
+This file holds {} and {}	このファイルの中身は{0}と{1}です
+This file holds {}	このファイルの中身は{}です
+Unastar updated to {}	Unastarを{}にアップデートしました
+Key A{#}	キー A{}
+Key B{#}	キー B{}
+Key C{#}	キー C{}
+Key D{#}	キー D{}
+Key E{#}	キー E{}
+Key F{#}	キー F{}

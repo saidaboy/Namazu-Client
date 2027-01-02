@@ -3,7 +3,10 @@ use std::{collections::HashMap, sync::Arc};
 
 use cosmetics::emotes::Item;
 use json_ui::{DataSource, HitKind, InputMode, Scalar, ViewState};
-use launcher::menu::settings_options::{EMOTE_SLOT_COUNT, SettingsOptions, key_name};
+use launcher::{
+    menu::settings_options::{EMOTE_SLOT_COUNT, SettingsOptions, key_name},
+    words::say,
+};
 use semantic_input::PhysicalControl;
 use ui::{FONT_DESIGN_PIXEL_TEXELS, IconRef, UiPoint};
 use ui_engine::cached_screen::CachedScreen;
@@ -127,7 +130,7 @@ impl EmoteScreen {
             ) {
                 Some(Arc::<str>::from(instructions.as_str()))
             } else if key == "emotes.change_emotes" && input.catalog_page.is_some() {
-                Some(Arc::<str>::from("Next page"))
+                Some(Arc::<str>::from(say("Next page")))
             } else {
                 translate(key)
             }
@@ -218,21 +221,20 @@ pub fn instructions(
             InputMode::Gamepad => "RB: more",
             InputMode::Touch => "Next page",
         };
-        format!("Choose ({}/{}). {next}", page + 1, count)
+        say(format!("Choose ({}/{}). {next}", page + 1, count))
     } else if equipping {
-        "Choose a wheel slot".to_owned()
+        say("Choose a wheel slot")
     } else {
-        match mode {
+        say(match mode {
             InputMode::Mouse => "1–4: play. C: catalog",
             InputMode::Gamepad => {
                 let button = |code| {
                     key_name(settings.swap_gamepad_control(PhysicalControl::GamepadButton(code)))
                 };
-                return format!("D-pad/{}: play. {}: catalog", button(0), button(2));
+                return say(format!("D-pad/{}: play. {}: catalog", button(0), button(2)));
             }
             InputMode::Touch => "Tap an emote or Change Emotes",
-        }
-        .to_owned()
+        })
     }
 }
 
@@ -281,11 +283,11 @@ fn emote_data(
     if let Some((page, count)) = state.catalog_page {
         data.set_global(
             "#emote_screen_instructions",
-            Scalar::Text(format!(
+            Scalar::Text(say(format!(
                 "Choose an emote ({}/{}). Tab / RB: next page",
                 page + 1,
                 count
-            )),
+            ))),
         );
     }
     data.set_control_values(

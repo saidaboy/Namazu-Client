@@ -52,6 +52,7 @@ pub(super) fn apply_clock_update(
                 return;
             }
             apply_state(clock, state, elapsed_seconds);
+            clock.record_sync(state.time, elapsed_seconds);
             clock.last_update_sequence = Some(sequence);
         }
     }

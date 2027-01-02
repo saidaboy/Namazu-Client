@@ -74,9 +74,33 @@ pub struct WorldClock {
     ignored_clock_records: u64,
     last_diagnostic_seconds: Option<f64>,
     last_update_sequence: Option<u64>,
+    last_sync: Option<TimeSync>,
+}
+
+/// The latest time the server itself sent.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TimeSync {
+    /// Counts the session's time packets.
+    pub number: u64,
+    pub ticks: i32,
+    pub received_seconds: f64,
 }
 
 impl WorldClock {
+    /// Returns the latest time packet, even one that repeated the local clock.
+    #[must_use]
+    pub const fn last_sync(self) -> Option<TimeSync> {
+        self.last_sync
+    }
+
+    fn record_sync(&mut self, ticks: i32, elapsed_seconds: f64) {
+        self.last_sync = Some(TimeSync {
+            number: self.last_sync.map_or(0, |last| last.number + 1),
+            ticks,
+            received_seconds: finite_nonnegative(elapsed_seconds),
+        });
+    }
+
     /// Returns a frozen rendering copy without changing the server clock or session identity.
     #[must_use]
     pub fn with_visual_time(self, ticks: u32) -> Self {
@@ -197,6 +221,7 @@ pub fn replace_session(
         ignored_clock_records: 0,
         last_diagnostic_seconds: None,
         last_update_sequence: None,
+        last_sync: None,
     };
     *weather = WeatherState {
         session_generation,
@@ -230,6 +255,7 @@ pub fn apply_environment_control(
     match control {
         CommittedControlEvent::SetTime { sequence, update } => {
             world_clocks::apply_legacy_time(clock, update.time, elapsed_seconds);
+            clock.record_sync(update.time, elapsed_seconds);
             clock.last_update_sequence = Some(sequence);
             world_clocks::trace_clock(clock, "SetTime", elapsed_seconds);
             true

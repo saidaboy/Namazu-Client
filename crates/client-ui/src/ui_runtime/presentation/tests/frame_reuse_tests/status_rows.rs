@@ -7,7 +7,13 @@ use crate::ui_runtime::{
 
 /// A settled HUD in `mode` with `health` half hearts, on a game tick's first millisecond.
 fn settled(mode: PlayerGameMode, health: u16) -> Harness {
-    let mut harness = Harness::new(fixture_presentation, FrameReuse::Skip).unwrap();
+    let vanilla = || {
+        let mut presentation = fixture_presentation()?;
+        // The Namazu effect list counts seconds instead of blinking.
+        presentation.hide_namazu();
+        Some(presentation)
+    };
+    let mut harness = Harness::new(vanilla, FrameReuse::Skip).unwrap();
     let at = harness.now;
     harness.change(|player, runtime| {
         player.facts.publish_player_game_mode(mode);

@@ -258,8 +258,8 @@ fn passive_clients_keep_mod_checks_without_app_update_controls() {
         }
     }));
     for setting in [SettingId::ModUpdateChecks, SettingId::ModAutoUpdate] {
-        assert!(hits.iter().any(|(action, _)| matches!(action,
-            MenuAction::SettingsOption(index, 0)
+        assert!(!hits.iter().any(|(action, _)| matches!(action,
+            MenuAction::SettingsOption(index, _)
                 if usize::from(*index) == setting.index()
         )));
     }

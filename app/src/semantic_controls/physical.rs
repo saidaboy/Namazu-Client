@@ -267,6 +267,10 @@ fn mouse_codes<'a>(buttons: impl Iterator<Item = &'a MouseButton>) -> Vec<u8> {
     codes
 }
 
+/// The triggers' codes in [`super::ReservedControls`]; the game reads them as axes.
+pub(crate) const LEFT_TRIGGER_CODE: u8 = 15;
+pub(crate) const RIGHT_TRIGGER_CODE: u8 = 16;
+
 /// Samples every device present now, even when another device supplied the previous frame.
 fn translate_device_frame(
     inputs: SemanticPhysicalInputs,
@@ -282,7 +286,7 @@ fn translate_device_frame(
         mut touch_targets,
         focus,
         driven,
-        reserved: _,
+        reserved,
         effective_mode,
         platform_buttons: _,
         settings: _,
@@ -351,6 +355,12 @@ fn translate_device_frame(
     let bounded_gamepads = select_lowest_by_key(gamepads.iter(), MAX_CONTROLLERS, |(entity, _)| {
         u64::from(entity.index().index())
     });
+    let withheld = reserved.as_ref().map_or(&[][..], |reserved| &reserved.pads);
+    let free = |code: &u8| !withheld.contains(&u16::from(*code));
+    let trigger = |gamepad: &Gamepad, code: u8, button| {
+        let pull = gamepad.get(button).filter(|_| free(&code));
+        pull.unwrap_or(0.0)
+    };
     let mut controllers = Vec::with_capacity(bounded_gamepads.samples.len());
     for (entity, gamepad) in bounded_gamepads.samples {
         controllers.push(ControllerFrame {
@@ -361,20 +371,25 @@ fn translate_device_frame(
                 gamepad.get(GamepadAxis::LeftStickY).unwrap_or(0.0),
                 gamepad.get(GamepadAxis::RightStickX).unwrap_or(0.0),
                 gamepad.get(GamepadAxis::RightStickY).unwrap_or(0.0),
-                gamepad.get(GamepadButton::LeftTrigger2).unwrap_or(0.0),
-                gamepad.get(GamepadButton::RightTrigger2).unwrap_or(0.0),
+                trigger(gamepad, LEFT_TRIGGER_CODE, GamepadButton::LeftTrigger2),
+                trigger(gamepad, RIGHT_TRIGGER_CODE, GamepadButton::RightTrigger2),
                 0.0,
                 0.0,
             ],
-            buttons: gamepad_button_codes(gamepad),
+            buttons: gamepad_button_codes(gamepad)
+                .into_iter()
+                .filter(free)
+                .collect(),
             button_edges: ButtonEdges {
                 pressed: TRANSLATED_GAMEPAD_BUTTONS
                     .iter()
                     .filter_map(|(code, button)| gamepad.just_pressed(*button).then_some(*code))
+                    .filter(free)
                     .collect(),
                 released: TRANSLATED_GAMEPAD_BUTTONS
                     .iter()
                     .filter_map(|(code, button)| gamepad.just_released(*button).then_some(*code))
+                    .filter(free)
                     .collect(),
             },
         });

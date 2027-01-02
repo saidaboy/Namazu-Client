@@ -1,5 +1,6 @@
 use super::super::publish::namazu::{
-    NamazuCapture, PreviewStack, SHULKER_SLOTS, ShulkerPreview, WornItem,
+    EffectLine, NamazuCapture, PreviewStack, SHULKER_SLOTS, ShulkerPreview, WornItem, roman,
+    time_left,
 };
 use super::config::{
     ArmorConfig, ArmorSlots, DurabilityDisplay, Placement, SCALE_RANGE, ZOOM_RANGE,
@@ -236,6 +237,151 @@ fn the_editor_moves_and_resizes_an_element() {
         presentation.namazu().config().layout,
         NamazuConfig::default().layout
     );
+}
+
+/// A drag that begins on the element under the pointer, held over several samples.
+#[test]
+fn the_editor_follows_a_held_drag() {
+    let mut presentation = presentation();
+    presentation.show_namazu(NamazuScreen::Editor);
+    draw(&mut presentation, "namazu-editor-drag");
+    let before = presentation.namazu().area(Element::Totem).unwrap();
+    let grab = [before[0] + 2.0, before[1] + 2.0];
+    presentation.namazu_pointer(Some(grab), true, true);
+    for step in 1..=10 {
+        let point = [grab[0] - 3.0 * step as f32, grab[1] - 5.0 * step as f32];
+        presentation.namazu_pointer(Some(point), false, true);
+        draw(&mut presentation, "namazu-editor-dragging");
+    }
+    presentation.namazu_pointer(None, false, false);
+    draw(&mut presentation, "namazu-editor-dragged");
+    let after = presentation.namazu().area(Element::Totem).unwrap();
+    assert!(
+        (after[0] - (before[0] - 30.0)).abs() <= 2.0,
+        "{before:?} {after:?}"
+    );
+    assert!(
+        (after[1] - (before[1] - 50.0)).abs() <= 2.0,
+        "{before:?} {after:?}"
+    );
+}
+
+/// No default hides another, and where elements do overlap the smaller one is grabbed.
+#[test]
+fn every_default_element_can_be_dragged() {
+    let mut presentation = presentation();
+    presentation.show_namazu(NamazuScreen::Editor);
+    draw(&mut presentation, "namazu-editor-every");
+    for element in Element::ALL {
+        let Some(area) = presentation.namazu().area(element) else {
+            continue;
+        };
+        let grab = [area[0] + 2.0, area[1] + 2.0];
+        presentation.namazu_pointer(Some(grab), true, true);
+        assert_eq!(presentation.namazu().selected, Some(element));
+        presentation.namazu_pointer(None, false, false);
+    }
+}
+
+#[test]
+fn the_middle_button_lists_the_modules_and_leads_back() {
+    let mut presentation = presentation();
+    presentation.show_namazu(NamazuScreen::Editor);
+    draw(&mut presentation, "namazu-editor-modules");
+    let middle = control(&presentation, Hit::OpenModules);
+    let [width, height] = presentation.namazu().viewport;
+    assert!((middle[0] - width / 2.0).abs() < 0.5 && (middle[1] - height / 2.0).abs() < 0.5);
+    click(&mut presentation, Hit::OpenModules);
+    assert_eq!(presentation.namazu().screen(), NamazuScreen::Settings);
+    draw(&mut presentation, "namazu-modules");
+    for feature in Feature::ALL {
+        let on = presentation.namazu().config().enabled(feature);
+        click(&mut presentation, Hit::Toggle(feature));
+        assert_eq!(presentation.namazu().config().enabled(feature), !on);
+        draw(&mut presentation, "namazu-modules-toggled");
+    }
+    click(&mut presentation, Hit::OpenEditor);
+    assert_eq!(presentation.namazu().screen(), NamazuScreen::Editor);
+    assert!(presentation.mod_ui().personal_modal_open());
+}
+
+#[test]
+fn a_bind_waits_for_one_press() {
+    let mut presentation = presentation();
+    presentation.show_namazu(NamazuScreen::Settings);
+    draw(&mut presentation, "namazu-bind");
+    click(&mut presentation, Hit::Select(Feature::Zoom));
+    draw(&mut presentation, "namazu-bind-zoom");
+    click(&mut presentation, Hit::Capture(BindSlot::Key));
+    assert_eq!(presentation.namazu().capturing(), Some(BindSlot::Key));
+    draw(&mut presentation, "namazu-bind-waiting");
+    presentation.namazu_mut().bind_key(KeyBind::Mouse(4));
+    assert_eq!(presentation.namazu().capturing(), None);
+    let saved = presentation.namazu_mut().take_unsaved().unwrap();
+    assert_eq!(saved.zoom.key, Some(KeyBind::Mouse(4)));
+    draw(&mut presentation, "namazu-bind-done");
+    click(&mut presentation, Hit::Capture(BindSlot::Pad));
+    presentation.namazu_mut().bind_pad(PadBind(15));
+    draw(&mut presentation, "namazu-bind-pad");
+    click(&mut presentation, Hit::ClearBind(BindSlot::Key));
+    let zoom = presentation.namazu().config().zoom;
+    assert_eq!((zoom.key, zoom.pad), (None, Some(PadBind(15))));
+    let config = *presentation.namazu().config();
+    assert_eq!(NamazuConfig::from_json(&config.to_json()), Some(config));
+}
+
+#[test]
+fn a_bind_saved_by_the_first_version_still_works() {
+    let config = NamazuConfig::from_json(r#"{"zoom":{"key":"z","factor":3.0}}"#).unwrap();
+    assert_eq!(config.zoom.key, Some(KeyBind::Key(0x1d)));
+    assert_eq!(config.zoom.key.unwrap().label(), "Z");
+    assert_eq!(config.zoom.factor, 3.0);
+}
+
+#[test]
+fn effects_state_their_level_and_time_left() {
+    assert_eq!(time_left(20 * 118), "01:58");
+    assert_eq!(time_left(41), "00:03");
+    assert_eq!(time_left(20 * 60 * 100), "100:00");
+    let levels = [1, 2, 4, 5, 9, 14, 40].map(roman);
+    assert_eq!(levels, ["I", "II", "IV", "V", "IX", "XIV", "XL"]);
+}
+
+#[test]
+fn effects_and_the_inventory_draw_where_the_layout_puts_them() {
+    let mut presentation = presentation();
+    presentation.hud.hud_frame.namazu.effects = vec![
+        EffectLine {
+            name: "暗視".into(),
+            time: "∞".into(),
+            icon: Some(assets::HudTextureRole::EffectIconNightVision),
+        },
+        EffectLine {
+            name: "衝撃吸収".into(),
+            time: "01:58".into(),
+            icon: Some(assets::HudTextureRole::EffectIconAbsorption),
+        },
+    ];
+    let mut slots = vec![None; 27];
+    slots[3] = Some(PreviewStack {
+        icon: None,
+        count: 12,
+        durability: None,
+    });
+    presentation.hud.hud_frame.namazu.carried = Some(slots.into());
+    draw(&mut presentation, "namazu-hud");
+    let [width, height] = presentation.namazu().viewport;
+    let effects = presentation.namazu().area(Element::Effects).unwrap();
+    assert!((effects[0] + effects[2] - (width - 3.0)).abs() < 1.0);
+    assert!(effects[1] < 10.0 && effects[3] > 40.0);
+    let carried = presentation.namazu().area(Element::Inventory).unwrap();
+    assert!((carried[1] + carried[3] - (height - 46.0)).abs() < 1.0);
+    // Nothing is drawn for a player without either.
+    presentation.hud.hud_frame.namazu.effects.clear();
+    presentation.hud.hud_frame.namazu.carried = Some(vec![None; 27].into());
+    draw(&mut presentation, "namazu-hud-bare");
+    assert_eq!(presentation.namazu().area(Element::Effects), None);
+    assert_eq!(presentation.namazu().area(Element::Inventory), None);
 }
 
 #[test]

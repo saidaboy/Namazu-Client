@@ -105,6 +105,7 @@ fn emote_source_readiness_rebuilds_static_crop_coordinates() {
     runtime.emotes_mut().open();
     let mut presentation = crate::test_support::mini_engine_presentation();
     presentation.gui_scale_preference = Some(1);
+    presentation.hide_namazu();
     let build = |presentation: &mut crate::ui_runtime::presentation::UiPresentationRuntime| {
         presentation
             .build(
@@ -155,6 +156,7 @@ fn inventory_source_readiness_rebuilds_static_crop_coordinates() {
     runtime.toggle_inventory(&mut player, None);
     let mut presentation = crate::test_support::mini_engine_presentation();
     presentation.gui_scale_preference = Some(1);
+    presentation.hide_namazu();
     let build = |presentation: &mut crate::ui_runtime::presentation::UiPresentationRuntime| {
         presentation
             .build(
@@ -206,6 +208,7 @@ fn archive_source_readiness_rebuilds_static_crop_coordinates() {
     runtime.set_server_ui(Some(Arc::new(pack)));
     let mut presentation = crate::test_support::mini_engine_presentation();
     presentation.gui_scale_preference = Some(1);
+    presentation.hide_namazu();
     draw(&mut presentation, &runtime, 0);
     test_time::eventually("source metadata restores its authored static crop", || {
         snapshot::rasterize(&draw(&mut presentation, &runtime, 0))
@@ -223,6 +226,7 @@ fn large_authored_uv_sheet_publishes_native_frame_pixels_and_loops() {
     runtime.set_server_ui(Some(Arc::new(pack.clone())));
     let mut presentation = crate::test_support::mini_engine_presentation();
     presentation.gui_scale_preference = Some(1);
+    presentation.hide_namazu();
     test_time::eventually("native pixels of a large authored animation sheet", || {
         snapshot::rasterize(&draw(&mut presentation, &runtime, 0))
             .get_pixel(48, 48)

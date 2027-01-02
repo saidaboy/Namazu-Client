@@ -9,7 +9,8 @@ use serde_json::Value;
 
 use launcher::menu::settings_sections::SETTINGS_SECTIONS;
 use launcher::menu::{MenuAction, MenuScreen, MenuView, flow::MenuFlow};
-use ui_engine::engine::screen::{Translate, translated};
+use launcher::words::say;
+use ui_engine::engine::screen::Translate;
 
 /// The retail desktop context for this build's platform. It is built once; clones share its
 /// variables, so screens built over it compare their contexts by pointer.
@@ -24,6 +25,11 @@ pub struct MenuScreenData {
     pub reference: &'static str,
     pub context: Context,
     pub data: DataSource,
+}
+
+/// The game catalog's wording for `key`, or `fallback` in this client's own.
+pub(super) fn translated(translate: Translate<'_>, key: &str, fallback: &str) -> String {
+    ui_engine::engine::screen::translated(translate, key, &say(fallback))
 }
 
 pub(super) fn text(value: impl Into<String>) -> Scalar {
@@ -108,7 +114,7 @@ fn disconnect(data: &mut DataSource, translate: Translate<'_>, error: &str) {
     );
     let body = match words.body {
         DisconnectBody::Key(key) => translated(translate, key, body_fallback(key)),
-        DisconnectBody::Server(message) => message,
+        DisconnectBody::Server(message) => say(message),
     };
     data.set_global("#disconnect_text", text(body));
 }
@@ -152,14 +158,14 @@ fn local_world_progress(
                 "progressScreen.title.connectingLocal",
                 "Starting World",
             ),
-            stage.title().to_owned(),
+            say(stage.title()),
         ),
     };
     data.set_global("#title_text", text(title));
     let detail = match progress.stage {
         Stage::StartingServer | Stage::Connecting => message,
         _ if progress.detail.is_empty() => message,
-        _ => format!("{message}\n{}", progress.detail),
+        _ => format!("{message}\n{}", say(&progress.detail)),
     };
     data.set_global("#progress_text", text(detail));
     match progress.fraction {

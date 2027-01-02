@@ -1,7 +1,9 @@
 //! Registers the menu shell at the shared frame boundaries.
 use crate::input_activity::{RawInputReaders, menu_input_due, raw_input_activity};
 use crate::{fullscreen, menu, settings_runtime};
-use bevy::prelude::{App, IntoScheduleConfigs, Last, Plugin, Startup, Update};
+use bevy::prelude::{
+    App, IntoScheduleConfigs, Last, Messages, Plugin, PreUpdate, Startup, Update, resource_exists,
+};
 use client_state::{ClientFrameSet, ShellFrameSet};
 
 /// Owns menu input, desktop settings and screen-focus publication.
@@ -16,6 +18,13 @@ impl Plugin for ClientShellPlugin {
             .add_plugins(crate::local_worlds::LocalWorldsPlugin)
             .configure_sets(Update, RawInputReaders.run_if(raw_input_activity))
             .add_systems(Startup, settings_runtime::initialize_render_distance)
+            .add_systems(
+                PreUpdate,
+                crate::platform_text::composition::route_composition
+                    .in_set(crate::platform_text::CompositionRouting)
+                    .before(bevy::window::WindowEventSystems)
+                    .run_if(resource_exists::<Messages<bevy::window::WindowEvent>>),
+            )
             .add_systems(
                 Last,
                 (

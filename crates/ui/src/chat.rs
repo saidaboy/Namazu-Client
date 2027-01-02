@@ -140,6 +140,16 @@ impl ChatEditor {
         Ok(())
     }
 
+    /// A copy that shows `preedit`, text an input method is still composing, selected at the caret.
+    pub fn composing(&self, preedit: &str) -> Self {
+        let mut shown = self.clone();
+        shown.maximum_bytes = MAX_TEXT_EDITOR_BYTES;
+        if !preedit.is_empty() && shown.insert(preedit).is_ok() {
+            shown.selection_anchor = Some(shown.cursor.saturating_sub(preedit.len()));
+        }
+        shown
+    }
+
     /// [`Self::insert`] for text that includes a suggestion.
     pub fn insert_completion(&mut self, value: &str) -> Result<(), ChatEditorError> {
         self.insert(value)?;

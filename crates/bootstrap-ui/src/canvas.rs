@@ -249,6 +249,11 @@ impl Text {
 
     /// The advance width of `text` on one line at `px`.
     pub fn width(&mut self, text: &str, px: f32) -> f32 {
+        self.measure(&launcher::words::shown(text), px)
+    }
+
+    /// The advance width of exactly `text`.
+    fn measure(&mut self, text: &str, px: f32) -> f32 {
         text.chars()
             .map(|c| self.glyph(c, px).0.advance_width)
             .sum()
@@ -256,17 +261,23 @@ impl Text {
 
     /// Greedy word wrap of each `\n`-separated paragraph to `max_width`.
     pub fn wrap(&mut self, text: &str, px: f32, max_width: f32) -> Vec<String> {
-        wrap(text, max_width, |s| self.width(s, px))
+        wrap(&launcher::words::shown(text), max_width, |s| {
+            self.measure(s, px)
+        })
     }
 
     /// Fits `text` to `max_width` by replacing its middle with an ellipsis, keeping both ends.
     pub fn truncate_middle(&mut self, text: &str, px: f32, max_width: f32) -> String {
-        truncate(text, max_width, true, |s| self.width(s, px))
+        truncate(&launcher::words::shown(text), max_width, true, |s| {
+            self.measure(s, px)
+        })
     }
 
     /// Fits `text` to `max_width` by ending it with an ellipsis.
     pub fn truncate_end(&mut self, text: &str, px: f32, max_width: f32) -> String {
-        truncate(text, max_width, false, |s| self.width(s, px))
+        truncate(&launcher::words::shown(text), max_width, false, |s| {
+            self.measure(s, px)
+        })
     }
 
     /// Draws `text` with its top-left at (`x`, `top`).
@@ -285,7 +296,7 @@ impl Text {
             .map_or(px, |metrics| metrics.ascent);
         let baseline = (top + ascent).round() as i64;
         let mut pen = x;
-        for c in text.chars() {
+        for c in launcher::words::shown(text).chars() {
             let (metrics, bitmap) = self.glyph(c, px);
             let left = (pen + metrics.xmin as f32).round() as i64;
             let glyph_top = baseline - i64::from(metrics.ymin) - metrics.height as i64;
@@ -305,17 +316,47 @@ impl Text {
     }
 }
 
+/// Whether a line may break on either side of `c`, as between Japanese characters.
+fn breaks_anywhere(c: char) -> bool {
+    matches!(c, '\u{3000}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{ff00}'..='\u{ffef}')
+}
+
+/// Splits `word` where a line may break inside it, keeping closing marks on the line before.
+fn segments(word: &str) -> Vec<&str> {
+    const CLOSING: &str = "、。，．・：；？！）」』】ーぁぃぅぇぉっゃゅょァィゥェォッャュョ";
+    const OPENING: &str = "（「『【";
+    let mut segments = Vec::new();
+    let mut start = 0;
+    let mut previous: Option<char> = None;
+    for (index, c) in word.char_indices() {
+        if let Some(before) = previous
+            && (breaks_anywhere(c) || breaks_anywhere(before))
+            && !CLOSING.contains(c)
+            && !OPENING.contains(before)
+        {
+            segments.push(&word[start..index]);
+            start = index;
+        }
+        previous = Some(c);
+    }
+    segments.push(&word[start..]);
+    segments
+}
+
 /// Word wrap by `width`; words wider than a line break between characters, so paths wrap too.
 fn wrap(text: &str, max_width: f32, mut width: impl FnMut(&str) -> f32) -> Vec<String> {
     let mut lines = Vec::new();
     for paragraph in text.split('\n') {
         let mut line = String::new();
-        for word in paragraph.split_whitespace() {
-            let candidate = if line.is_empty() {
-                word.to_owned()
-            } else {
-                format!("{line} {word}")
-            };
+        let pieces = paragraph.split_whitespace().flat_map(|word| {
+            segments(word)
+                .into_iter()
+                .enumerate()
+                .map(|(index, segment)| (index == 0, segment))
+        });
+        for (spaced, word) in pieces {
+            let space = if spaced && !line.is_empty() { " " } else { "" };
+            let candidate = format!("{line}{space}{word}");
             if width(&candidate) <= max_width {
                 line = candidate;
                 continue;
@@ -444,6 +485,10 @@ mod tests {
             ["see", "/a/lon", "g/path", "ok"]
         );
         assert_eq!(wrap("one\n\ntwo", 9.0, width), ["one", "", "two"]);
+        assert_eq!(
+            wrap("準備中です。 続ける", 5.0, width),
+            ["準備中で", "す。 続け", "る"]
+        );
     }
 
     #[test]

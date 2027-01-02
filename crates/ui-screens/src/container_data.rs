@@ -199,7 +199,10 @@ fn anvil_cost(source: &dyn ContainerSource, data: &mut DataSource) {
         if cost.too_expensive {
             source
                 .translation("container.repair.expensive")
-                .map_or_else(|| "Too Expensive!".to_owned(), |text| text.to_string())
+                .map_or_else(
+                    || launcher::words::say("Too Expensive!"),
+                    |text| text.to_string(),
+                )
         } else {
             let levels = cost.levels.to_string();
             source

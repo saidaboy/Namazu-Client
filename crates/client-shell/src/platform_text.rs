@@ -2,7 +2,11 @@
 
 use std::collections::HashSet;
 
-use bevy::{ecs::system::NonSendMarker, prelude::*, winit::WINIT_WINDOWS};
+pub(crate) mod composition;
+
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+use bevy::winit::WINIT_WINDOWS;
+use bevy::{ecs::system::NonSendMarker, prelude::*};
 #[cfg(any(target_os = "android", test))]
 use ui::DpiScale;
 #[cfg(any(target_os = "android", target_os = "ios", test))]
@@ -25,6 +29,10 @@ impl KeyboardRequests {
     }
 }
 
+/// Rewrites input method events after every native source has queued its own.
+#[derive(SystemSet, Clone, Debug, PartialEq, Eq, Hash)]
+pub struct CompositionRouting;
+
 /// Delivers activation requests independently of Bevy's cached enabled flag.
 pub(crate) fn show_keyboard_requests(
     mut requests: ResMut<KeyboardRequests>,
@@ -36,6 +44,11 @@ pub(crate) fn show_keyboard_requests(
             .get(entity)
             .is_ok_and(|window| window.focused && window.ime_enabled)
         {
+            #[cfg(target_os = "android")]
+            crate::mobile_input::android::show_text_input();
+            #[cfg(target_os = "ios")]
+            crate::mobile_input::ios::text::show_text_input();
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             WINIT_WINDOWS.with_borrow(|native| {
                 if let Some(window) = native.get_window(entity) {
                     window.set_ime_allowed(true);

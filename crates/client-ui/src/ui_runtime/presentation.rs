@@ -25,6 +25,7 @@ mod frame;
 pub mod frame_clock;
 pub mod gui_models;
 pub use gui_models::{GuiModelPreparation, PreparedGuiModels};
+mod composition;
 pub mod gui_scale_settings;
 pub mod hud_layout;
 pub mod inventory_pointer;
@@ -165,6 +166,8 @@ pub struct UiPresentationRuntime {
     gui_models: gui_models::GuiModels,
     /// The Namazu HUD, its settings and its screens.
     namazu: namazu::NamazuState,
+    /// Text an input method is still composing.
+    composition: composition::Composition,
     hands: HandIcons,
     menu: MenuPresentation,
     time: SceneTime,

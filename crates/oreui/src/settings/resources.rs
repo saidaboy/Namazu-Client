@@ -422,15 +422,6 @@ pub(super) fn card(
     sized_card(content, face, 7.2, body)
 }
 
-/// Draws a shorter library header with every control inside its disclosure.
-pub(super) fn compact_card(
-    content: &mut Content<'_, '_>,
-    face: Face<'_>,
-    body: impl FnOnce(&mut Content<'_, '_>) -> Result<(), PaintError>,
-) -> Result<(), PaintError> {
-    sized_card(content, face, 6.0, body)
-}
-
 /// Shares card artwork and disclosure behavior at the requested header height.
 fn sized_card(
     content: &mut Content<'_, '_>,

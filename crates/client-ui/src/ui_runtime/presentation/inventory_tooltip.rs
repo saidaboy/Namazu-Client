@@ -117,7 +117,10 @@ pub(super) fn enchantment_name(runtime: &UiRuntime, id: i16, level: u8) -> Strin
     let label = enchantment
         .map(|enchantment| enchantment.lang_key)
         .and_then(|key| runtime.translation(key))
-        .map_or_else(|| format!("Enchantment {id}"), |text| text.to_string());
+        .map_or_else(
+            || launcher::words::say(format!("Enchantment {id}")),
+            |text| text.to_string(),
+        );
     if level == 1 && enchantment.is_some_and(|e| e.max_level == 1) {
         return label;
     }
@@ -239,7 +242,7 @@ pub(super) fn tooltip_lines_with(
     let mut lines = vec![
         name_line(runtime, identifier, stack.metadata, stated_name, display).unwrap_or_else(|| {
             TooltipLine {
-                text: "Unknown Item".to_owned(),
+                text: launcher::words::say("Unknown Item"),
                 color: NAME_COLOR,
             }
         }),

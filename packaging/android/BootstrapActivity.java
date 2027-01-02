@@ -43,6 +43,7 @@ public final class BootstrapActivity extends Activity {
 
     /** Stays out of immersive mode, whose first-use system notice would cover the setup prompts. */
     @Override protected void onCreate(Bundle state) {
+        Words.announce();
         super.onCreate(state);
         if (Build.VERSION.SDK_INT >= 28) {
             android.view.WindowManager.LayoutParams attributes = getWindow().getAttributes();
@@ -127,10 +128,10 @@ public final class BootstrapActivity extends Activity {
         pendingAnswer = answer;
         runOnUiThread(() -> {
             if (isFinishing() || isDestroyed()) { answer.countDown(); return; }
-            screen.prompt(title, body, "Accept and download", () -> {
+            screen.prompt(title, body, Words.of("Accept and download", "同意してダウンロード"), () -> {
                 accepted.set(true);
                 answer.countDown();
-            }, "Cancel", answer::countDown);
+            }, Words.of("Cancel", "キャンセル"), answer::countDown);
         });
         answer.await();
         return accepted.get();
@@ -185,7 +186,9 @@ public final class BootstrapActivity extends Activity {
         } else if (error.isEmpty()) {
             finish();
         } else {
-            screen.prompt("@PRODUCT_NAME@ setup failed", error, "Retry", this::start, "Close", this::finish);
+            screen.prompt(Words.of("@PRODUCT_NAME@ setup failed", "@PRODUCT_NAME@の準備に失敗しました"),
+                    error, Words.of("Retry", "再試行"), this::start,
+                    Words.of("Close", "閉じる"), this::finish);
         }
     }
 

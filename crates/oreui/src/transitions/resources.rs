@@ -2,7 +2,6 @@
 
 use super::super::motion::{Surface, Tween};
 use launcher::global_resources::Snapshot;
-use launcher::mods::InstalledMod;
 use resource_pack::InstalledPack;
 
 const REVEAL_SECONDS: f64 = 0.160;
@@ -32,20 +31,6 @@ impl CardItem for InstalledPack {
 
     fn surface(&self, active: bool) -> Surface {
         Surface::ResourcePack(self.id.as_u128(), active)
-    }
-}
-
-impl CardItem for InstalledMod {
-    fn same(&self, other: &Self) -> bool {
-        self.id == other.id
-    }
-
-    fn changed(&self, other: &Self) -> bool {
-        self != other
-    }
-
-    fn surface(&self, active: bool) -> Surface {
-        Surface::Mod(self.id, active)
     }
 }
 
@@ -84,8 +69,6 @@ pub(in super::super) struct Cards<T> {
 
 /// Global resource pack cards.
 pub(in super::super) type Resources = Cards<InstalledPack>;
-/// Settings Mods tab cards.
-pub(in super::super) type Mods = Cards<InstalledMod>;
 
 impl<T> Default for Cards<T> {
     fn default() -> Self {

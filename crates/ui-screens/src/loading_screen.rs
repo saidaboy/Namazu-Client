@@ -95,7 +95,7 @@ pub fn paint(
         .unwrap_or(LOADING_SCREEN);
     let translate = frame.translate;
     let text = |key: &str, fallback: &str| {
-        translate(key).map_or_else(|| fallback.to_owned(), |text| text.to_string())
+        translate(key).map_or_else(|| launcher::words::say(fallback), |text| text.to_string())
     };
     let mut data = DataSource::new();
     data.set_strict(true);

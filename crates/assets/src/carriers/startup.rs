@@ -161,7 +161,7 @@ pub use lang_carrier::{
     LANG_ASSETS_COMPILE_COMMAND, LoadedLangAssets, lang_asset_path, lang_assets_rebuild_command,
     require_lang_assets,
 };
-pub use lang_carrier::{active_language, load_optional_language};
+pub use lang_carrier::{active_language, load_optional_language, set_host_language};
 
 impl LoadedFontAssets {
     #[must_use]

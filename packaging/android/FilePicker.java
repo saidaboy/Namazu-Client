@@ -157,14 +157,15 @@ public final class FilePicker {
             long maxBytes) throws IOException {
         try (InputStream input = resolver.openInputStream(uri);
              OutputStream output = new FileOutputStream(target)) {
-            if (input == null) throw new IOException("Could not open " + name);
+            if (input == null) throw new IOException(Words.of("Could not open " + name, name + "を開けませんでした"));
             byte[] buffer = new byte[64 * 1024];
             long copied = 0;
             for (int count; (count = input.read(buffer)) != -1; ) {
                 copied += count;
                 if (maxBytes >= 0 && copied > maxBytes) {
-                    throw new IOException(name + " is larger than the " + size(maxBytes)
-                            + " import limit");
+                    throw new IOException(Words.of(
+                            name + " is larger than the " + size(maxBytes) + " import limit",
+                            name + "は読み込める大きさ（" + size(maxBytes) + "）を超えています"));
                 }
                 output.write(buffer, 0, count);
             }

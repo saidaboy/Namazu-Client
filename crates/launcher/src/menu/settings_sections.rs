@@ -66,7 +66,7 @@ sections! {
     Sound => "sound_forced_index", 23, Some("options.sounds.title"), Some("menu.audio.tab.title"), Some(SettingsGroup::Audio);
     Appearance => "cinnabar_appearance_index", 49, Some("Appearance"), Some("Appearance"), None;
     GlobalTexturePack => "global_texture_pack_forced_index", 24, Some("menu.globalpacks"), Some("menu.globalpacks"), None;
-    Mods => "cinnabar_mods_index", 44, Some("Mods"), Some("Mods"), None;
+    Mods => "cinnabar_mods_index", 44, None, None, None;
     Chat => "cinnabar_chat_index", 47, Some("Chat"), Some("Chat"), Some(SettingsGroup::Chat);
     Discord => "cinnabar_discord_index", 48, Some("Discord"), Some("Discord"), Some(SettingsGroup::Discord);
     Account => "account_forced_index", 19, Some("options.accountTitle"), Some("menu.account.tab.title"), None;

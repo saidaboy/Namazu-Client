@@ -1,4 +1,4 @@
-//! App and mod update preferences share a settings tab with app worker status.
+//! App update preferences share a settings tab with app worker status.
 
 use super::{Content, services};
 use launcher::menu::{
@@ -8,15 +8,10 @@ use launcher::menu::{
 };
 use ui_engine::engine::screen::PaintError;
 
-/// Groups app update controls and independently available mod update preferences.
+/// Draws the app update controls.
 pub(super) fn draw(content: &mut Content<'_, '_>) -> Result<(), PaintError> {
     content.heading("Updates", "")?;
-    app(content)?;
-    content.heading("Mods", "")?;
-    for option in SettingPanel::ModUpdates.options() {
-        content.option(option.id)?;
-    }
-    Ok(())
+    app(content)
 }
 
 /// Presents app preferences and worker actions only when this window owns the updater.

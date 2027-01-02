@@ -44,9 +44,10 @@ final class CrashReport {
                 if (resolver.update(target, values, null, null) != 1)
                     throw new IOException("Cannot publish the report in Downloads");
                 target = null;
-                result = "Crash report saved to Downloads";
+                result = Words.of("Crash report saved to Downloads", "レポートを「ダウンロード」に保存しました");
             } catch (IOException | RuntimeException error) {
-                result = "Cannot save crash report: " + error.getMessage();
+                result = Words.of("Cannot save crash report: ", "レポートを保存できませんでした: ")
+                        + error.getMessage();
             } finally {
                 if (target != null) {
                     try { resolver.delete(target, null, null); }

@@ -41,7 +41,37 @@ pub(super) fn configure(app: &mut App) {
             .in_set(gamepads::NativeGamepadDeviceScan)
             .before(bevy::input::InputSystems),
     )
-    .add_systems(Last, sync_pointer_capture);
+    .add_systems(Last, (sync_pointer_capture, release_text_input));
+}
+
+/// Whether the activity's text view was asked to open the keyboard.
+static TEXT_INPUT: AtomicBool = AtomicBool::new(false);
+
+/// Opens the software keyboard on the activity's text view, which also takes converted text.
+pub(crate) fn show_text_input() {
+    TEXT_INPUT.store(true, Ordering::Release);
+    call_text_input("showTextInput");
+}
+
+/// Closes the text view once no field takes text.
+fn release_text_input(
+    windows: Query<&Window, With<bevy::window::PrimaryWindow>>,
+    _main_thread: NonSendMarker,
+) {
+    if windows.single().is_ok_and(|window| !window.ime_enabled)
+        && TEXT_INPUT.swap(false, Ordering::AcqRel)
+    {
+        call_text_input("hideTextInput");
+    }
+}
+
+fn call_text_input(method: &str) {
+    if let Err(error) =
+        with_activity(|env, activity| env.call_method(activity, method, "()V", &[]).map(drop))
+    {
+        static WARNING: std::sync::Once = std::sync::Once::new();
+        WARNING.call_once(|| warn!("Android text input is unavailable: {error}"));
+    }
 }
 
 /// Consumes controller key and joystick events; everything else stays with winit.

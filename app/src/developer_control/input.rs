@@ -254,7 +254,9 @@ fn configure_events(app: &mut App) {
     app.init_resource::<Driver>().add_systems(
         PreUpdate,
         (
-            inject.before(WindowEventSystems),
+            inject
+                .before(client_shell::platform_text::CompositionRouting)
+                .before(WindowEventSystems),
             update_focus
                 .after(WindowEventSystems)
                 .after(super::cursor_isolation::begin)

@@ -47,6 +47,10 @@ fn exit(result: Result<()>) -> ! {
 }
 
 fn run_client() -> Result<()> {
+    // iOS names the player's languages through Foundation only, never the environment.
+    if let Some(language) = objc2_foundation::NSLocale::preferredLanguages().firstObject() {
+        assets::carriers::startup::set_host_language(&language.to_string());
+    }
     let runtime: Runtime = serde_json::from_str(include_str!("../../runtime.json"))
         .context("parse the tracked iOS runtime manifest")?;
     let executable = std::env::current_exe().context("iOS reported no app executable")?;
