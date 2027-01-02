@@ -364,6 +364,18 @@ mod tests {
     }
 
     #[test]
+    fn counted_headings_are_translated_with_their_count() {
+        assert_eq!(
+            in_japanese("Your Realms (2)").as_deref(),
+            Some("あなたのRealm (2)")
+        );
+        assert_eq!(
+            in_japanese("Nightly (Unstable)").as_deref(),
+            Some("ナイトリー版（不安定）")
+        );
+    }
+
+    #[test]
     fn text_is_left_alone_in_other_languages() {
         // Tests share the process, so this never switches the language on.
         assert!(!japanese());

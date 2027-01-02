@@ -942,14 +942,6 @@ summary = "Global people lookup, some gameplay text entry, Back during gameplay,
 closes_when = "Each passes on devices."
 
 [[gap]]
-id = "ui-mod-permission-cards"
-kind = "unverified"
-gate = "P5.8-SETTINGS"
-paths = ["crates/oreui/src/settings/mods.rs"]
-summary = "Mod permission cards await owner visual approval and cross-platform acceptance."
-closes_when = "Both pass."
-
-[[gap]]
 id = "ui-menu-artwork-memory"
 kind = "unmeasured"
 gate = "P5.8-SETTINGS"

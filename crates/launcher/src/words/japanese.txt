@@ -1773,3 +1773,16 @@ Key C{#}	キー C{}
 Key D{#}	キー D{}
 Key E{#}	キー E{}
 Key F{#}	キー F{}
+
+# Counted headings and names found on the last sweep
+{} ({#})	{0} ({1})
+RESPAWN	リスポーン
+WARDROBE	ワードローブ
+Nightly (Unstable)	ナイトリー版（不安定）
+Regular tagged releases.	定期的に公開されるバージョンです。
+The newest Nightly or Beta release. Experimental changes may be unstable.	最新のナイトリー版かベータ版です。試験中の変更のため、不安定なことがあります。
+Stable releases recommended for everyday use.	ふだん使うのにおすすめの安定版です。
+Phone-focused	スマートフォン向け
+Low-end	低スペック向け
+Auto-jump	オートジャンプ
+This pack’s compatibility and frame rate are unverified in Namazu Client.	このパックの動作とフレームレートは、Namazu Clientでは確かめていません。
