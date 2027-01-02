@@ -7,11 +7,9 @@ mod client_logs;
 #[cfg(any(windows, test))]
 pub mod dx12_shaders;
 pub(crate) mod heartbeat;
+mod saved_settings;
 
-use launcher::{
-    install_layout::InstallLayout,
-    menu::settings_options::{SETTINGS_FILE, SettingsOptions},
-};
+use launcher::install_layout::InstallLayout;
 use launcher_host::lifecycle::crash::protocol::Stage;
 use std::{
     sync::{
@@ -58,9 +56,7 @@ pub fn run_crash_monitor() -> i32 {
         return 2;
     };
     let layout = InstallLayout::discover().ok();
-    if let Some(layout) = &layout {
-        launcher::words::follow_settings(layout);
-    }
+    layout.iter().for_each(launcher::words::follow_settings);
     let code = match crash_monitor::run(&args, layout.as_ref()) {
         Ok(_) => 0,
         Err(error) => {
@@ -147,7 +143,7 @@ fn start_session(replay: bool) -> Result<InstallLayout> {
     let layout = InstallLayout::discover().context("resolve install layout")?;
     launcher::words::follow_settings(&layout);
     SESSION_FILES.call_once(|| {
-        seed_settings(&layout);
+        saved_settings::seed(&layout);
         crate::app::logging::apply_saved_verbose_setting(&layout);
         crash::prune_reports(&layout);
         first_run::reclaim_abandoned_extractions(&layout);
@@ -167,18 +163,6 @@ fn start_session(replay: bool) -> Result<InstallLayout> {
         crash::logs_ready();
     });
     Ok(layout)
-}
-
-/// Writes a missing settings file before the renderer or a join leaves the files that mark an
-/// existing install, so a new player is not mistaken for one on the next launch.
-fn seed_settings(layout: &InstallLayout) {
-    let root = &layout.user_data_root;
-    let existing_install = launcher_host::renderer_startup::has_started(root)
-        || launcher_host::client_random_id::is_saved(root);
-    let path = layout.user_config_root.join(SETTINGS_FILE);
-    if let Err(error) = SettingsOptions::create_missing(&path, existing_install) {
-        bevy::log::warn!("could not create the settings file: {error}");
-    }
 }
 
 /// Shows why `main` failed when this build has no console for it: the crash monitor shows it
@@ -237,6 +221,7 @@ fn acknowledge_if_presented(
 mod tests {
     use super::*;
     use bevy::prelude::*;
+    use launcher::menu::settings_options::{SETTINGS_FILE, SettingsOptions};
     use render_scene::startup_presentation::StartupPresentation;
 
     #[derive(Default, Resource)]
@@ -260,7 +245,7 @@ mod tests {
         let saved = |leave_files: fn(&std::path::Path)| {
             let layout = launcher::test_support::scratch("seed-settings");
             leave_files(&layout.user_data_root);
-            seed_settings(&layout);
+            saved_settings::seed(&layout);
             SettingsOptions::load(&layout.user_config_root.join(SETTINGS_FILE))
                 .option_preference(index)
         };

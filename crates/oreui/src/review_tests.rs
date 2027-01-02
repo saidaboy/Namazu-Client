@@ -45,27 +45,24 @@ fn touch_hosts_keep_picker_actions_for_resources_skins_and_worlds() {
     use launcher::menu::{LocalWorldAction, settings_sections::SettingSection};
     use std::sync::Arc;
 
-    for (section, import) in [(
-        SettingSection::GlobalTexturePack,
-        MenuAction::GlobalResources(launcher::global_resources::Action::Import),
-    )] {
-        let mut view = crate::test_support::settings_view(section.definition().name);
-        let storage = Arc::make_mut(&mut view.storage);
-        storage.accepts_file_drops = false;
-        storage.opens_folders = false;
-        let (_, hits, _) = paint(HashMap::new(), |canvas| {
-            settings::draw(
-                canvas,
-                &view,
-                [1280.0, 720.0],
-                &|_| None,
-                None,
-                &mut Default::default(),
-            )
-            .unwrap();
-        });
-        assert!(hits.iter().any(|(action, _)| *action == import));
-    }
+    let mut view =
+        crate::test_support::settings_view(SettingSection::GlobalTexturePack.definition().name);
+    let storage = Arc::make_mut(&mut view.storage);
+    storage.accepts_file_drops = false;
+    storage.opens_folders = false;
+    let (_, hits, _) = paint(HashMap::new(), |canvas| {
+        settings::draw(
+            canvas,
+            &view,
+            [1280.0, 720.0],
+            &|_| None,
+            None,
+            &mut Default::default(),
+        )
+        .unwrap();
+    });
+    let import = MenuAction::GlobalResources(launcher::global_resources::Action::Import);
+    assert!(hits.iter().any(|(action, _)| *action == import));
     let view = crate::test_support::dressing_room_view(0);
     let (_, hits, _) = paint(HashMap::new(), |canvas| {
         dressing_room::draw(canvas, &view, [1280.0, 720.0]).unwrap();

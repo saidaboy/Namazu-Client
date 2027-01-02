@@ -1440,6 +1440,46 @@ baselines = [
 ]
 
 [[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "trident"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "mace"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "sword"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "pickaxe"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "shovel"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "axe"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "hoe"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
+path = "app/src/namazu/combat.rs"
+literal = "stone"
+reason = "Part of an item name that selects Java Edition's attack speed, which no Bedrock fact carries."
+
+[[identifier_literal_exceptions]]
 path = "crates/pack-compiler/entity/src/entity/sample_omissions/armor.rs"
 literal = "chain"
 reason = "Stem of the pack's adult chainmail armor texture file name, whose baby artwork uses a different stem; not a game identifier."
